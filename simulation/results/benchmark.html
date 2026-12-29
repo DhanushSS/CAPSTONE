@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace · Detection benchmarks</title>
+<style>
+:root{--ink:#102b3f;--mut:#466173;--teal:#006854;--pale:#e8f5ee;--line:#d5e1de;--dark:#0d2638;--clay:#ae4c28;--sand:#fbeee4}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1140px;margin:auto;padding:0 28px}header{background:var(--dark);color:white;padding:24px 0 35px;border-top:5px solid #81e1c0}
+header p{color:#d2e4eb;max-width:805px;font-size:17px}header small{color:#97e5c9}.brand,.over{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700}.brand span{display:flex;gap:9px;align-items:center}.brand svg{width:27px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,45px);letter-spacing:-1.4px;margin:30px 0 7px;line-height:1.13}
+h2{font-size:24px;letter-spacing:-.55px;line-height:1.24;margin-top:4px}h3{font-size:19px;margin-top:4px}
+small{display:block;font:600 11px/1.45 ui-monospace,Consolas,monospace;color:var(--teal);text-transform:uppercase;letter-spacing:1.15px}
+main{padding-top:24px!important;padding-bottom:24px!important}section,.card{margin-bottom:18px;background:white;border:1px solid var(--line);border-radius:13px;padding:23px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:18px 22px}.card b{display:block;font-size:32px;line-height:1.3;letter-spacing:-.8px;margin:4px 0}
+.card:last-child{background:var(--sand);border-color:#f3dcc8}.card:last-child small{color:#923c1a}
+.card span,p,li,footer{color:var(--mut);font-size:14.5px}p{margin-top:10px}b{color:var(--ink)}a,summary{color:var(--teal)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin:16px 0 4px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:11px 12px;border-bottom:1px solid #deebe7}thead th{background:var(--ink);color:white;font-size:12px;letter-spacing:.2px}th:first-child{text-align:left}tbody tr:nth-child(even){background:#f4f8f7}
+tbody th{text-align:left}.set tbody tr:last-child{color:var(--teal);background:var(--pale)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 24px}label{cursor:pointer;padding:9px 15px;font-size:14px;font-weight:600;border-radius:7px;border:1px solid #b9ccc8} label:hover{border-color:var(--teal)}
+input.tab{opacity:0;width:1px;height:1px;position:absolute}.set{display:none}.over p{font-size:13.5px;margin:0}.over h2{font-size:21px}.review{padding:18px 20px;background:#f1f6f6;margin:18px 0 0;border-radius:9px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 21px;font-size:14px}.legend span:before{content:"";display:inline-block;height:9px;width:9px;border-radius:6px;margin-right:7px}
+.strip{margin:14px 0 9px;height:15px;display:flex;overflow:hidden;border-radius:5px}
+.strip i:first-child,.legend span:first-child:before{background:var(--teal)}.strip i:nth-child(2),.legend span:nth-child(2):before{background:#cc852b}
+.strip i:nth-child(3),.legend span:nth-child(3):before{background:#8b9ea7}
+details{margin-top:12px}summary{font-size:14px;cursor:pointer;font-weight:650}ul{padding-left:16px;margin-bottom:0}li{margin:9px 0}
+code{font-size:12px;overflow-wrap:anywhere}footer{padding:3px 0 14px}.note{padding:13px 17px;border-left:3px solid var(--clay);background:var(--sand);margin-top:14px;font-size:14px}
+#view-highway:checked ~ .set.highway{display:block}#view-highway:checked ~ nav label[for=view-highway]{color:white;background:#006854;border-color:#006854}#view-highway:focus-visible ~ nav label[for=view-highway]{outline:3px solid #db9700}#view-urban:checked ~ .set.urban{display:block}#view-urban:checked ~ nav label[for=view-urban]{color:white;background:#006854;border-color:#006854}#view-urban:focus-visible ~ nav label[for=view-urban]{outline:3px solid #db9700}#view-stop:checked ~ .set.stop{display:block}#view-stop:checked ~ nav label[for=view-stop]{color:white;background:#006854;border-color:#006854}#view-stop:focus-visible ~ nav label[for=view-stop]{outline:3px solid #db9700}#view-urban_stop:checked ~ .set.urban_stop{display:block}#view-urban_stop:checked ~ nav label[for=view-urban_stop]{color:white;background:#006854;border-color:#006854}#view-urban_stop:focus-visible ~ nav label[for=view-urban_stop]{outline:3px solid #db9700}
+@media(max-width:760px){.wrap{padding:0 13px}.cards{display:block;margin-bottom:15px}.card{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;align-items:center;padding:12px;margin-bottom:6px}
+.card b{grid-column:2;grid-row:1/3;text-align:right;font-size:25px}.card span{font-size:12px}section{padding:15px}nav{display:grid;grid-template-columns:1fr 1fr}label{font-size:13px;padding:8px 10px}
+h2{font-size:21px}.review{padding:13px}.brand small{font-size:10px}header{padding-bottom:25px}h1{margin-top:20px}.scroll{border-right:1px solid var(--line)}}
+@media print{body{background:white}header{color:var(--ink);background:white;padding:10px 0 0}header p,header small{color:var(--mut)}.set{display:block!important;break-inside:avoid;margin:18px 0}nav,.tab{display:none}
+section{border:0;padding:0}table{font-size:10px}thead th{font-size:10px;background:#e5f3ee;color:var(--ink)}td,th{padding:6px}h2{break-after:avoid}.scroll{overflow:visible}details{display:none}h1{font-size:26px}.wrap{padding:0}section:first-of-type,.review{break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><span><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 4l12 22L27 4M9 4l6 11 6-11" stroke="#8ee6c8" stroke-width="3"/></svg>VerdictTrace</span><small>Batch 51 &nbsp; / &nbsp; Benchmarks v0.2.0</small></div>
+<h1>Which warnings did the models miss?</h1>
+<p>The braking model with history caught 95.51% of labelled highway braking receptions. On highway sudden stops, its recall fell to 4.39%. Select a scenario to inspect both misses and false alarms.</p></div></header>
+<main class="wrap"><div class="cards"><div class='card'><small>Recorded CAN</small><b>143,444</b><span>Frames from one vehicle</span></div><div class='card'><small>Simulated V2X</small><b>902,120</b><span>Test receptions across variants</span></div><div class='card'><small>CAN tampering missed</small><b>1,325</b><span>Brake and steering frames</span></div></div>
+<section><small>01 &nbsp; / &nbsp; VeReMi NextGen · Simulated V2X</small>
+<h2>Recall by scenario</h2><p>Recall is the share of positive labels flagged automatically. Each model uses its own validation cutoff. Rates apply to received messages. The two variants of each road environment reuse the same underlying broadcast keys.</p>
+<div class='scroll'><table><thead><tr><th scope='col'>Test scenario</th><th scope='col'>Reception count</th><th scope='col'>Current message</th><th scope='col'>Braking + history</th><th scope='col'>Mixed training</th><th scope='col'>5 s context</th></tr></thead><tbody><tr><th scope='row'>Highway braking</th><td>44,259</td><td>34.41%</td><td>95.51%</td><td>74.77%</td><td>91.73%</td></tr><tr><th scope='row'>Urban braking</th><td>406,801</td><td>12.78%</td><td>97.05%</td><td>70.79%</td><td>92.83%</td></tr><tr><th scope='row'>Highway stop</th><td>44,259</td><td>0.00%</td><td>4.39%</td><td>0.00%</td><td>18.38%</td></tr><tr><th scope='row'>Urban stop</th><td>406,801</td><td>0.00%</td><td>1.39%</td><td>0.00%</td><td>6.39%</td></tr></tbody></table></div>
+<p>Current message and Braking + history were trained only on highway braking. Mixed training adds sudden stops. The 5 s model also uses recent motion consistency and a deeper tree. Its difference cannot be attributed to memory alone.</p></section>
+<section><small>02 &nbsp; / &nbsp; Compare alerts and review workload</small>
+<h2>Follow one scenario</h2>
+<input type="radio" class="tab" name="split" aria-label="Highway braking" id="view-highway" checked><input type="radio" class="tab" name="split" aria-label="Urban braking" id="view-urban" ><input type="radio" class="tab" name="split" aria-label="Highway stop" id="view-stop" ><input type="radio" class="tab" name="split" aria-label="Urban stop" id="view-urban_stop" ><nav aria-label="Test scenario"><label for="view-highway">Highway braking</label><label for="view-urban">Urban braking</label><label for="view-stop">Highway stop</label><label for="view-urban_stop">Urban stop</label></nav>
+<div class="set highway">
+    <div class="over"><div><small>Selected test</small><h2>Highway braking</h2></div>
+    <p>44,259 receptions · 3,496 positive labels<br>18,892 distinct broadcast keys · 476 receiver files</p></div>
+    <div class='scroll'><table><thead><tr><th scope='col'>Automatic alerts</th><th scope='col'>Caught</th><th scope='col'>Missed</th><th scope='col'>False alarms</th><th scope='col'>Precision</th><th scope='col'>Recall</th><th scope='col'>FPR</th><th scope='col'>F1</th></tr></thead><tbody><tr><th scope='row'>Current message</th><td>1,203</td><td>2,293</td><td>115</td><td>91.27%</td><td>34.41%</td><td>0.28%</td><td>49.98%</td></tr><tr><th scope='row'>Braking + history</th><td>3,339</td><td>157</td><td>95</td><td>97.23%</td><td>95.51%</td><td>0.23%</td><td>96.36%</td></tr><tr><th scope='row'>Mixed training</th><td>2,614</td><td>882</td><td>0</td><td>100.00%</td><td>74.77%</td><td>0.00%</td><td>85.56%</td></tr><tr><th scope='row'>5 s context</th><td>3,207</td><td>289</td><td>0</td><td>100.00%</td><td>91.73%</td><td>0.00%</td><td>95.69%</td></tr></tbody></table></div>
+    <p>The two braking models differ only in the history available to the tree. Their cutoffs were selected separately on validation.</p>
+    <details><summary>How much did recent history matter?</summary>
+    <p>For the braking model with history, recall was 100.00% on receptions with a usable prior observation and 27.98% without one. Giving equal total weight to each unique broadcast changes F1 from 96.36% to 96.01%.</p></details>
+    <div class="review"><small>Analyst queue &nbsp; / &nbsp; 5 s context only</small>
+    <h3>Where the 3,496 positive labels went</h3>
+    <div class="strip" aria-hidden="true"><i style="width:91.733410%"></i><i style="width:0.314645%"></i><i style="width:7.951945%"></i></div>
+    <div class="legend"><span><b>3,207</b> automatic alerts</span><span><b>11</b> review only</span><span><b>278</b> missed by both</span></div>
+    <p>The queue contains 11 receptions, including 0 with negative labels. Local grouping turns these into <b>11 review cases</b>. No human review was conducted.</p>
+    <details><summary>Inspect the review workload</summary>
+    <p>11 cases contain only positive labels, 0 only negative labels and 0 both. The largest case contains 1 receptions. Repeated notifications from one receiver and temporary sender alias are grouped for up to 10 seconds, with a maximum gap of two seconds. An unqueued reception for that pair closes its case.</p>
+    <p>Automated alerts alone have a 0.00% false positive rate. Treating every queued reception as an alert would raise the total to 0.00%. The queue is an exploratory workload estimate.</p></details>
+    </div></div><div class="set urban">
+    <div class="over"><div><small>Selected test</small><h2>Urban braking</h2></div>
+    <p>406,801 receptions · 30,680 positive labels<br>113,779 distinct broadcast keys · 1,019 receiver files</p></div>
+    <div class='scroll'><table><thead><tr><th scope='col'>Automatic alerts</th><th scope='col'>Caught</th><th scope='col'>Missed</th><th scope='col'>False alarms</th><th scope='col'>Precision</th><th scope='col'>Recall</th><th scope='col'>FPR</th><th scope='col'>F1</th></tr></thead><tbody><tr><th scope='row'>Current message</th><td>3,922</td><td>26,758</td><td>932</td><td>80.80%</td><td>12.78%</td><td>0.25%</td><td>22.07%</td></tr><tr><th scope='row'>Braking + history</th><td>29,776</td><td>904</td><td>983</td><td>96.80%</td><td>97.05%</td><td>0.26%</td><td>96.93%</td></tr><tr><th scope='row'>Mixed training</th><td>21,719</td><td>8,961</td><td>5</td><td>99.98%</td><td>70.79%</td><td>&lt;0.01%</td><td>82.89%</td></tr><tr><th scope='row'>5 s context</th><td>28,481</td><td>2,199</td><td>5</td><td>99.98%</td><td>92.83%</td><td>&lt;0.01%</td><td>96.27%</td></tr></tbody></table></div>
+    <p>The two braking models differ only in the history available to the tree. Their cutoffs were selected separately on validation.</p>
+    <details><summary>How much did recent history matter?</summary>
+    <p>For the braking model with history, recall was 99.97% on receptions with a usable prior observation and 15.80% without one. Giving equal total weight to each unique broadcast changes F1 from 96.93% to 96.94%.</p></details>
+    <div class="review"><small>Analyst queue &nbsp; / &nbsp; 5 s context only</small>
+    <h3>Where the 30,680 positive labels went</h3>
+    <div class="strip" aria-hidden="true"><i style="width:92.832464%"></i><i style="width:1.144068%"></i><i style="width:6.023468%"></i></div>
+    <div class="legend"><span><b>28,481</b> automatic alerts</span><span><b>351</b> review only</span><span><b>1,848</b> missed by both</span></div>
+    <p>The queue contains 418 receptions, including 67 with negative labels. Local grouping turns these into <b>392 review cases</b>. No human review was conducted.</p>
+    <details><summary>Inspect the review workload</summary>
+    <p>325 cases contain only positive labels, 67 only negative labels and 0 both. The largest case contains 2 receptions. Repeated notifications from one receiver and temporary sender alias are grouped for up to 10 seconds, with a maximum gap of two seconds. An unqueued reception for that pair closes its case.</p>
+    <p>Automated alerts alone have a &lt;0.01% false positive rate. Treating every queued reception as an alert would raise the total to 0.02%. The queue is an exploratory workload estimate.</p></details>
+    </div></div><div class="set stop">
+    <div class="over"><div><small>Selected test</small><h2>Highway stop</h2></div>
+    <p>44,259 receptions · 3,940 positive labels<br>18,892 distinct broadcast keys · 476 receiver files</p></div>
+    <div class='scroll'><table><thead><tr><th scope='col'>Automatic alerts</th><th scope='col'>Caught</th><th scope='col'>Missed</th><th scope='col'>False alarms</th><th scope='col'>Precision</th><th scope='col'>Recall</th><th scope='col'>FPR</th><th scope='col'>F1</th></tr></thead><tbody><tr><th scope='row'>Current message</th><td>0</td><td>3,940</td><td>110</td><td>0.00%</td><td>0.00%</td><td>0.27%</td><td>0.00%</td></tr><tr><th scope='row'>Braking + history</th><td>173</td><td>3,767</td><td>80</td><td>68.38%</td><td>4.39%</td><td>0.20%</td><td>8.25%</td></tr><tr><th scope='row'>Mixed training</th><td>0</td><td>3,940</td><td>0</td><td>—</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr><tr><th scope='row'>5 s context</th><td>724</td><td>3,216</td><td>6</td><td>99.18%</td><td>18.38%</td><td>0.01%</td><td>31.01%</td></tr></tbody></table></div>
+    <p>The training data for the braking model did not include sudden stops. Its recall drops when the driving pattern changes.</p>
+    <details><summary>How much did recent history matter?</summary>
+    <p>For the braking model with history, recall was 4.54% on receptions with a usable prior observation and 0.00% without one. Giving equal total weight to each unique broadcast changes F1 from 8.25% to 6.64%.</p></details>
+    <div class="review"><small>Analyst queue &nbsp; / &nbsp; 5 s context only</small>
+    <h3>Where the 3,940 positive labels went</h3>
+    <div class="strip" aria-hidden="true"><i style="width:18.375635%"></i><i style="width:78.299492%"></i><i style="width:3.324873%"></i></div>
+    <div class="legend"><span><b>724</b> automatic alerts</span><span><b>3,085</b> review only</span><span><b>131</b> missed by both</span></div>
+    <p>The queue contains 3,204 receptions, including 119 with negative labels. Local grouping turns these into <b>619 review cases</b>. No human review was conducted.</p>
+    <details><summary>Inspect the review workload</summary>
+    <p>574 cases contain only positive labels, 41 only negative labels and 4 both. The largest case contains 11 receptions. Repeated notifications from one receiver and temporary sender alias are grouped for up to 10 seconds, with a maximum gap of two seconds. An unqueued reception for that pair closes its case.</p>
+    <p>Automated alerts alone have a 0.01% false positive rate. Treating every queued reception as an alert would raise the total to 0.31%. The queue is an exploratory workload estimate.</p></details>
+    </div></div><div class="set urban_stop">
+    <div class="over"><div><small>Selected test</small><h2>Urban stop</h2></div>
+    <p>406,801 receptions · 42,566 positive labels<br>113,779 distinct broadcast keys · 1,019 receiver files</p></div>
+    <div class='scroll'><table><thead><tr><th scope='col'>Automatic alerts</th><th scope='col'>Caught</th><th scope='col'>Missed</th><th scope='col'>False alarms</th><th scope='col'>Precision</th><th scope='col'>Recall</th><th scope='col'>FPR</th><th scope='col'>F1</th></tr></thead><tbody><tr><th scope='row'>Current message</th><td>0</td><td>42,566</td><td>821</td><td>0.00%</td><td>0.00%</td><td>0.23%</td><td>0.00%</td></tr><tr><th scope='row'>Braking + history</th><td>590</td><td>41,976</td><td>528</td><td>52.77%</td><td>1.39%</td><td>0.14%</td><td>2.70%</td></tr><tr><th scope='row'>Mixed training</th><td>0</td><td>42,566</td><td>0</td><td>—</td><td>0.00%</td><td>0.00%</td><td>0.00%</td></tr><tr><th scope='row'>5 s context</th><td>2,722</td><td>39,844</td><td>35</td><td>98.73%</td><td>6.39%</td><td>&lt;0.01%</td><td>12.01%</td></tr></tbody></table></div>
+    <p>The training data for the braking model did not include sudden stops. Its recall drops when the driving pattern changes.</p>
+    <details><summary>How much did recent history matter?</summary>
+    <p>For the braking model with history, recall was 1.42% on receptions with a usable prior observation and 0.00% without one. Giving equal total weight to each unique broadcast changes F1 from 2.70% to 2.27%.</p></details>
+    <div class="review"><small>Analyst queue &nbsp; / &nbsp; 5 s context only</small>
+    <h3>Where the 42,566 positive labels went</h3>
+    <div class="strip" aria-hidden="true"><i style="width:6.394775%"></i><i style="width:91.418033%"></i><i style="width:2.187192%"></i></div>
+    <div class="legend"><span><b>2,722</b> automatic alerts</span><span><b>38,913</b> review only</span><span><b>931</b> missed by both</span></div>
+    <p>The queue contains 39,326 receptions, including 413 with negative labels. Local grouping turns these into <b>5,151 review cases</b>. No human review was conducted.</p>
+    <details><summary>Inspect the review workload</summary>
+    <p>4,950 cases contain only positive labels, 169 only negative labels and 32 both. The largest case contains 11 receptions. Repeated notifications from one receiver and temporary sender alias are grouped for up to 10 seconds, with a maximum gap of two seconds. An unqueued reception for that pair closes its case.</p>
+    <p>Automated alerts alone have a &lt;0.01% false positive rate. Treating every queued reception as an alert would raise the total to 0.12%. The queue is an exploratory workload estimate.</p></details>
+    </div></div>
+</section>
+<section><small>03 &nbsp; / &nbsp; GEM-CAN · Recorded vehicle data</small>
+<h2>A high F1 score hides two complete misses</h2><p>Of 42,405 positive frames, 41,080 belong to a traffic flood. Both methods caught that category and missed every labelled brake and steering tampering frame.</p>
+<div class='scroll'><table><thead><tr><th scope='col'>Rule</th><th scope='col'>Flood</th><th scope='col'>Brake</th><th scope='col'>Steering</th><th scope='col'>Clean FPR</th><th scope='col'>Scenario FPR</th><th scope='col'>Scenario F1</th></tr></thead><tbody><tr><th scope='row'>Unseen ID</th><td>41,080 / 41,080</td><td>0 / 663</td><td>0 / 662</td><td>0.00%</td><td>0.00%</td><td>98.41%</td></tr><tr><th scope='row'>Byte rarity</th><td>41,080 / 41,080</td><td>0 / 663</td><td>0 / 662</td><td>0.40%</td><td>20.21%</td><td>98.17%</td></tr></tbody></table></div>
+<div class="note">The byte model flagged 60 of 15,000 normal frames in the clean tail. In the mixed capture it flagged 210 of 1,039 normal frames. Neither rule is ready to block warnings.</div>
+<p>We fitted both rules on 70,000 normal frames and reserved the next 15,000 for calibration. The final 15,000 clean frames and all 43,444 frames from the separate mixed recording were held out. The model uses no capture timestamps.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; Audit notes</small><h2>How to read these numbers</h2>
+<details open><summary>Models and limits</summary>
+<p>Precision counts correct alerts among all alerts. FPR counts false alerts among negative labels. F1 combines precision and recall. A dash means the denominator is zero. A false alarm is a model flag, not a missed delivery.</p>
+<p>The validation false positive limit was 1% per training scenario for automatic alerts. An exploratory 2% limit defines the wider manual review queue. Neither is a guaranteed limit on new traffic. The urban sudden-stop variant was opened after all models were frozen. Other results informed development.</p>
+<p>The recorded CAN capture and simulated V2X data belong to different events. This evaluation cannot measure joint attribution, policy blocking or road safety. The separate 96-case replay evaluates the message path.</p></details>
+<details><summary>Source archives and SHA-256 checksums</summary>
+<p>GEM-CAN v2 · Tavasoli and colleagues · CC BY-NC 3.0. VeReMi NextGen v1 · Hermann and colleagues · CC BY 4.0. The linked records identify the source archives. This page contains derived results.</p><ul><li><a href="https://zenodo.org/records/18283067">GEM_CAN_Dataset_R2.zip</a> · 2,438,377 bytes<br><code>4cf59d12bd12986473f66e8942cf977872ca8a7b80ab4c25c99a368707334c3a</code></li><li><a href="https://zenodo.org/records/19665762">InTAS_highway_2_feignedBraking.zip</a> · 20,835,110 bytes<br><code>248e81a6ba14bbcbb7c6a7c39f4db8ddb619a627823d66b4d23e699bbce8f00e</code></li><li><a href="https://zenodo.org/records/19665762">InTAS_highway_2_suddenStop.zip</a> · 19,494,560 bytes<br><code>7e2f453239badfe9ea48bcbc2e9d76b47bc2ef1af24fc676df72e237fd6a5cd3</code></li><li><a href="https://zenodo.org/records/19665762">InTAS_urban_2_feignedBraking.zip</a> · 158,056,155 bytes<br><code>57771389d5e0c555be03c51e89a890c4bd3f01b5e2d68c00c3647565690a5993</code></li><li><a href="https://zenodo.org/records/19665762">InTAS_urban_2_suddenStop.zip</a> · 145,800,015 bytes<br><code>5e86de83e0b221ef1fd23083675dccbecd829435d8b1b742a0365372d3f8653c</code></li></ul></details></section>
+<footer>VerdictTrace &nbsp; / &nbsp; Private capstone work &nbsp; · &nbsp; 29 December 2026 &nbsp; · &nbsp; Offline report. No live vehicle connection.</footer>
+</main></body></html>

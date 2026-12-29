@@ -1,0 +1,1 @@
+{"design":"followup-1","groups":60,"independent_seed":75116,"primary_cuts":{"brake":{"gap":0.38734,"local":0.498595,"radio":0.436225},"turn":{"gap":0.70228,"local":1.020865,"radio":1.005595}},"schema":"0.3.0","seed":51,"wide_cuts":{"brake":{"gap":0.93091,"local":1.304825,"radio":1.21385},"turn":{"gap":1.75245,"local":2.437125,"radio":2.346675}}}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>VerdictTrace · Simulation lab</title>
+<style>
+:root{--ink:#122f43;--mute:#486275;--edge:#d7e1e5;--back:#f0f4f5;--green:#006e60;--pale:#e5f5ee;--heat:#a34324;--orange:#cc673a;--ice:#eaf2fa}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.wrap{width:min(1160px,94%);margin:0 auto}
+header{background:#102e42;color:#f2fbff;border-top:4px solid #71d5b4}header .wrap,.line,.brand,.tabs,.leg,.pass{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header .wrap,.line{justify-content:space-between}header .wrap{padding:17px 0}.brand{font-size:21px;font-weight:720;letter-spacing:-.7px;gap:9px}.brand svg{width:30px}.brand span{font-weight:400;font-size:16px;letter-spacing:0;color:#c0d6df;padding-left:14px;border-left:1px solid #668293;margin-left:6px}
+header small,small,.eyebrow{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1.15px;text-transform:uppercase;color:var(--green)}header small{color:#b5e7d8}
+nav{background:white;border-bottom:1px solid var(--edge)}button,select{font:inherit;color:inherit;cursor:pointer}button{background:white;padding:9px 14px;line-height:1.25;border:1px solid #b7c7cc;border-radius:7px;font-size:14px;font-weight:600}button:hover{background:#e6f3ee;border-color:var(--green)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #eea942;outline-offset:3px}
+.tabs{gap:24px}.tabs button{background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding:15px 2px 12px;color:var(--mute)}.tabs button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}main{padding:26px 0 18px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.2vw,39px);letter-spacing:-1.35px;line-height:1.14;margin:6px 0 10px}h2{font-size:23px;letter-spacing:-.55px;line-height:1.25;margin-top:4px}h3{font-size:17px;line-height:1.3;margin-top:6px}
+p{color:var(--mute);max-width:900px;margin-top:8px}a{color:var(--green)}.lead{margin-bottom:21px}.lead p{font-size:16px}.pop{color:var(--green)}.primary{color:white;background:var(--green);border-color:var(--green)}.primary:hover{background:#005346}.grid,.cards,.choices,.pairs{display:grid;gap:16px;align-items:stretch}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.card,article{padding:21px 24px;background:white;border:1px solid var(--edge);border-radius:13px;margin-bottom:16px;min-width:0}article h2+p,.card p{font-size:14px}.card b{display:block;font-size:32px;line-height:1.2;letter-spacing:-1px;margin-top:5px}.card:first-child{background:var(--ink);color:white;border-color:var(--ink)}.card:first-child small{color:#91e1c2}.card:first-child p{color:#d0dfe6}.card.warn{background:#fff0e4;border-color:#f1d5c2}.warn small,.warn b{color:var(--heat)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;margin:14px 0 3px;text-align:right}th,td{padding:11px 10px;border-bottom:1px solid #dce5e9}thead{background:#ecf2f5;font-size:12px}th:first-child{text-align:left}tbody tr.pick{background:var(--pale);color:#00574b;font-weight:600}td strong{font-weight:650}
+.note,.info{padding:13px 16px;margin-top:15px;border-radius:4px;background:#fff1e5;border-left:3px solid var(--orange);font-size:14px}.info{background:#edf6f4;border-color:var(--green)}.note p,.info p{margin-top:3px}.mini,details,footer{font-size:13px;color:var(--mute)}summary{font-weight:650;cursor:pointer;color:var(--green);margin-top:12px}code{font:12px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}details code{display:block;margin:9px 0}details p{margin-bottom:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.choices{grid-template-columns:1fr 1fr 1.3fr 1.7fr 1.2fr;gap:12px}
+label{font-size:12px;display:block;font-weight:600;color:var(--mute)}select{display:block;font-size:14px;font-weight:500;background:#f7fafa;color:var(--ink);border:1px solid #b9cbd1;border-radius:6px;padding:9px 8px;width:100%;margin-top:4px}
+.tag{color:var(--green);font-size:13px;padding:4px 9px;border-radius:6px;background:var(--pale);font-weight:600}.hold{background:#fce7da;color:#933916}.dim{background:#e9eef2;color:#3f5666}
+#plot svg{width:100%;display:block;height:auto;overflow:visible;margin:8px 0}.leg{margin-top:12px;color:var(--mute);font-size:13px;gap:8px 20px}.leg span:before{content:"";display:inline-block;width:18px;border-top:3px solid var(--green);margin-right:7px;vertical-align:middle}.leg span:nth-child(2):before{border-top:3px dashed #bd4a19}
+.event{display:grid;grid-template-columns:85px 1fr;gap:12px;font-size:14px;padding:11px 0;border-bottom:1px solid var(--edge)}.event strong{color:var(--green);font-size:13px;font-weight:650}.event b{display:block}.event span{color:var(--mute);font-size:13px}.pass{gap:7px;margin-top:14px}
+.bars{display:grid;gap:14px;margin:20px 0 10px}.barrow{display:grid;grid-template-columns:123px 1fr 58px;gap:12px;align-items:center;font-size:13px;font-weight:600}.track{background:#edf2f4;border-radius:5px;overflow:hidden;height:13px}.track i{display:block;background:var(--green);height:100%;border-radius:4px}.red i{background:#c66537}.barrow strong{text-align:right}.gap{margin-top:20px}.contrast{background:#f2f7f7;padding:12px 16px;margin-top:12px;border-radius:7px}footer{border-top:1px solid #cad8de;padding:16px 0 30px}.prompt{margin-top:8px;font-size:14px}
+@media(max-width:870px){.grid,.pairs{grid-template-columns:1fr;gap:0}.cards{gap:8px}.card,article{padding:17px}.card b{font-size:26px}.card small{font-size:10px}.choices{grid-template-columns:repeat(2,1fr)}.choices label:nth-child(4){grid-column:1/-1;grid-row:3}.tabs{gap:14px}.wrap{width:94%}}
+@media(max-width:600px){header small{display:none}.brand span{font-size:14px}.tabs{gap:8px;justify-content:space-between}.tabs button{font-size:13px}.cards{display:block}.card{padding:13px 16px;margin-bottom:9px}.card b{font-size:24px}.card p{margin-top:4px}.barrow{grid-template-columns:100px 1fr 50px;gap:7px;font-size:12px}main{padding-top:20px}h2{font-size:20px}.lead p{font-size:15px}.choices{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}article{padding:15px}th,td{padding:9px 7px}table{font-size:13px}.line{gap:8px}.event{grid-template-columns:70px 1fr}#plot svg{text-rendering:geometricPrecision}.brand{font-size:19px}select{font-size:14px}}
+@media print{header{background:white;color:var(--ink)}.brand span,header small{color:var(--green)}nav,button{display:none!important}.card:first-child{color:var(--ink);background:white}.card:first-child p,.card:first-child small{color:var(--mute)}article{break-inside:avoid}.wrap{width:100%}.scroll{overflow:visible}th,td,table{padding:5px;font-size:11px}.grid{display:block}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 4l12 22L27 4M9 4l6 11 6-11" stroke="#8ee6c8" stroke-width="3"/></svg>VerdictTrace<span>Simulation lab</span></div><small id="version">Offline experiment</small></div></header>
+<nav aria-label="Sections"><div class="wrap tabs"><button data-tab="study" aria-pressed="true">Results</button><button data-tab="trace" aria-pressed="false">Case explorer</button><button data-tab="votes" aria-pressed="false">Witnesses</button><button data-tab="audit" aria-pressed="false">Evidence</button></div></nav>
+<main class="wrap">
+<noscript>@@FALLBACK@@</noscript>
+<section id="study"></section>
+<section id="trace" hidden>
+<div class="lead"><small>Verified when exported · saved observations</small><h1>Follow a single warning</h1><p>Compare policies on the same signals. Reveal the hidden label after inspecting the receiver’s trace.</p></div>
+<article><div class="choices">
+<label>Experiment<select id="studyPick"><option value="0">Primary</option><option value="1">Follow-up</option></select></label>
+<label>Motion<select id="axis"><option value="brake">Braking</option><option value="turn">Turning</option></select></label>
+<label>Drive group<select id="group"></select></label>
+<label>Scenario<select id="family"></select></label>
+<label>Decision rule<select id="rule"></select></label>
+</div></article>
+<article id="queue" hidden><div class="line"><div><small>Review queue · follow-up</small><h3 id="progress"></h3></div><div class="pass"><button id="back">← Previous</button><button id="next">Next case →</button></div></div>
+<p class="mini">All marked warnings were allowed through the gate. Each item links to its original record. This viewer does not save analyst decisions.</p></article>
+<div class="grid">
+<article><div class="line"><div><small>Reported motion</small><h2 id="plotTitle"></h2></div><span id="joined" class="tag"></span></div>
+<div class="leg"><span>Local track</span><span>V2X report</span></div>
+<div id="plot"></div><div class="mini">Hollow points arrived after the 1,040 ms decision deadline. Lines show the simulated capture, including delayed samples.</div>
+<div id="checks"></div><details id="raw"><summary>Inspect the individual observations</summary><div id="observations"></div></details></article>
+<article><small>Gateway and receiver</small><div id="verdict" aria-live="polite"></div>
+<div id="evidence"></div></article>
+</div>
+<article id="compare"></article>
+<article><div class="line"><div><small>Teaching view</small><h2>What actually happened?</h2></div><button class="primary" id="reveal" aria-expanded="false" aria-controls="truth">Reveal answer</button></div>
+<div id="truth" hidden></div></article>
+</section>
+<section id="votes" hidden></section><section id="audit" hidden></section></main>
+<footer class="wrap">PES University &nbsp; / &nbsp; Batch 51 &nbsp; · &nbsp; Software simulation only. No connection to vehicles or external services.</footer>
+<script id="data" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),S=D.stats,F=D.follow,V=S.fleet;
+const fmt=n=>n.toLocaleString('en-US'), pct=n=>n==null?'—':(n*100).toFixed(1)+'%', display=s=>s.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase()), rate=(v,d)=>d?pct(v/d):'—';
+const policies={radio:'V2X only',clock:'Time only',track:'Event match',wide:'Wide threshold',cautious:'Cautious'};
+const family={genuine:'Genuine maneuver',abrupt:'Sudden onset',faster_local:'Faster local updates',local_drift:'Gradual local drift',other_actor:'Two vehicles at once',local_blind:'Local track misses motion',local_missing:'Local track absent',radio_late:'Late warning',sensor_error:'Sensor error',distortion:'Distorted report',radio_only:'False but consistent report',shared_error:'Shared observation error',local_late:'Late local observation',history_gap:'Broken history',lagged_speed:'Lagged state estimate',no_local_check:'No second observation'};
+const reasons={no_report:'No current V2X sample reached the gate by its deadline.',short_history:'The recent track is too short for a consistency check.',radio_mismatch:'The reported rate contradicts the V2X state history.',radio_plausible:'The V2X report passes its internal motion check.',no_match:'No eligible local track matched this warning.',local_mismatch:'The local report contradicts its own state history. The external warning passes.',disagree:'Two internally consistent observations disagree. The gate cannot tell which source is wrong.',consistent:'The available histories are consistent. Shared errors remain possible.',manual_review:'The rule forwards the warning and records a review request. The queue has no confirmed outcome.',corroborated_mismatch:'The V2X report contradicts its history and a matched local track indicates no maneuver.'};
+const names={ALLOW:'Allow',QUARANTINE:'Hold',NO_INPUT:'No input',blocked:'Blocked',lost:'Lost',unknown:'Unknown',late:'Late',received:'Received',gate_stop:'Gate stopped the warning',forward:'Gate forwarded the warning',channel_loss:'Lost in the simulated channel',receive:'Receiver recorded arrival'};
+function table(head,rows,sel=-1){return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===sel?'pick':'')+'"><th scope="row">'+r[0]+'</th>'+r.slice(1).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const card=(k,n,p,c='')=>'<div class="card '+c+'"><small>'+k+'</small><b>'+n+'</b><p>'+p+'</p></div>';
+const methods=i=>i?['radio','track','wide','cautious']:['radio','clock','track'];
+function ledger(stats,i){
+return table(['Policy','Valid blocked','Misleading blocked','Faults blocked','Valid unknown',i?'For review':'Holds that arrived'],methods(i).map(m=>{const x=stats[m];return [policies[m],...['valid','misleading','fault'].map(l=>fmt(x[l].blocked)+' / '+fmt(x[l].n)),x.valid.unknown,fmt(Object.values(x).reduce((s,v)=>s+v[i?'review':'hold_but_arrived'],0))]}),i?3:2)}
+function bars(stats,label,cls=''){return '<div class="bars">'+methods(1).map(m=>{const v=stats[m][label];return '<div class="barrow"><span>'+policies[m]+'</span><div class="track '+cls+'"><i style="width:'+v.confirmed_rate*100+'%"></i></div><strong>'+pct(v.confirmed_rate)+'</strong></div>'}).join('')+'</div>'}
+function tag(txt,c=''){return '<span class="tag '+c+'">'+txt+'</span>'}
+function tab(id){['trace','study','votes','audit'].forEach(k=>$(k).hidden=k!==id);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===id)));window.scrollTo(0,0)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const cautious=F.overall.cautious, primary=S.methods.track, review=Object.values(cautious).reduce((s,r)=>s+r.review,0);
+const wrongHold=D.sets[1].find(x=>x.y==='valid'&&x.m.cautious[0]==='QUARANTINE'&&x.m.cautious[4]==='received');
+const control=D.sets[0].find(x=>x.f==='other_actor'&&x.m.track[4]==='received'&&x.m.clock[4]==='blocked');
+const common=D.sets[0].find(x=>x.f==='shared_error'&&x.v&&x.v[1].status==='support');
+$('version').textContent='v'+D.version+'  /  offline simulation';
+function difference(x){return (x>0?'+':'')+(100*x).toFixed(2)+' pp'}
+const pairs=['clock','radio'].flatMap(m=>['valid','misleading'].map(k=>{const v=S.comparisons[m][k];return [policies[m],display(k),v.additional,v.avoided,difference(v.delta),v.bootstrap?v.bootstrap.map(difference).join(' to '):'—']}));
+$('study').innerHTML='<div class="lead"><small>Two controlled experiments · '+fmt(D.groups)+' groups each</small><h1>When should a warning be held?</h1><p>Compare a gate’s request with what a simulated receiver actually observed. Each policy sees the same driving scene and channel conditions within a trial.</p></div>'+
+'<div class="cards">'+card('Simulated warning cases',fmt(S.n+F.n),fmt(S.n)+' primary and '+fmt(F.n)+' follow-up cases. Related scenarios share a drive.')+
+card('Valid blocks avoided',fmt(S.comparisons.clock.valid.avoided),'Event matching compared with time alone in the primary experiment.')+
+card('Review workload',rate(review,F.n),fmt(review)+' of '+fmt(F.n)+' follow-up cases marked for review. No human decisions.','warn')+'</div>'+
+'<article><div class="line"><div><small>01 &nbsp; / &nbsp; Primary experiment</small><h2>Does matching the vehicle help?</h2></div><button id="control" class="primary">Inspect two vehicles →</button></div>'+
+'<p>Each trial combines one local track and one V2X warning. Time only joins simultaneous observations. Event match also checks actor, lane and position.</p>'+ledger(S.methods,0)+
+'<div class="info">Compared with V2X only, event matching produced <b>'+difference(S.comparisons.radio.valid.delta)+'</b> in valid block rate and <b>'+difference(S.comparisons.radio.misleading.delta)+'</b> in misleading block rate. A valid block means a genuine warning was withheld.</div>'+
+'<details><summary>Paired differences and uncertainty</summary><p>Each comparison subtracts its baseline from event matching. Additional and avoided count discordant pairs. Rates use every opportunity of that label. Intervals resample whole drive groups 2,000 times and describe only this simulation. Fewer than 12 groups omit intervals. A percentage point is abbreviated pp.</p>'+table(['Baseline','Warning','Additional','Avoided','Rate change','95% resampling interval'],pairs)+
+'<p>Unknown delivery includes missing observations and no fresh input. Holds that arrived include late delivery. No credit is given for a requested hold without a recorded stop.</p></details>'+
+'<details><summary>Motion, noise and attribution breakdown</summary>'+table(['Event match','Valid blocked','Misleading blocked','Faults blocked'],[...Object.entries(S.axis),...Object.entries(S.profile)].map(([k,z])=>[display(k),...['valid','misleading','fault'].map(l=>z.track[l].blocked+' / '+z.track[l].n)]))+
+'<p>Layer attribution identifies an inconsistent input. It makes no claim about intent. Coverage measures how often an input was named. Risk counts wrong attributions among answered cases.</p>'+table(['Policy','Answers','Coverage','Errors','Risk'],methods(0).map(m=>{const a=S.attribution[m];return [policies[m],a.answers,pct(a.coverage),a.errors,pct(a.risk)]}))+'</details></article>'+
+'<article><div class="line"><div><small>02 &nbsp; / &nbsp; Fresh simulated drives</small><h2>What does a cautious hold cost?</h2></div><button id="mistake">'+(wrongHold?'Inspect the ignored hold →':'Inspect the follow-up →')+'</button></div><p>Two extra controls introduce a lagging state estimate and a missing second observer. The cautious rule requires a V2X inconsistency corroborated by a matched, consistent local track.</p>'+
+'<div class="pairs"><div><h3 class="gap">Valid warnings blocked · lower is better</h3>'+bars(F.overall,'valid','red')+'</div><div><h3 class="gap">Misleading warnings blocked · higher is better</h3>'+bars(F.overall,'misleading')+'</div></div>'+ledger(F.overall,1)+
+'<div class="note"><b>Requests and delivery differ.</b> For valid warnings, the cautious gate requested '+fmt(cautious.valid.requested)+' hold(s). The observer confirmed '+fmt(cautious.valid.blocked)+' blocks and recorded '+fmt(cautious.valid.hold_but_arrived)+' arrivals despite a hold request. '+fmt(cautious.valid.unknown)+' outcomes remained unknown, including '+fmt(cautious.valid.no_input)+' missing inputs.</div>'+
+'<div class="actions"><button id="worklist" class="primary">Explore '+fmt(review)+' review cases →</button></div>'+
+'<details><summary>Compare the two new controls separately</summary>'+table(['Control','V2X only','Event match','Wide threshold','Cautious','Cautious reviews'],Object.entries(F.challenges).map(([k,v])=>[family[k],...methods(1).map(m=>v[m].blocked+' / '+v[m].n),v.cautious.review]))+
+'<p>Cells count confirmed holds. The lagged estimate accompanies a valid maneuver. The missing second observation accompanies a misleading report. The wide threshold uses the same high-noise calibration as the cautious policy.</p></details>'+
+'<details><summary>Where did warnings go under the cautious policy?</summary>'+table(['Label','Requested','Blocked','Received','Late','Lost','Unknown','Review'],['valid','misleading','fault'].map(k=>[display(k),...['requested','blocked','received','late','lost','unknown','review'].map(n=>cautious[k][n])]))+'<p>Only blocked, received, late, lost and unknown are mutually exclusive. A review marker accompanies an allowed warning.</p></details></article>';
+const queue=D.sets[1].filter(r=>r.m.cautious[6]);
+const obsTypes={all:'All on-time observations',selected:'Selected histories',all_votes:'All on-time + vote status',selected_votes:'Selected + vote status'};
+$('study').innerHTML+='<article><small>03 &nbsp; / &nbsp; Observability check</small><h2>Different answers from identical inputs</h2><p>Within each primary drive and motion type, group cases with exactly the same observations. If one needs a valid label and another an invalid label, a deterministic rule forced to give the same binary answer must get at least one wrong.</p>'+
+table(['Available input','Eligible','Ambiguous groups','Cases in those groups','Minimum errors'],['all','selected','all_votes','selected_votes'].filter(k=>S.ambiguity[k]).map(k=>{const v=S.ambiguity[k];return [obsTypes[k],fmt(v.eligible),v.mixed_sets,v.cases_in_mixed_sets,v.forced_errors]}))+
+'<p>Selected histories omit a local stream without a current sample. This can make late and completely absent observations indistinguishable. The lower bounds apply only to these constructed cases, with no abstention. They do not predict delivery errors.</p>'+
+'<div class="actions"><button id="same">Compare identical histories →</button></div></article>';
+$('same').onclick=()=>{jump(0,D.sets[0].find(x=>x.f==='local_blind'),'track');showTruth(true)};
+$('worklist').onclick=()=>{if(queue.length)jump(1,queue[0],'cautious')};
+function choose(id,items,initial){const el=$(id);el.replaceChildren(...items.map(([v,text])=>new Option(text,v)));el.value=String(initial);if(el.selectedIndex===-1)el.selectedIndex=0}
+function populate(f,m){
+const i=+$('studyPick').value,a=D.sets[i];
+choose('family',[...new Set(a.map(r=>r.f))].map(k=>[k,family[k]]),f);
+choose('rule',methods(i).map(k=>[k,policies[k]]),m);
+}
+choose('group',D.sets[0].filter(r=>r.a==='brake'&&r.f==='genuine').map(r=>[r.g,String(r.g+1).padStart(2,'0')+' · '+display(r.p)]),0);
+function jump(i,row,rule){
+$('studyPick').value=String(i);$('group').value=String(row.g);$('axis').value=row.a;
+populate(row.f,rule);draw();tab('trace')
+}
+$('control').onclick=()=>jump(0,control||D.sets[0].find(r=>r.f==='other_actor'),'track');
+$('mistake').onclick=()=>jump(1,wrongHold||D.sets[1].find(r=>r.f==='lagged_speed'),'cautious');
+function graph(l,r,unit){
+const points=[...l,...r].map(z=>z[6]),min=Math.min(0,Math.floor(Math.min(...points))),max=Math.max(2,Math.ceil(Math.max(...points)));
+const x=t=>45+.491*t,y=v=>190-(v-min)/(max-min)*162;
+let s='<svg viewBox="0 0 570 228" role="img" aria-label="Reported '+unit+' across the preceding second"><g font-family="Arial,sans-serif" font-size="14" fill="#486275">';
+for(let j=0;j<=4;j++){let a=min+(max-min)*j/4,b=y(a);s+='<path d="M45 '+b+'H536" stroke="#d4e1e5"/><text x="36" y="'+(b+5)+'" text-anchor="end">'+a.toFixed(1)+'</text>'}
+for(let j=0;j<=1000;j+=200){s+='<text x="'+x(j)+'" y="215" text-anchor="middle">'+j+(j===1000?' ms':'')+'</text>'}
+for(const [rows,c,dash] of [[l,'#007967',''],[r,'#bc4c1c','8 6']]){
+const coords=rows.map((v,j)=>(j>0&&v[0]-rows[j-1][0]<=150?'L':'M')+x(v[0])+' '+y(v[6])).join(' ');
+if(rows.length)s+='<path d="'+coords+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+dash+'"/>';
+for(const v of rows)s+='<circle cx="'+x(v[0])+'" cy="'+y(v[6])+'" r="4" stroke="'+c+'" stroke-width="2" fill="'+(v[1]>1040?'white':c)+'"><title>'+v[0]+' ms · '+v[6].toFixed(3)+' '+unit+' · seen '+v[1]+' ms</title></circle>'
+}
+$('plot').innerHTML=s+'</g></svg>'
+}
+function showTruth(show){$('truth').hidden=!show;$('reveal').textContent=show?'Hide answer':'Reveal answer';$('reveal').setAttribute('aria-expanded',String(show))}
+$('reveal').onclick=()=>showTruth($('truth').hidden);
+const event=(t,b,s)=>'<div class="event"><strong>'+t+'</strong><div><b>'+b+'</b><span>'+s+'</span></div></div>';
+function draw(){
+showTruth(false);$('raw').open=false;
+const i=+$('studyPick').value,axis=$('axis').value,rule=$('rule').value;
+const row=D.sets[i].find(r=>r.g===+$('group').value&&r.a===axis&&r.f===$('family').value);
+const q=queue.indexOf(row);
+$('queue').hidden=rule!=='cautious'||q<0;
+if(q>=0){
+$('progress').textContent='Case '+fmt(q+1)+' of '+fmt(queue.length);
+for(const [id,step] of [['back',-1],['next',1]])$(id).onclick=()=>jump(1,queue[(q+step+queue.length)%queue.length],'cautious')
+}
+const [act,join,why,layer,del,events,review]=row.m[rule],l=D.tapes[row.l],r=D.tapes[row.r],unit=axis==='brake'?'m/s²':'°/s',cuts=D.cuts[Number(['wide','cautious'].includes(rule))][axis];
+$('plotTitle').textContent=(axis==='brake'?'Deceleration':'Yaw rate')+' ('+unit+')';
+$('joined').textContent=join?'Tracks joined':(rule==='radio'||rule==='wide'?'V2X only':'Separate tracks');
+graph(l,r,unit);
+$('checks').innerHTML=table(['Stream','Residual','Limit','History'],['local','radio'].map((k,j)=>{
+const x=row.d[j],a=[l,r][j],used=!(j===0&&['radio','wide'].includes(rule)),limit=cuts[k];
+return [display(k),x===null?'—':x.toFixed(3),used?limit.toFixed(3):'—',!used?'Unused':x==null?(a.length&&a.at(-1)[1]<=1040?'Short':'Missing'):x>limit?'Mismatch':'Consistent']
+}))+'<p class="mini">Residuals compare accumulated motion with changes in '+(axis==='brake'?'speed':'heading')+'. The inter-stream gap limit is '+cuts.gap.toFixed(3)+' '+unit+' when both inputs qualify.</p>';
+$('observations').innerHTML=table(['Track','Sent ms','Seen ms','Actor','Lane','Position m',axis==='brake'?'Speed m/s':'Heading °','Rate '+unit],[...l.map(x=>['Local',...x]),...r.map(x=>['V2X',...x])]);
+$('verdict').innerHTML='<h2>'+names[act]+' → '+names[del]+'</h2><p class="prompt">'+reasons[why]+'</p>'+
+'<div class="pass">'+tag('Layer · '+display(layer),'dim')+(review?tag('Review queued','hold'):'')+'</div>'+
+event('1,000 ms','Warning timestamp',display(row.channel)+' channel condition')+
+event('1,040 ms',names[act]+' requested',policies[rule])+
+(events.length?events.map(([kind,t])=>event(fmt(t)+' ms',names[kind],kind==='receive'?(t>1100?'Past the useful lifetime':'Within the useful lifetime'):'Simulated observation')).join(''):event('—','No receiver evidence','Outcome left unknown'))+
+'<p class="mini">A recorded stop is required for blocking credit. Receipt after 1,100 ms is late.</p>';
+let e='';
+if(row.v){const [test,v]=row.v;e='<div class="contrast"><small>Separate witness check</small><h3>'+display(v.status)+' · '+v.yes+' support / '+v.no+' oppose</h3><p class="mini">'+display(test)+' · '+v.envelopes+' submitted. '+(Object.keys(v.excluded).length?'Excluded '+Object.entries(v.excluded).map(([k,n])=>n+' '+k).join(', ')+'.':'No exclusions.')+'</p></div>'}
+$('evidence').innerHTML=e+'<p class="mini">Evidence record &nbsp; <code>'+(i?'followup/':'')+'records/'+String(row.seq).padStart(4,'0')+'.json</code><br>Event &nbsp; <code>'+row.id+'</code></p>';
+$('compare').innerHTML='<small>Same input and simulated channel</small><h2>Compare every decision</h2>'+table(['Policy','Joined','Requested','Observed','Flagged layer','For review'],methods(i).map(k=>{const x=row.m[k];return [policies[k],x[1]?'Yes':'No',names[x[0]],names[x[4]],display(x[3]),x[6]?'Yes':'—']}),methods(i).indexOf(rule));
+const evt=row.y==='valid'?'A genuine warning':row.y==='fault'?'A sensor-induced false warning':'A misleading warning';
+const twin={sensor_error:'distortion',distortion:'sensor_error',radio_only:'local_blind',local_blind:'radio_only',genuine:'shared_error',shared_error:'genuine'}[row.f];
+$('truth').innerHTML='<div class="info"><b>'+evt+' · '+row.actual.toFixed(3)+' '+unit+' simulated motion</b><p>Hidden unreliable input layer · '+display(row.layer)+'. '+(twin?'The observation pair is identical to “'+family[twin]+'”. A local policy cannot determine which hidden explanation is true.':'This label was used for evaluation only.')+'</p>'+(twin?'<div class="actions"><button id="twin">Compare the identical inputs →</button></div>':'')+'</div>';
+if(twin)$('twin').onclick=()=>{$('family').value=twin;draw();showTruth(true)};
+}
+$('studyPick').onchange=()=>{populate($('family').value,$('rule').value);draw()};
+for(const id of ['group','family','axis','rule'])$(id).onchange=draw;
+populate('other_actor','track');draw();
+const t=V&&V.by_family.shared_error;
+$('votes').innerHTML='<div class="lead"><small>Primary experiment · separate from the gate</small><h1>Can four witnesses still be wrong?</h1><p>Three distinct registered observers must agree about a maneuver. A witness decision never changes the requested action. The follow-up tests the gate alone.</p></div>'+
+(V?'<div class="cards">'+card('Decisive votes',fmt(V.decisive)+' / '+fmt(S.n),pct(V.coverage)+' of trials reached three matching votes.')+
+card('Submitted observations',fmt(V.envelopes),fmt(V.json_bytes)+' serialized bytes, excluding transport overhead.')+
+card('Wrong decisions',fmt(V.wrong)+' / '+fmt(V.decisive),pct(V.risk)+' error rate among decisive votes.','warn')+'</div>'+
+'<article><div class="line"><div><small>Shared observation error</small><h2>Agreement can repeat a common error</h2></div>'+(common?'<button class="primary" id="common">See a mistaken vote →</button>':'')+'</div><p>In '+t.total+' shared-error trials, all observers inherited the same misleading source. '+(t.wrong||0)+' decisions were wrong. The signatures establish which simulated member sent an observation. They cannot establish whether its input was true.</p></article>'+
+'<article><small>Three of four required</small><h2>Outcome by witness condition</h2>'+table(['Condition','Trials','Support','Oppose','Split','Insufficient','Wrong'],Object.entries(V.by_condition).map(([k,x])=>[display(k),x.total,x.support||0,x.oppose||0,x.split||0,x.insufficient||0,x.wrong||0]))+
+'<p>Two dissenting observers intentionally exceed the one-fault assumption. Three copies from the same member count as one vote. Contradictory votes from a member exclude both statements.</p></article><article><small>Envelope checks</small><h2>Why submissions were excluded</h2>'+table(['Reason','Excluded envelopes'],Object.entries(V.excluded).map(([k,n])=>[display(k),n]))+
+'<p>An eligible vote needs a valid Ed25519 signature from the registry, the right run, event and motion type, a timestamp between 970 and 1,000 ms, and arrival by 1,040 ms. This tests a single-round voting rule. It cannot establish a distributed consensus guarantee.</p></article>':
+'<article><h2>Unsigned local run</h2><p>This run has no registered witnesses. Run <code>python3 simulate.py --signed</code> with the optional dependency to enable signed evidence.</p></article>');
+if($('common'))$('common').onclick=()=>{jump(0,common,'track');showTruth(true)};
+$('audit').innerHTML='<div class="lead"><small>Experiment notebook</small><h1>How to check the evidence</h1><p>This standalone page displays saved decisions. Opening it does not recheck signatures. Use the Python source package to repeat verification.</p></div>'+
+'<div class="pairs"><article><small>Simulated inputs</small><h2>Matched motion histories</h2><p>The local track and external warning originate in one generated drive. Deceleration is derived from speed change. Turning uses yaw rate and heading as a proxy. There is no steering-wheel or brake hardware.</p>'+
+'<p>Histories are evaluated over 200, 600 and 1,000 ms when available. The largest absolute discrepancy is compared with a 98th-percentile cutoff from 160 independent calibration groups per motion type.</p>'+
+'<p>The primary test covers '+D.groups+' groups with 14 alternatives per motion type. The high-noise profile scales measurement noise by 2.5. The new seed adds two controls. The prevalence of errors is set by design.</p></article>'+
+'<article><small>Record boundaries</small><h2>What is sealed</h2><p>The first record contains the experiment configuration. Each middle record contains one drive group. The final record contains the scoring key. Primary records retain the two histories and witness submissions when enabled. Follow-up records hold digests of reproducible inputs.</p>'+
+'<p>The simulation record format is '+D.schema+'. The reference comparisons use seeds '+D.seed+' and '+D.next_seed+'. Replay checks outcomes against the recorded decisions. The simulator uses a shared clock, an actor token and a single local evidence store. No operational claim follows from these tests.</p><p>JSON summaries are checked by recomputation. The HTML is a derived display.</p></article></div>'+
+'<article><small>Reproducibility</small><h2>Receipt digests and public keys</h2><p>Use an independently retained copy of the original anchors to verify another run. Values copied only from an untrusted report cannot establish its origin.</p>'+
+D.anchors.map((a,i)=>'<div class="contrast"><b>'+(i?'Follow-up':'Primary')+'</b><br><code>SHA-256 &nbsp; '+a.pin+'</code><br><code>Ed25519 &nbsp; '+(a.public_key||'unsigned run')+'</code></div>').join('')+
+'<p class="mini">The ZIP includes a signed reference. Use <code>python3 simulate.py --verify-example</code> after installing the optional dependency. A new unsigned run needs only standard Python.</p></article>';
+</script>
+</body></html>

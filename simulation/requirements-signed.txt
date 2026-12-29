@@ -1,0 +1,2 @@
+# Optional. Plain replay and all pin checks run on the Python standard library.
+cryptography==50.0.0

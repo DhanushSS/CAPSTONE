@@ -1,12 +1,51 @@
-# CAPSTONE — VerdictTrace
+# CAPSTONE — VerdictTrace 6.1.1
 
-**VerdictTrace- Tamper-Evident, Byzantine-Robust Cross-Layer Drift Attribution for Connected Vehicle Fleets**
+PES University · CSE · Batch 51 · Guide **Prof. Saravanaraj S**
 
-PES University · CSE · Batch 51 · Guide: **Prof. Saravanaraj S**
+**Software simulation · 29 December 2026**
 
-VerdictTrace is a proposed detection, attribution and forensic-evidence system for connected vehicle fleets. It investigates whether independent CAN and V2X analysis, event-matched fleet corroboration and witnessed evidence can improve the distinction between benign changes and attacks.
+When a vehicle reports sudden braking or a turn, should a receiver see that warning? VerdictTrace compares the warning with a local motion track, records the gate’s decision and checks what reached the simulated receiver. A separate group of observers can corroborate the event. GhostTrace preserves the evidence for later review.
 
-**Status: Phase 1 / ESA proposal.** This repository contains the presentation, literature evidence and design plan. The detector, fleet protocol, GhostTrace service, AI investigator, dashboard and datasets have not yet been implemented or experimentally validated. Document-generation code is included; it is not a security-system prototype.
+Everything runs on one computer. There is no hardware, live vehicle connection or road test. The [Phase 1 proposal](docs/proposal.md) describes the original research goals. This page describes the working prototype.
+
+[Four-page overview](simulation/docs/VerdictTrace_6.1.1_Overview.pdf) · [What we built and what remains](simulation/RELEASE_6.1.1.md) · [Architecture and code tour](simulation/README.md#how-the-simulation-works) · [Research review](simulation/docs/research/VerdictTrace_Research_Review.pdf)
+
+## Run the demo
+
+Download and extract the repository. Open **simulation/sim_reference/simulation.html** in a browser. The saved example works offline. GitHub previews the source code of the HTML file.
+
+1. Select **Inspect two vehicles**. Two observations share a timestamp but describe different vehicles. Compare the time-only and event-matching decisions.
+2. Select **Inspect the ignored hold**. The rule mistakenly asks to stop a genuine turning warning at 1,040 ms. The gate forwards it anyway. The receiver logs the arrival at 1,053 ms.
+3. Compare the recorded gate request with the receiver trace. Only an observed stop counts as a confirmed block.
+
+For a fresh run, use Python 3.10 or newer from the repository root.
+
+```sh
+cd simulation
+python3 simulate.py --version
+python3 simulate.py --open
+python3 -m unittest discover -s tests
+```
+
+The [setup instructions](simulation/README.md#start-with-the-simulation) explain how to enable signed observers and verify the two saved experiments.
+
+## Results so far
+
+| Study | What we measured | What we learned |
+| --- | --- | --- |
+| [96-case pilot](simulation/docs/measurement.md) | The time-only rule stopped 10 of 48 valid warnings. Event matching stopped none. | Checking the vehicle involved avoids a specific error in the pilot. |
+| [Independent benchmarks](simulation/docs/benchmark.md) | Separate checks on 143,444 CAN frames and 902,120 V2X test receptions. | Strong overall detection scores hid missed categories. The datasets cannot establish delivery for a shared event. |
+| [1,680 primary trials](simulation/sim_reference/summary.json) | Event matching blocked 183 genuine and 184 misleading warnings. Time alone blocked 236 and 185. | Matching the actor, lane and position blocked 53 fewer genuine warnings and one fewer misleading warning. |
+| [Four simulated witnesses](simulation/verdicttrace/sim/fleet.py) | At least three agreed in 1,260 primary cases. They were wrong in 90. | Every wrong majority shared the same bad observation. Signatures authenticate statements without proving their accuracy. |
+| [1,920 follow-up trials](simulation/sim_reference/followup/summary.json) | The cautious rule blocked 0 of 1,080 valid and 77 of 720 misleading warnings. It marked 1,113 cases for review. | A mistaken hold went unenforced and 280 valid outcomes remained unknown. Zero confirmed false blocks does not establish safety. |
+
+The two main studies cover **3,600 cases**. Related alternatives share the same drive history. These counts describe controlled scenarios. They cannot estimate error rates on public roads. Longer histories, an independent evidence store, human review and a read-only AI investigator remain future work.
+
+## Research and project history
+
+The [expanded review](simulation/docs/research/VerdictTrace_Research_Review.pdf) and [searchable evidence index](simulation/docs/research/VerdictTrace_Evidence_Index.html) map **155 sources and technical records** to supporting evidence, limitations and prior work. The earlier research scores refer to the proposal. See the [experiment notes](simulation/docs/simulation.md) for the subsequent tests.
+
+The original project title was *VerdictTrace — Tamper-Evident, Byzantine-Robust Cross-Layer Drift Attribution for Connected Vehicle Fleets*. The archived architecture and team plan below record the initial objectives. The experiments demonstrate only the capabilities listed above.
 
 ## Team and planned responsibilities
 
@@ -17,13 +56,13 @@ VerdictTrace is a proposed detection, attribution and forensic-evidence system f
 | Shreya R D | PES2UG24CS680 | GhostTrace evidence verification |
 | Amruta Karoshi | PES2UG24CS675 | Read-only AI investigator and analyst dashboard |
 
-All four members share responsibility for integration, held-out experiments, bench measurements and manuscript preparation.
+All four members share responsibility for integration, held-out experiments, simulation measurements and manuscript preparation.
 
-## Research library
+## Phase 1 research library
 
 Browse [all 97 catalog records](research/phase1-esa/master-catalog.md#all-97-records) for linked titles, publication details, relevance and evidence status. The catalog contains 96 literature records and one standalone dataset. For a paper cited in the presentation or report, use the [ESA reference numbers](research/phase1-esa/README.md).
 
-## Start here
+## Phase 1 documents
 
 | Material | Contents |
 |---|---|
@@ -38,13 +77,15 @@ Browse [all 97 catalog records](research/phase1-esa/master-catalog.md#all-97-rec
 | [Architecture](docs/architecture.md) | Independent detectors, shared attribution, fleet corroboration, GhostTrace and bounded AI |
 | [CAN + V2X integration clarification](docs/can-v2x-integration.md) | Prior integration work and the difference between feature fusion and shared attribution |
 | [Evaluation plan](docs/evaluation-plan.md) | Baselines, scenario labels, ablations and success measures |
-| [Feasibility and roadmap](docs/feasibility-and-roadmap.md) | INR 20,000 planning ceiling, available hardware and staged milestones |
+| [Feasibility and roadmap](docs/feasibility-and-roadmap.md) | Historical cost estimates and roadmap, superseded by the simulation-only scope |
 | [Literature index](research/README.md) | Original-paper links and evidence status, including one later comparison paper |
 | [Earlier presentation text and notes](docs/presentation-notes.md) | Searchable snapshot of the archived 12-slide deck |
 
 The ESA presentation follows the October Review 1 revision. Earlier presentation files and proposal documents remain available as historical material. The expanded research guide and integration clarification contain additional literature analysis. The 2026 dual-domain IDS reference appears in the latest presentation and is documented separately; it is not included in the 13-paper PDF.
 
 ## Proposed architecture
+
+This diagram preserves the Phase 1 design. The [implemented architecture](simulation/README.md#how-the-simulation-works) shows which components run in 6.1.1.
 
 ```mermaid
 flowchart TD
@@ -68,6 +109,8 @@ flowchart TD
 Cross-layer correlation modifies confidence; it does not independently establish an attack or clear a strong single-layer alert. The AI investigator is downstream of canonical verdicts and evidence verification. It has no authority to control a vehicle or rewrite those records.
 
 ## Planned evaluation
+
+This is the original plan. The [6.1.1 report](simulation/RELEASE_6.1.1.md) separates completed experiments from open work.
 
 The team plans to compare CAN-only, V2X-only and synchronized CAN/V2X observations from the same event. Cause-labelled scenarios will track attribution errors and cases where the available evidence supports no verdict. In the simulated message-delivery test, receiver logs will show which warnings arrived, including genuine warnings incorrectly withheld.
 

@@ -1,0 +1,9 @@
+# Byte-level verification needs stable content on every platform.
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.cjs text eol=lf
+*.pdf binary
+reference/** -text
+
+sim_reference/** -text

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace · Detection benchmarks</title>
+<style>
+:root{--ink:#102b3f;--mut:#466173;--teal:#006854;--pale:#e8f5ee;--line:#d5e1de;--dark:#0d2638;--clay:#ae4c28;--sand:#fbeee4}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1140px;margin:auto;padding:0 28px}header{background:var(--dark);color:white;padding:24px 0 35px;border-top:5px solid #81e1c0}
+header p{color:#d2e4eb;max-width:805px;font-size:17px}header small{color:#97e5c9}.brand,.over{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700}.brand span{display:flex;gap:9px;align-items:center}.brand svg{width:27px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,45px);letter-spacing:-1.4px;margin:30px 0 7px;line-height:1.13}
+h2{font-size:24px;letter-spacing:-.55px;line-height:1.24;margin-top:4px}h3{font-size:19px;margin-top:4px}
+small{display:block;font:600 11px/1.45 ui-monospace,Consolas,monospace;color:var(--teal);text-transform:uppercase;letter-spacing:1.15px}
+main{padding-top:24px!important;padding-bottom:24px!important}section,.card{margin-bottom:18px;background:white;border:1px solid var(--line);border-radius:13px;padding:23px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:18px 22px}.card b{display:block;font-size:32px;line-height:1.3;letter-spacing:-.8px;margin:4px 0}
+.card:last-child{background:var(--sand);border-color:#f3dcc8}.card:last-child small{color:#923c1a}
+.card span,p,li,footer{color:var(--mut);font-size:14.5px}p{margin-top:10px}b{color:var(--ink)}a,summary{color:var(--teal)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin:16px 0 4px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:11px 12px;border-bottom:1px solid #deebe7}thead th{background:var(--ink);color:white;font-size:12px;letter-spacing:.2px}th:first-child{text-align:left}tbody tr:nth-child(even){background:#f4f8f7}
+tbody th{text-align:left}.set tbody tr:last-child{color:var(--teal);background:var(--pale)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 24px}label{cursor:pointer;padding:9px 15px;font-size:14px;font-weight:600;border-radius:7px;border:1px solid #b9ccc8} label:hover{border-color:var(--teal)}
+input.tab{opacity:0;width:1px;height:1px;position:absolute}.set{display:none}.over p{font-size:13.5px;margin:0}.over h2{font-size:21px}.review{padding:18px 20px;background:#f1f6f6;margin:18px 0 0;border-radius:9px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 21px;font-size:14px}.legend span:before{content:"";display:inline-block;height:9px;width:9px;border-radius:6px;margin-right:7px}
+.strip{margin:14px 0 9px;height:15px;display:flex;overflow:hidden;border-radius:5px}
+.strip i:first-child,.legend span:first-child:before{background:var(--teal)}.strip i:nth-child(2),.legend span:nth-child(2):before{background:#cc852b}
+.strip i:nth-child(3),.legend span:nth-child(3):before{background:#8b9ea7}
+details{margin-top:12px}summary{font-size:14px;cursor:pointer;font-weight:650}ul{padding-left:16px;margin-bottom:0}li{margin:9px 0}
+code{font-size:12px;overflow-wrap:anywhere}footer{padding:3px 0 14px}.note{padding:13px 17px;border-left:3px solid var(--clay);background:var(--sand);margin-top:14px;font-size:14px}
+@@styles@@
+@media(max-width:760px){.wrap{padding:0 13px}.cards{display:block;margin-bottom:15px}.card{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;align-items:center;padding:12px;margin-bottom:6px}
+.card b{grid-column:2;grid-row:1/3;text-align:right;font-size:25px}.card span{font-size:12px}section{padding:15px}nav{display:grid;grid-template-columns:1fr 1fr}label{font-size:13px;padding:8px 10px}
+h2{font-size:21px}.review{padding:13px}.brand small{font-size:10px}header{padding-bottom:25px}h1{margin-top:20px}.scroll{border-right:1px solid var(--line)}}
+@media print{body{background:white}header{color:var(--ink);background:white;padding:10px 0 0}header p,header small{color:var(--mut)}.set{display:block!important;break-inside:avoid;margin:18px 0}nav,.tab{display:none}
+section{border:0;padding:0}table{font-size:10px}thead th{font-size:10px;background:#e5f3ee;color:var(--ink)}td,th{padding:6px}h2{break-after:avoid}.scroll{overflow:visible}details{display:none}h1{font-size:26px}.wrap{padding:0}section:first-of-type,.review{break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><span><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 4l12 22L27 4M9 4l6 11 6-11" stroke="#8ee6c8" stroke-width="3"/></svg>VerdictTrace</span><small>Batch 51 &nbsp; / &nbsp; Benchmarks v@@version@@</small></div>
+<h1>Which warnings did the models miss?</h1>
+<p>The braking model with history caught @@brake@@ of labelled highway braking receptions. On highway sudden stops, its recall fell to @@stop@@. Select a scenario to inspect both misses and false alarms.</p></div></header>
+<main class="wrap"><div class="cards">@@overview@@</div>
+<section><small>01 &nbsp; / &nbsp; VeReMi NextGen · Simulated V2X</small>
+<h2>Recall by scenario</h2><p>Recall is the share of positive labels flagged automatically. Each model uses its own validation cutoff. Rates apply to received messages. The two variants of each road environment reuse the same underlying broadcast keys.</p>
+@@radio_table@@
+<p>Current message and Braking + history were trained only on highway braking. Mixed training adds sudden stops. The 5 s model also uses recent motion consistency and a deeper tree. Its difference cannot be attributed to memory alone.</p></section>
+<section><small>02 &nbsp; / &nbsp; Compare alerts and review workload</small>
+<h2>Follow one scenario</h2>
+@@controls@@<nav aria-label="Test scenario">@@labels@@</nav>
+@@pages@@
+</section>
+<section><small>03 &nbsp; / &nbsp; GEM-CAN · Recorded vehicle data</small>
+<h2>A high F1 score hides two complete misses</h2><p>Of 42,405 positive frames, 41,080 belong to a traffic flood. Both methods caught that category and missed every labelled brake and steering tampering frame.</p>
+@@can_table@@
+<div class="note">The byte model flagged 60 of 15,000 normal frames in the clean tail. In the mixed capture it flagged 210 of 1,039 normal frames. Neither rule is ready to block warnings.</div>
+<p>We fitted both rules on 70,000 normal frames and reserved the next 15,000 for calibration. The final 15,000 clean frames and all 43,444 frames from the separate mixed recording were held out. The model uses no capture timestamps.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; Audit notes</small><h2>How to read these numbers</h2>
+<details open><summary>Models and limits</summary>
+<p>Precision counts correct alerts among all alerts. FPR counts false alerts among negative labels. F1 combines precision and recall. A dash means the denominator is zero. A false alarm is a model flag, not a missed delivery.</p>
+<p>The validation false positive limit was 1% per training scenario for automatic alerts. An exploratory 2% limit defines the wider manual review queue. Neither is a guaranteed limit on new traffic. @@validation@@</p>
+<p>The recorded CAN capture and simulated V2X data belong to different events. This evaluation cannot measure joint attribution, policy blocking or road safety. The separate 96-case replay evaluates the message path.</p></details>
+<details><summary>Source archives and SHA-256 checksums</summary>
+<p>GEM-CAN v2 · Tavasoli and colleagues · CC BY-NC 3.0. VeReMi NextGen v1 · Hermann and colleagues · CC BY 4.0. The linked records identify the source archives. This page contains derived results.</p><ul>@@sources@@</ul></details></section>
+<footer>VerdictTrace &nbsp; / &nbsp; Private capstone work &nbsp; · &nbsp; 29 December 2026 &nbsp; · &nbsp; Offline report. No live vehicle connection.</footer>
+</main></body></html>

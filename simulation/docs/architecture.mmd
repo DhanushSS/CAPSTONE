@@ -1,0 +1,20 @@
+flowchart TD
+    A["Local perception track • CAN CSV"] --> C["Decode frame and check motion"]
+    B["Lead vehicle report • V2X JSONL"] --> D["Validate fields and check motion"]
+    C --> E["Time, actor, lane and position match"]
+    D --> E
+    E --> F["Pattern, hypothesis or unknown"]
+    F --> G["Simulated allow, reject or quarantine"]
+    G --> I["Simulated gate and channel"]
+    H["Channel schedule"] --> I
+    I --> J["Observer capture and reconciliation"]
+    J --> K["GhostTrace event record"]
+    G --> K
+    K --> L["Simulated witness • receipt and optional copy"]
+    L --> M["Check receipt, chain and exact bytes"]
+    K --> M
+    M --> N["Score verified trial"]
+    T["Hidden scenario truth • scoring only"] --> N
+    N --> O["Read-only replay and metrics"]
+    P["Planned • independent fleet corroboration"] -.-> F
+    M -.-> R["Planned • cited investigation assistant"]

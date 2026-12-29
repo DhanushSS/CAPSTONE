@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace · Replay lab</title>
+<style>
+:root{color-scheme:light;--navy:#102b3f;--slate:#476172;--teal:#006b5c;--line:#d3e1df;--bg:#f3f6f4;--mint:#d6f5e9;--aqua:#89e5cc;--orange:#97461d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1190px;margin:auto;padding:0 32px}
+header{background:var(--navy);color:white;border-top:5px solid var(--aqua)}
+.brand,.spread,.actions,.switch,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}.brand{font-weight:750;font-size:19px;letter-spacing:-.6px}
+.k,small,th,.mono{font:600 11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:1px}
+.k{color:var(--teal)}header .k{color:var(--aqua)}
+header .wrap{padding-top:23px;padding-bottom:30px}
+header p{margin:6px 0 0;color:#ccdfeb;font-size:16px;max-width:700px}
+h1,h2,h3,p{margin:0}h1{margin-top:26px;font-size:clamp(30px,4vw,46px);line-height:1.14;letter-spacing:-1.6px}
+h2{font-size:23px;letter-spacing:-.6px;line-height:1.25}h3{font-size:16px}
+main.wrap{padding-top:26px;padding-bottom:35px}
+section,details.box{background:white;border-radius:13px;border:1px solid var(--line);margin-bottom:20px;padding:23px}
+strong,b,th{font-weight:650}button,select{font:inherit;cursor:pointer;color:inherit}
+select,button{padding:10px 13px;border:1px solid #b5c9c7;border-radius:8px;background:white;font-size:14px;font-weight:600}
+button:hover,select:hover{border-color:var(--teal);background:#edf8f4}button[aria-pressed=true],button.primary{border-color:var(--teal);color:white;background:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dd8101;outline-offset:3px}select{max-width:100%}
+.spread .k{margin-bottom:5px}label{font-size:14px;font-weight:650}label select{margin-left:6px}
+.actions{gap:8px}.switch{gap:6px}.switch button{padding:8px 13px;font-size:13px}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 22px}
+.picker button{text-align:left;display:flex;align-items:center;gap:11px;line-height:1.35;min-height:54px}
+.picker small{opacity:.8}hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.compact,.muted{color:var(--slate);font-size:14px}.compact{font-size:13px}.muted{margin-top:7px}
+#methodRow{margin-bottom:13px}
+.flow{display:grid;grid-template-columns:1.13fr 1fr 1fr;gap:12px}
+.tile{border-radius:10px;background:#f0f5f5;padding:16px;min-width:0}
+.tile.dark{background:var(--navy);color:white}.tile.dark .k{color:var(--aqua)}.tile.dark p{color:#d6e7f0}
+.tile h3{font-size:21px;letter-spacing:-.4px;line-height:1.2;margin:10px 0}
+.tile p{font-size:14px;color:var(--slate)}
+.tile.warn{background:#fbeee3}.warn .k{color:var(--orange)}
+.sample{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:10px 0}
+.sample b{font-variant-numeric:tabular-nums}.tracks{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.chip{font:600 12px/1.5 ui-monospace,monospace;background:#e4eeed;color:#214b51;padding:5px 9px;border-radius:5px}
+#answer{padding:15px;background:#fff4df;border-left:3px solid #dd8101;margin-top:13px;font-size:15px;border-radius:5px}
+#answer h3{margin-bottom:5px}.story{font-size:14px;margin:14px 0;padding:12px 14px;border-left:3px solid var(--teal);background:#edf7f2;border-radius:3px}
+.tablebox{overflow:auto}table{border-collapse:collapse;min-width:540px;width:100%;margin:14px 0 8px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 10px}
+th{font-size:10px;background:#edf2f3;color:#395062}td:first-child{font-weight:650}
+.summary tr:first-child td{background:#e5f6ef;color:#03544a}
+details{margin-top:15px}summary{cursor:pointer;font-weight:650;font-size:14px;color:var(--teal)}
+code{font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}#sec{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+#sec>div{padding:13px 0 0}.mono{letter-spacing:.3px;color:var(--slate)}
+#bar{display:flex;border-radius:6px;overflow:hidden;height:10px;background:#e3ecec;margin-top:15px}#bar i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:13px;margin-top:9px}.dot{height:9px;width:9px;display:inline-block;border-radius:50%;margin-right:6px}
+footer{color:var(--slate);padding:0 1px 10px;font-size:13px}.badge{padding:5px 9px;letter-spacing:1px;border:1px solid #5f918f;border-radius:6px}
+@media(max-width:840px){.picker{grid-template-columns:repeat(2,1fr)}.flow,#sec{grid-template-columns:1fr}.wrap{padding:0 17px}.tile{padding:14px}.flow{gap:8px}.actions{width:100%}section,details.box{padding:16px}.brand{font-size:17px}header .wrap{padding-bottom:23px}}
+@media(max-width:450px){.picker button{font-size:13px;padding:9px 8px;gap:6px}.picker small{font-size:10px}.switch button{padding:8px;font-size:12px}header p{font-size:14px}.actions label{display:block;width:100%}.actions select{display:block;width:100%;margin:5px 0 0}.k{font-size:10px}}
+@media print{section{break-inside:avoid}.picker,.actions,button{display:none}body{background:white}.wrap{padding:0}header{background:white;color:var(--navy)}header p,header .k{color:var(--slate)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="spread"><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3 4l12 22L27 4M9 4l6 11 6-11" stroke="#8ee6c8" stroke-width="3"/></svg>VerdictTrace</div><span class="k badge">Review 1 &nbsp; / &nbsp; Synthetic replay</span></div>
+<h1>Did the warning get through?</h1>
+<p>Compare the decision with the receiver’s record. The same @@CASES@@ cases run through three policies across @@GROUPS@@ simulated drives.</p>
+</div></header>
+<main class="wrap">
+<noscript><section>Open this file in a browser with JavaScript enabled to inspect individual warnings. The measured summary is below.</section></noscript>
+<section id="lab" hidden>
+<div class="spread"><div><div class="k">01 &nbsp; / &nbsp; Inspect a warning</div><h2 id="name">Choose an event</h2></div>
+<div class="actions"><label>Drive <select id="group"></select></label><button id="reset">Reset</button></div></div>
+<div id="picker" class="picker"></div>
+<div id="methodRow" class="spread"><div id="methods" class="switch"><button data-method="v2x_only">V2X only</button><button data-method="time_only">Time only</button><button data-method="event_match">Event match</button></div><span id="case" class="mono"></span></div>
+<div class="flow" aria-live="polite">
+<div class="tile"><div class="k">1 &nbsp; Observations</div><div id="signals"></div><p id="join"></p></div>
+<div class="tile dark"><div id="at" class="k">2 &nbsp; Decision</div><h3 id="act"></h3><p id="why"></p></div>
+<div class="tile" id="end"><div class="k">3 &nbsp; Receiver evidence</div><h3 id="outcome"></h3><p id="trace"></p></div>
+</div>
+<div class="tracks" id="chips"></div>
+<div class="story" id="story"></div>
+<div class="spread"><button id="reveal" class="primary" aria-controls="answer" aria-expanded="false">Reveal simulator truth</button><span class="compact">Decision cutoff 1,040 ms &nbsp;·&nbsp; Timely through 1,100 ms</span></div>
+<div id="answer" hidden></div>
+<details><summary>View the observation log and evidence ID</summary>
+<p class="muted">The local CAN track estimates the vehicle ahead. V2X contains the transmitted report. Times use the same laboratory clock.</p>
+<div class="tablebox"><table><thead><tr><th>Stream</th><th>Actor</th><th>Sent · ms</th><th>Observed · ms</th><th>Lane</th><th>Position · m</th><th>Speed · m/s</th><th>Accel. · m/s²</th></tr></thead><tbody id="samples"></tbody></table></div>
+<div class="mono" id="record"></div>
+</details>
+</section>
+<section>
+<div class="k">02 &nbsp; / &nbsp; Whole batch</div><h2>Three policies, identical inputs</h2>
+<p class="muted">A confirmed block needs a complete gate trace. Network loss, delay and missing evidence are counted separately.</p>
+<div class="tablebox"><table><thead><tr><th>Policy</th><th>Valid blocked ↓</th><th>Malicious blocked ↑</th><th>Hypotheses made</th><th>Delivery unknown</th></tr></thead><tbody class="summary">@@ROWS@@</tbody></table></div>
+<p class="compact">The valid and malicious columns exclude sensor faults. Hypotheses cover observable patterns. They do not identify an attacker.</p>
+<div id="bar" aria-hidden="true"></div><div class="legend" id="legend"></div>
+<div id="sec">
+<div><h3>What the receiver changes</h3><p class="muted">With event matching, @@UNCERTAIN@@ of @@TOTAL@@ valid warnings lack complete evidence. The channel lost @@LOST@@ warnings and delivered @@LATE@@ late. In @@BYPASS@@ cases, an intended stop still reached the receiver.</p></div>
+<div><h3>Known limitation</h3><p class="muted">Both tracks can repeat the same false signal. Agreement can then look exactly like genuine braking. Each drive contains eight related cases. These results are integration checks.</p></div>
+</div></section>
+<details class="box"><summary>03 &nbsp; / &nbsp; GhostTrace evidence receipt</summary>
+<p class="muted">@@CASES@@ canonical records checked when exported. @@SIGNED@@. This page is a snapshot. Use the Python verifier and an independently saved anchor to check the files again.</p>
+<p class="k" style="margin-top:13px">Receipt SHA-256</p><code>@@PIN@@</code>
+<p class="muted">The receipt covers observations, decisions and endpoint traces. Scenario labels, charts and this HTML are outside its scope. The witness and gateway are simulated on the same computer.</p></details>
+<footer>VerdictTrace &nbsp; / &nbsp; Batch 51 &nbsp; · &nbsp; Offline simulation only &nbsp; · &nbsp; No vehicle interfaces</footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), rows=JSON.parse($("data").textContent);
+const names={genuine:"Matching tracks",rate_change:"Faster reporting",sensor:"Conflict A",local:"Local discrepancy",external:"Extreme value",coordinated:"Matching tracks B",unrelated:"Overlapping traffic",ambiguous:"Conflict B"};
+const methods=[...document.querySelectorAll("[data-method]")], groups=[...new Set(rows.map(r=>r.truth.group))];
+const title=s=>String(s).replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const colors={received:"#007869",blocked:"#214866",lost:"#b96728",late:"#d8a845",unknown:"#89989f"};
+const outcomes={received:"Arrived on time",lost:"Channel loss",blocked:"Stop confirmed",unknown:"Delivery unknown",late:"Arrived late"};
+const events={forward:"Forwarded",receive:"Received",channel_loss:"Channel loss",gate_stop:"Gate stopped forwarding"};
+let group=groups[0], family="unrelated", method="event_match", truthVisible=false;
+function choose(){
+ const items=rows.filter(r=>r.truth.group===group);
+ const selected=items.find(r=>r.truth.family===family)||items[0];
+ family=selected.truth.family;
+ return selected;
+}
+function picker(){
+ const items=rows.filter(r=>r.truth.group===group).sort((a,b)=>Object.keys(names).indexOf(a.truth.family)-Object.keys(names).indexOf(b.truth.family));
+ $("picker").replaceChildren();
+ items.forEach((r,i)=>{
+ const b=document.createElement("button");
+ b.innerHTML="<small>0"+(i+1)+"</small>"+esc(names[r.truth.family]||title(r.truth.family));
+ b.setAttribute("aria-pressed",String(family===r.truth.family));
+ b.onclick=()=>{family=r.truth.family;truthVisible=false;render()};$("picker").appendChild(b);
+ });
+}
+function render(){
+ const r=choose(), row=r.methods[method], d=row.decision, key=r.truth;
+ $("group").value=String(group);picker();
+ methods.forEach(b=>b.setAttribute("aria-pressed",String(method===b.dataset.method)));
+ $("name").textContent=names[family]||title(family);
+ $("case").textContent="Event "+r.case;
+ $("signals").innerHTML=[["CAN",d.can],["V2X",d.v2x]].map(([s,x])=>'<div class="sample"><span>'+s+'</span><b>'+(x.accel===null?"—":(x.accel/100).toFixed(2)+" m/s²")+'</b></div>').join("");
+ $("join").textContent=method==="v2x_only"?"Local track excluded.":d.joined?(method==="time_only"?"Paired by time alone.":"Time, actor, lane and position agree."):"No matching local track.";
+ $("act").textContent=title(d.action.toLowerCase());$("why").textContent=d.reason;
+ $("at").textContent="2   Decision  /  "+d.decision_ms+" ms";
+ $("outcome").textContent=outcomes[row.delivery];$("end").className="tile"+(row.delivery==="received"&&d.action==="ALLOW"?"":" warn");
+ $("trace").textContent=row.capture.events.map(([k,t])=>events[k]+" at "+t+" ms.").join(" ")||"Incomplete observation. A missing record cannot establish suppression.";
+ $("chips").innerHTML=["CAN · "+title(d.can.status),"V2X · "+title(d.v2x.status),"Hypothesis · "+title(d.hypothesis)].map(x=>'<span class="chip">'+esc(x)+'</span>').join("");
+ const t=r.methods.time_only, e=r.methods.event_match;
+ const comparison=t.decision.action!==e.decision.action?"Time only requests "+t.decision.action+". Event matching requests "+e.decision.action+". A simultaneous report from another actor changes the time-only result.":"Both fusion rules request "+e.decision.action+" on this warning.";
+ $("story").textContent=row.delivery==="unknown"?"The receiver capture is missing. Do not infer a successful block from the policy log.":d.action!=="ALLOW"&&["received","late"].includes(row.delivery)?"Control failure in the simulation. The gateway requested a stop, but the receiver observed the message.":comparison;
+ $("reveal").textContent=truthVisible?"Hide simulator truth":"Reveal simulator truth";
+ $("reveal").setAttribute("aria-expanded",String(truthVisible));$("answer").hidden=!truthVisible;
+ $("answer").innerHTML=truthVisible?"<h3>"+esc(title(key.cause))+" · "+esc(title(key.validity))+"</h3>True acceleration "+(key.physical_accel/100).toFixed(2)+" m/s². "+
+ (family==="coordinated"?"Both streams repeat misleading braking. The detector missed this case.":family==="sensor"||family==="ambiguous"?"Conflicts A and B are observationally identical. Different hidden causes require the same local decision.":"This answer becomes available only after the decisions are recorded."):"";
+ $("samples").innerHTML=[["CAN",r.can],["V2X",r.v2x]].flatMap(([s,list])=>list.map(x=>"<tr>"+[s,x.actor,x.tx_ms,x.seen_ms,x.lane,x.x_cm/100,x.speed_cms/100,x.accel_cmps2/100].map(n=>"<td>"+esc(n)+"</td>").join("")+"</tr>")).join("");
+ $("record").textContent="records/"+String(r.seq).padStart(4,"0")+".json  ·  "+r.case+"  ·  v"+r.version;
+}
+for(const g of groups){$("group").add(new Option("Drive "+String(g).padStart(2,"0"),String(g)))}
+$("group").onchange=()=>{group=Number($("group").value);truthVisible=false;render()};
+methods.forEach(b=>b.onclick=()=>{method=b.dataset.method;render()});
+$("reset").onclick=()=>{group=groups[0];family="unrelated";method="event_match";truthVisible=false;render()};
+$("reveal").onclick=()=>{truthVisible=!truthVisible;render()};
+for(const [k,c] of Object.entries(colors)){
+ const n=rows.filter(r=>r.methods.event_match.delivery===k).length;
+ $("bar").innerHTML+='<i style="width:'+100*n/rows.length+'%;background:'+c+'"></i>';
+ $("legend").innerHTML+='<span><span class="dot" style="background:'+c+'"></span>'+title(k)+' '+n+'</span>';
+}
+render();$("lab").hidden=false;
+</script></body></html>
