@@ -1,10 +1,40 @@
 # VerdictTrace benchmarks
 
+**30 December 2026 · Simulation only** · [One-page report](reports/VerdictTrace_Drift_Benchmarks.pdf) · [Offline comparison](studies/drift/VerdictTrace_Drift_Lab.html) · [Technical note](studies/drift/PAPER.md) · [Full table](studies/drift/results/benchmarks.csv)
+
+## New speed and distance comparison
+
+On 200 fresh SUMO drives, the combined method found 1,055 more shared-source faults than the previous checkpoint rule. The paired 95% interval was 976 to 1,137 more across 5,000 whole-drive resamples. Most of the gain came from a new simulated distance reading every second. These 300 fresh drives are separate from the earlier experiment below.
+
+| Approach | SUMO correct / 3,000 open faults | SUMO coverage | Stop-and-start correct / 1,500 open faults |
+| --- | ---: | ---: | ---: |
+| Previous fixed-offset checkpoint | 1,559 | 49.44% | 1,092 |
+| Earlier two-sided review | 2,144 | 51.88% | 1,191 |
+| Speed alone with five-second gap | 1,443 | 48.96% | 1,367 |
+| Extra distance alone with five-second gap | 2,538 | 53.52% | 1,296 |
+| **Combined with five-second gap** | **2,614** | **53.84%** | **1,397** |
+
+The combined rule recovered 87.13% of the open shared faults on SUMO. It answered 12,921 of 24,000 total checkpoints, leaving 11,079 unresolved. None of the five methods added errors in these two conditions. The SUMO set retained three earlier errors and the 100 stop-and-start drives retained one. Median extra waiting time for combined SUMO diagnoses was one second, with a 3.5-second maximum.
+
+### What can go wrong?
+
+| Controlled test | Comparison | Outcome |
+| --- | --- | --- |
+| Both position records and the reference speed drifted, with the new distance reading still reliable | Previous checkpoint vs combined on the new SUMO set | 5,035 vs 0 added errors |
+| A one-second healthy interval separated two faults | Previous checkpoint vs combined, per 1,000 trials | 0 vs 954 false alarms |
+| A fault lasted 100 ms | Previous checkpoint vs combined, per 1,000 trials | 894 vs 551 detections |
+| Distance increased by an extra metre every second | Uncorrected vs corrected on 100 additional SUMO drives | 4,845 vs 0 added errors |
+| Distance error lasted only ten seconds | Uncorrected vs corrected on those same 100 drives | 385 vs 377 added errors |
+
+The combined approach needs at least five healthy seconds between faults and an independently reliable distance reading. Its correction assumes a constant bias and reads the entire two-minute recording. Keep these options off unless their assumptions are justified. [Timing data](studies/drift/results/timing.csv) · [Correction data](studies/drift/results/offset_summary.csv) · [Reproduction guide](studies/drift/README.md)
+
+## Earlier checkpoint study
+
 **30 December 2026 · Simulation only** · [One-page PDF](reports/VerdictTrace_Benchmarks_Updated.pdf) · [Technical study](studies/checkpoint/PAPER.md) · [Full table](studies/checkpoint/benchmarks.csv)
 
-Two speed readings can agree even when both copy the wrong vehicle. The new rule checks a single instant against a range of speeds supported by a separate reference. It was better at telling short faults apart from healthy gaps, but the earlier review resolved more cases on ordinary drives.
+Two speed readings can agree even when both copy the wrong vehicle. The fixed-offset rule checks a single instant against a range of speeds supported by a separate reference. It was better at telling short faults apart from healthy gaps, but the earlier review resolved more cases on ordinary drives.
 
-## Main comparison
+### Earlier main comparison
 
 We tested 300 SUMO drives and 200 stop-and-start drives under radio congestion. Each drive supplied 120 checkpoints. The reference had a 1% chance per five-second block of an extra ±1 m/s offset. Earlier stages left 4,500 and 3,000 shared faults unresolved. Each row starts from the same unresolved cases within its drive set. Counts are additional correct and wrong diagnoses.
 
@@ -22,7 +52,7 @@ The main rule needs reliable sample times and a known lane. It allows 100 ms for
 
 [SUMO summary](studies/checkpoint/results/standard/summary.json) · [Stop-and-start summary](studies/checkpoint/results/stop_start/summary.json) · [Late-packet analysis](studies/checkpoint/results/standard/followup.json)
 
-## Timing tests
+### Earlier timing tests
 
 | Separate test | Earlier two-sided review | New checkpoint rule |
 | --- | ---: | ---: |
@@ -31,7 +61,7 @@ The main rule needs reliable sample times and a known lane. It allows 100 ms for
 
 These [timing trials](studies/checkpoint/results/timing/timing.csv) reused 100 trajectories with complete inputs, a deliberately biased reference and no earlier stages. **89.4%** measures detection of those particular short faults. Overall performance depends on the test conditions.
 
-## Where the method fails
+### Where the earlier method fails
 
 - When both position records and the speed reference drifted together, the fixed-offset rule with a second-track check made 7,557 wrong calls.
 - A separate rule allowing one change in the offset detected 10,258 of 12,000 simulated faults and raised zero alarms on 12,000 paired healthy checks with one random change. With two changes it made 147 errors. See the [offset experiment](studies/checkpoint/results/switching/switching.json).

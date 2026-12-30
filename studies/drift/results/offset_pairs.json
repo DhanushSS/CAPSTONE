@@ -1,0 +1,34 @@
+{
+  "corrected minus fixed": {
+    "n_drives": 100,
+    "net": 225,
+    "paired_95": [
+      181,
+      269
+    ]
+  },
+  "corrected minus raw": {
+    "n_drives": 100,
+    "net": -237,
+    "paired_95": [
+      -311,
+      -167
+    ]
+  },
+  "corrected minus speed": {
+    "n_drives": 100,
+    "net": 202,
+    "paired_95": [
+      140,
+      269
+    ]
+  },
+  "corrected minus two_sides": {
+    "n_drives": 100,
+    "net": -13,
+    "paired_95": [
+      -70,
+      42
+    ]
+  }
+}

@@ -10,17 +10,17 @@ Everything runs on one computer. There is no hardware, live vehicle connection o
 
 ## Latest benchmarks
 
-[One-page PDF](reports/VerdictTrace_Benchmarks_Updated.pdf) · [Results and limitations](BENCHMARKS.md) · [Checkpoint study](studies/checkpoint/PAPER.md) · [480 benchmark rows](studies/checkpoint/benchmarks.csv)
+[One-page PDF](reports/VerdictTrace_Drift_Benchmarks.pdf) · [Benchmark summary](BENCHMARKS.md) · [Offline comparison](studies/drift/VerdictTrace_Drift_Lab.html) · [Methods and limitations](studies/drift/PAPER.md)
 
-What if two channels agree because both copied the wrong vehicle’s speed? We compared several ways to check the speed at one instant. The new rule caught **894 of 1,000** simulated 100 ms faults. In a separate test it raised **zero false alarms in 1,000 healthy gaps** between faults. The earlier review found more faults across standard drives. The new rule also needs reliable sample times and a known lane, and can wait up to four extra seconds for reference data.
+What if two channels agree because both copied the wrong vehicle’s speed? In **200 fresh SUMO drives**, the previous checkpoint rule identified **1,559 of 3,000** unresolved shared faults. Combining speed evidence with a separate simulated distance reading identified **2,614 of 3,000**. Coverage rose from 49.44% to 53.84% across 24,000 checkpoints. Three earlier errors remained.
 
-Download the [checkpoint viewer](studies/checkpoint/VerdictTrace_Checkpoint_Lab.html) and open it offline to compare the experiments. The [motion study](studies/motion/PAPER.md) and [speed study](studies/speed/STUDY.md) explain how the earlier rules were developed. All results concern simulated observations.
+This improvement requires a reliable extra reading each second and at least five healthy seconds between faults. In isolated one-second gaps, the combined rule raised 954 false alarms in 1,000 trials. The [previous checkpoint](studies/checkpoint/PAPER.md) handled short faults better. The new interval rule is disabled by default. Review the [timing trials](studies/drift/results/timing.csv) and the [distance correction](studies/drift/results/offset_summary.csv) before choosing a method.
 
 ### Reproduce the results
 
-[Code and data guide](studies/README.md) · [Simulated drive archives](studies/records) · [Simulation lab](simulation/README.md) · [SUMO telemetry](simulation/sumo_study/results) · [Identity study](simulation/START_IDENTITY.md)
+[Code and data guide](studies/README.md) · [Drift experiment](studies/drift/README.md) · [Simulation lab](simulation/README.md) · [SUMO telemetry](simulation/sumo_study/results) · [Identity study](simulation/START_IDENTITY.md)
 
-Run `python3 -B studies/restore.py` from the repository root before running the three study verifiers. It restores the recorded inputs and checks each one against its original checksum. The reports and offline viewers open directly.
+Run `python3 -B studies/drift/verify.py` to check the new files. The drift experiment reads compressed records directly. Run `python3 -B studies/restore.py` before verifying the earlier speed, motion and checkpoint studies. Download any of the HTML viewers and open them offline.
 
 ## Original 6.1.1 baseline
 

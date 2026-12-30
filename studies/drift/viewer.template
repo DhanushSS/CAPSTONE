@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>VerdictTrace · Drift results</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#103640;font:16px/1.55 system-ui,sans-serif}
+header{background:#103640;color:white;border-top:5px solid #38c6a9}main,.wrap{width:min(1080px,92%);margin:auto}
+.wrap{padding:25px 0 30px}.brand,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand span,dt,label,small,footer{font-size:.8rem;font-weight:600;letter-spacing:.015em}.brand span{color:#b5e9dc}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);margin:.5em 0 .2em;line-height:1.15}p{margin:.35em 0 1em}
+.wrap p{color:#e1eced;max-width:74ch;margin-bottom:0}form{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px;margin:23px 0 18px}
+label{display:grid;gap:5px;color:#31525a;min-width:0}select{width:100%;border:1px solid #8ba6a5;border-radius:6px;padding:11px 9px;font:inherit;font-size:.93rem;background:white;color:#12343d}
+select:focus{outline:3px solid #13a080}dl{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;background:#e1eee9;border-radius:8px}
+dl>div{padding:17px 20px}dd{font-size:1.76rem;font-weight:720;margin:0;font-variant-numeric:tabular-nums}dt{color:#345b61}h2{font-size:1.23rem;line-height:1.3;margin:23px 0 4px}
+.card{background:white;border-radius:7px;overflow:hidden;border:1px solid #dce5e0}
+table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{padding:9px 14px;border-bottom:1px solid #e1e8e4;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;width:33%}thead{background:#204952;color:white;font-size:.8rem}
+tr:last-child td{border-bottom:0}.focus{background:#e4f6ef;font-weight:700}.error{color:#a13c18;font-weight:700}
+.bar{display:block;margin-top:3px;height:4px;background:#dcebe7;border-radius:2px}.bar i{display:block;background:#087c68;height:100%;border-radius:2px}
+#note,#unit{font-size:.92rem;color:#3b5b60;max-width:96ch}aside{margin:22px 0 14px;background:#fff2e4;border-left:4px solid #b34b1d;padding:14px 18px;color:#733315;font-size:.92rem}
+footer{padding:20px 0 28px;color:#49606a}#help{font-size:.9rem;color:#3b5b60}a{color:#006452}
+[hidden]{display:none!important}
+@media(max-width:750px){form{grid-template-columns:1fr;gap:9px}dl>div{padding:10px 8px}dd{font-size:1.26rem}dt{font-size:.74rem}td,th{padding:8px 5px;font-size:.79rem;overflow-wrap:anywhere}thead th{font-size:.72rem}.all{display:none}#unit{font-size:.86rem}th:first-child,td:first-child{width:38%}main,.wrap{width:94%}.wrap{padding-bottom:22px}}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><b>VerdictTrace</b><span>SIMULATION ONLY &nbsp; / &nbsp; 30 DEC 2026</span></div>
+<h1>Can we trust the speed reading?</h1><p>Two channels can copy the wrong car and still agree. Compare the evidence each rule used, the faults it found and the mistakes it made.</p></div></header>
+<main><form onsubmit="return false">
+<label>Experiment<select id="mode"><option value="main">Speed and distance</option><option value="offset">Distance correction</option><option value="timing">Time between faults</option></select></label>
+<label id="driveLabel">Drive set<select id="drive"></select></label>
+<label>Test condition<select id="test"></select></label></form>
+<div aria-live="polite"><h2 id="title"></h2><p id="note"></p><dl id="summary"></dl></div>
+<div class="card"><table aria-label="Method comparison"><thead id="cols"></thead><tbody id="rows"></tbody></table></div>
+<p id="unit"></p><aside id="warning"></aside><p id="help"></p>
+<footer>VerdictTrace research team <span>Offline results · 684 comparisons and 11 timing tests</span></footer>
+</main>
+<script type="application/json" id="raw">DATA_ROWS</script>
+<script>
+const data=JSON.parse(document.getElementById("raw").textContent);
+const el=id=>document.getElementById(id), fmt=x=>Number(x).toLocaleString("en-US");
+const labels={sumo_new:"New SUMO · 200",stops_new:"New stop-and-start · 100",sumo_reused:"Earlier SUMO · 300",stops_reused:"Earlier stop-and-start · 200",sumo_offset:"Correction SUMO · 100",stops_offset:"Correction stop-and-start · 100"};
+const titles={block_glitch:"Occasional speed offsets",coherent_both:"Both position tracks drift",continuous:"Rapidly varying speed error",step:"Speed offset changes once",split:"Speed and position from different cars",time_error:"Incorrect sample times",distance_drift:"Extra distance reading drifts",all_drift:"All distance records drift",clean:"Original distance readings",bias:"Constant +1 m per second",uniform:"Random constant offset per drive",burst:"Ten-second distance error",coherent:"Distance and speed drift together",continuousTiming:"Continuous fault",one_tick_fault:"100 ms fault"};
+const names={earlier:"Earlier stages only",two_sides:"Earlier two-sided rule",bounded:"Bounded checkpoint",fixed:"Fixed-offset checkpoint",veto:"Fixed offset with track check",fixed_late:"Fixed offset with late radio",point:"Direct speed test",speed:"Speed with 5 s gap",distance:"Distance with 5 s gap",combined:"Combined with 5 s gap",speed_late:"Speed with late radio",combined_late:"Combined with late radio",combined_gap10:"Combined with 1 s gap",combined_gap20:"Combined with 2 s gap",raw:"Uncorrected combination",corrected:"Full-record correction",corrected20:"Correction with 2 s gap"};
+const select=(id,items)=>el(id).replaceChildren(...items.map(([value,label])=>new Option(label,value)));
+const sections={main:["sumo_new","stops_new","sumo_reused","stops_reused"],offset:["sumo_offset","stops_offset","sumo_new","stops_new","sumo_reused","stops_reused"]};
+function mode(){
+ const m=el("mode").value, timing=m==="timing";
+ el("driveLabel").hidden=timing;
+ select("drive",(sections[m]||[]).map(k=>[k,labels[k]]));
+ if(timing){
+   select("test",data.timing.map(x=>[x.case,x.case.startsWith("gap_")?(Number(x.case.split("_")[1])/10)+" s healthy gap":titles[x.case==="continuous"?"continuousTiming":x.case]]));
+   el("test").value="gap_10";
+ }else{
+   const keys=[...new Set(data[m].map(r=>r.condition+"|"+(r.link||"busy")))];
+   select("test",keys.map(k=>[k,titles[k.split("|")[0]]+(m==="main"?(k.endsWith("busy")?" · busy":" · clear"):"")]));
+ }
+ render();
+}
+function stats(rows){el("summary").innerHTML=rows.map(([label,number])=>"<div><dt>"+label+"</dt><dd>"+number+"</dd></div>").join("")}
+function render(){
+ const m=el("mode").value,d=el("drive").value,t=el("test").value, [key,link]=t.split("|");
+ const timing=m==="timing";
+ if(timing){
+   const rec=data.timing.find(r=>r.case===t), bad=rec.measure==="false";
+   const keys=["point","speed","distance","combined","combined_gap10","combined_gap20"];
+   el("title").textContent=bad?"How many healthy gaps were flagged?":"How many faults were detected?";
+   el("note").textContent="1,000 isolated trials from 100 reused trajectories. Earlier decisions are bypassed. The gap in a method name is its assumed minimum healthy separation.";
+   stats([["Checks",fmt(rec.n)],["Direct speed",fmt(rec.point)],["Combined, 5 s",fmt(rec.combined)]]);
+   el("cols").innerHTML="<tr><th>Method</th><th>"+(bad?"False alarms":"Detections")+"</th><th>Rate</th></tr>";
+   el("rows").innerHTML=keys.map(k=>'<tr class="'+(k==="combined"?"focus":"")+'"><td>'+names[k]+'</td><td class="'+(bad&&Number(rec[k])?"error":"")+'">'+fmt(rec[k])+'</td><td>'+(100*rec[k]/rec.n).toFixed(1)+'%</td></tr>').join("");
+   el("unit").textContent=bad?"Lower counts are better. Each checkpoint lies between two faults.":"Higher counts are better. The 100 ms case lasts one tick.";
+   el("warning").textContent="Never fill a gap without a justified lower bound on the duration of healthy readings. A short gap can otherwise be mistaken for part of a longer fault.";
+   el("help").textContent="The point test uses a broad speed bound. The previous fixed-offset method used stronger assumptions in its separate timing experiment.";
+   return;
+ }
+ const rows=data[m].filter(r=>r.cohort===d&&r.condition===key&&(r.link||"busy")===link);
+ const focus=m==="main"?"combined":"corrected",r=rows.find(x=>x.method===focus);
+ el("title").textContent=m==="main"?"Speed and distance with a five-second gap":"Correction using the whole recording";
+ el("note").textContent=fmt(r.checkpoints)+" checkpoints. Earlier stages left "+fmt(r.open_shared)+" shared-source faults unresolved. The highlighted method is the one being tested.";
+ stats([["Correct additions",fmt(r.correct)],["Wrong additions",fmt(r.wrong)],["All answered",Number(r.coverage_pct).toFixed(2)+"%"]]);
+ el("cols").innerHTML="<tr><th>Method</th><th>Correct</th><th>Wrong</th><th>Coverage</th><th class='all'>All errors</th></tr>";
+ el("rows").innerHTML=rows.map(x=>'<tr class="'+(x.method===focus?"focus":"")+'"><td>'+names[x.method]+'</td><td>'+fmt(x.correct)+'<span class="bar"><i style="width:'+(100*x.correct/x.open_shared)+'%"></i></span></td><td class="'+(Number(x.wrong)?"error":"")+'">'+fmt(x.wrong)+'</td><td>'+Number(x.coverage_pct).toFixed(2)+'%</td><td class="all">'+fmt(x.all_errors)+'</td></tr>').join("");
+ el("unit").textContent="Correct and wrong count new diagnoses. Bars show the fraction of open shared faults recovered. Coverage includes earlier decisions, even incorrect ones. The highlighted rule had "+fmt(r.all_errors)+" errors in total.";
+ const caution={burst:"A temporary bias breaks the assumption of a constant offset. The corrected rule can still make many wrong calls.",split:"The reference packet pairs two different cars. These attribution rules require correctly paired evidence.",time_error:"Incorrect acquisition times undermine the speed bound.",distance_drift:"A systematic distance error can produce many false diagnoses. See Distance correction for a separate test.",all_drift:"The extra measurement has also drifted. More answers can mean many more mistakes."};
+ el("warning").textContent=caution[key]||(m==="main"?"The combined method needs a separate simulated distance reading and at least five healthy seconds between faults. Its extra measurement can fail.":"The correction reads the entire two-minute drive. It assumes a constant distance bias and at most 24 seconds with a wrong local source.");
+ el("help").textContent=m==="main"?"The main controls use a 100 ms deadline. Late-radio variants allow an extra second for the original packet. The speed test ignores longitudinal positions.":"This follow-up was designed after a failure in the reused sample. The correction cohorts are additional drives. The other four cohorts repeat the earlier inputs.";
+}
+el("mode").onchange=mode;el("drive").onchange=render;el("test").onchange=render;mode();
+</script></body></html>

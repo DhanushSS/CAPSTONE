@@ -1,0 +1,12 @@
+case,n,measure,point,speed,distance,combined,combined_gap10,combined_gap20
+gap_1,1000,false,0,581,930,972,561,869
+gap_10,1000,false,0,559,898,954,0,585
+gap_20,1000,false,0,538,850,937,0,0
+gap_40,1000,false,0,494,0,600,0,0
+gap_49,1000,false,0,444,0,444,0,0
+gap_50,1000,false,0,0,0,0,0,0
+gap_51,1000,false,0,0,0,0,0,0
+gap_60,1000,false,0,0,0,0,0,0
+gap_99,1000,false,0,0,0,0,0,0
+one_tick_fault,1000,detected,551,551,0,551,551,551
+continuous,1000,detected,551,586,930,973,567,874

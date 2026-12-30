@@ -1,31 +1,33 @@
 # Reproduce the VerdictTrace speed studies
 
-[One-page benchmark report](../reports/VerdictTrace_Benchmarks_Updated.pdf) · [Interpret the results](../BENCHMARKS.md) · [Earlier simulation lab](../simulation/README.md)
+[One-page benchmark report](../reports/VerdictTrace_Drift_Benchmarks.pdf) · [Interpret the results](../BENCHMARKS.md) · [Earlier simulation lab](../simulation/README.md)
 
-All three studies use simulated driving. The reports, result tables and self-contained HTML viewers work without restoring any inputs. Download the HTML files and open them in a browser. Each study folder preserves the files and checksums from its original run. References to local or private copies describe the work at that time. This public snapshot includes the code, simulated observations and recorded results. The [6.1.1 branch](https://github.com/DhanushSS/CAPSTONE/tree/6.1.1) preserves the original prototype.
+All four studies use simulated driving. The reports, result tables and self-contained HTML viewers work without restoring any inputs. Download the HTML files and open them in a browser. Each study folder preserves the files and checksums from its original run. References to local or private copies describe the work at that time. This public snapshot includes the code, simulated observations and recorded results. The [6.1.1 branch](https://github.com/DhanushSS/CAPSTONE/tree/6.1.1) preserves the original prototype.
 
 | Study | What changed | Read | Inspect |
 | --- | --- | --- | --- |
 | Speed | A stricter vote tolerates a biased reference but loses correct diagnoses. | [Study](speed/STUDY.md) · [Run instructions](speed/README.md) | [Viewer](speed/VerdictTrace_Speed_Study.html) · [Results](speed/results) |
 | Motion | A check on both sides of a checkpoint uses displacement to recover missed cases. It can cross a healthy gap. | [Paper](motion/PAPER.md) · [Run instructions](motion/README.md) | [Viewer](motion/VerdictTrace_Motion_Study.html) · [Results](motion/all_results.csv) |
 | Checkpoint | A single-instant test handles shorter faults under stricter timing and lane assumptions. | [Paper](checkpoint/PAPER.md) · [Run instructions](checkpoint/README.md) | [Viewer](checkpoint/VerdictTrace_Checkpoint_Lab.html) · [Results](checkpoint/benchmarks.csv) |
+| Drift | A conditional gap test combines speed and an extra simulated distance reading. An offline correction tests constant distance bias. | [Paper](drift/PAPER.md) · [Run instructions](drift/README.md) | [Viewer](drift/VerdictTrace_Drift_Lab.html) · [Results](drift/results/benchmarks.csv) |
 
 ## Check the saved studies
 
 Use a fresh download or clone of the repository. Run these commands from its top folder with Python 3.12. The checks below use the standard library and work offline.
 
 ```sh
+(cd studies/drift && python3 -B verify.py && python3 -B -m unittest test_drift)
 python3 -B studies/restore.py
 (cd studies/speed && python3 -B verify.py && python3 -B -m unittest test_guard test_witness)
 (cd studies/motion && python3 -B verify.py && python3 -B -m unittest test_motion test_boundaries)
 (cd studies/checkpoint && python3 -B verify.py && python3 -B -m unittest test_checkpoint test_change test_review)
 ```
 
-To restore a single study, pass its name to the first command, for example `python3 -B studies/restore.py checkpoint`. The script checks the archives and input hashes. It leaves matching files in place and stops before overwriting any changed input. To recompute each analysis, follow that study’s run instructions after restoration. Regenerating the underlying traffic with SUMO is optional and needs its own dependencies.
+The drift study reads compressed inputs directly. It uses five additional archives with 500 new drives in [drift](drift/README.md), alongside earlier inputs. To restore a single earlier study, pass its name to the first command, for example `python3 -B studies/restore.py checkpoint`. The script checks the archives and input hashes. It leaves matching files in place and stops before overwriting any changed input. To recompute each analysis, follow that study’s run instructions after restoration. Regenerating the underlying traffic with SUMO is optional and needs its own dependencies.
 
 ## Find the original records
 
-The [archive index](records/index.json) maps 13 ZIP files to their original folders. They contain 1,800 distinct compressed JSON files. Two studies share 300 drives and two share 100 timing inputs. The script restores 2,200 file paths in total. Reused cases are paired observations and should be counted only once when counting distinct inputs.
+For the original three studies, the [archive index](records/index.json) maps 13 ZIP files to their original folders. They contain 1,800 distinct compressed JSON files. Two studies share 300 drives and two share 100 timing inputs. The script restores 2,200 file paths in total. Reused cases are paired observations and should be counted only once when counting distinct inputs.
 
 | Input numbers | Use |
 | --- | --- |

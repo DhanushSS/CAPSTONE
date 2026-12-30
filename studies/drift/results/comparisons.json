@@ -1,0 +1,250 @@
+{
+  "stops_new": {
+    "combined minus fixed": {
+      "n_drives": 100,
+      "net": 305,
+      "new_only": 319,
+      "old_only": 14,
+      "paired_95": [
+        278,
+        330
+      ]
+    },
+    "combined minus fixed_late": {
+      "n_drives": 100,
+      "net": 66,
+      "new_only": 103,
+      "old_only": 37,
+      "paired_95": [
+        44,
+        88
+      ]
+    },
+    "combined minus speed": {
+      "n_drives": 100,
+      "net": 30,
+      "new_only": 30,
+      "old_only": 0,
+      "paired_95": [
+        11,
+        53
+      ]
+    },
+    "combined minus two_sides": {
+      "n_drives": 100,
+      "net": 206,
+      "new_only": 232,
+      "old_only": 26,
+      "paired_95": [
+        176,
+        239
+      ]
+    },
+    "speed minus bounded": {
+      "n_drives": 100,
+      "net": 336,
+      "new_only": 336,
+      "old_only": 0,
+      "paired_95": [
+        307,
+        364
+      ]
+    },
+    "speed minus fixed": {
+      "n_drives": 100,
+      "net": 275,
+      "new_only": 297,
+      "old_only": 22,
+      "paired_95": [
+        242,
+        305
+      ]
+    }
+  },
+  "stops_reused": {
+    "combined minus fixed": {
+      "n_drives": 200,
+      "net": 696,
+      "new_only": 723,
+      "old_only": 27,
+      "paired_95": [
+        649,
+        743
+      ]
+    },
+    "combined minus fixed_late": {
+      "n_drives": 200,
+      "net": 218,
+      "new_only": 275,
+      "old_only": 57,
+      "paired_95": [
+        182,
+        255
+      ]
+    },
+    "combined minus speed": {
+      "n_drives": 200,
+      "net": 92,
+      "new_only": 92,
+      "old_only": 0,
+      "paired_95": [
+        57,
+        133
+      ]
+    },
+    "combined minus two_sides": {
+      "n_drives": 200,
+      "net": 443,
+      "new_only": 491,
+      "old_only": 48,
+      "paired_95": [
+        399,
+        487
+      ]
+    },
+    "speed minus bounded": {
+      "n_drives": 200,
+      "net": 743,
+      "new_only": 743,
+      "old_only": 0,
+      "paired_95": [
+        697,
+        790
+      ]
+    },
+    "speed minus fixed": {
+      "n_drives": 200,
+      "net": 604,
+      "new_only": 658,
+      "old_only": 54,
+      "paired_95": [
+        552,
+        656
+      ]
+    }
+  },
+  "sumo_new": {
+    "combined minus fixed": {
+      "n_drives": 200,
+      "net": 1055,
+      "new_only": 1104,
+      "old_only": 49,
+      "paired_95": [
+        976,
+        1137
+      ]
+    },
+    "combined minus fixed_late": {
+      "n_drives": 200,
+      "net": 694,
+      "new_only": 770,
+      "old_only": 76,
+      "paired_95": [
+        604,
+        786
+      ]
+    },
+    "combined minus speed": {
+      "n_drives": 200,
+      "net": 1171,
+      "new_only": 1171,
+      "old_only": 0,
+      "paired_95": [
+        1023,
+        1322
+      ]
+    },
+    "combined minus two_sides": {
+      "n_drives": 200,
+      "net": 470,
+      "new_only": 538,
+      "old_only": 68,
+      "paired_95": [
+        408,
+        531
+      ]
+    },
+    "speed minus bounded": {
+      "n_drives": 200,
+      "net": 630,
+      "new_only": 630,
+      "old_only": 0,
+      "paired_95": [
+        537,
+        727
+      ]
+    },
+    "speed minus fixed": {
+      "n_drives": 200,
+      "net": -116,
+      "new_only": 338,
+      "old_only": 454,
+      "paired_95": [
+        -234,
+        -9
+      ]
+    }
+  },
+  "sumo_reused": {
+    "combined minus fixed": {
+      "n_drives": 300,
+      "net": 1527,
+      "new_only": 1608,
+      "old_only": 81,
+      "paired_95": [
+        1430,
+        1630
+      ]
+    },
+    "combined minus fixed_late": {
+      "n_drives": 300,
+      "net": 980,
+      "new_only": 1099,
+      "old_only": 119,
+      "paired_95": [
+        868,
+        1098
+      ]
+    },
+    "combined minus speed": {
+      "n_drives": 300,
+      "net": 1574,
+      "new_only": 1574,
+      "old_only": 0,
+      "paired_95": [
+        1400,
+        1754
+      ]
+    },
+    "combined minus two_sides": {
+      "n_drives": 300,
+      "net": 686,
+      "new_only": 816,
+      "old_only": 130,
+      "paired_95": [
+        621,
+        753
+      ]
+    },
+    "speed minus bounded": {
+      "n_drives": 300,
+      "net": 1015,
+      "new_only": 1015,
+      "old_only": 0,
+      "paired_95": [
+        905,
+        1129
+      ]
+    },
+    "speed minus fixed": {
+      "n_drives": 300,
+      "net": -47,
+      "new_only": 545,
+      "old_only": 592,
+      "paired_95": [
+        -173,
+        75
+      ]
+    }
+  }
+}
