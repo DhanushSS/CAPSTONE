@@ -1,16 +1,26 @@
-# CAPSTONE — VerdictTrace 6.1.1
+# CAPSTONE · VerdictTrace
 
 PES University · CSE · Batch 51 · Guide **Prof. Saravanaraj S**
 
-**Software simulation · 29 December 2026**
+**Software simulation · 30 December 2026**
 
 When a vehicle reports sudden braking or a turn, should a receiver see that warning? VerdictTrace compares the warning with a local motion track, records the gate’s decision and checks what reached the simulated receiver. A separate group of observers can corroborate the event. GhostTrace preserves the evidence for later review.
 
 Everything runs on one computer. There is no hardware, live vehicle connection or road test. The [Phase 1 proposal](docs/proposal.md) describes the original research goals. This page describes the working prototype.
 
-[Four-page overview](simulation/docs/VerdictTrace_6.1.1_Overview.pdf) · [What we built and what remains](simulation/RELEASE_6.1.1.md) · [Architecture and code tour](simulation/README.md#how-the-simulation-works) · [Research review](simulation/docs/research/VerdictTrace_Research_Review.pdf)
+## Latest benchmarks
 
-## Run the demo
+[One-page PDF](reports/VerdictTrace_Benchmarks_Updated.pdf) · [Results and limitations](BENCHMARKS.md) · [Checkpoint study](studies/checkpoint/PAPER.md) · [480 benchmark rows](studies/checkpoint/benchmarks.csv)
+
+What if two channels agree because both copied the wrong vehicle’s speed? We compared several ways to check the speed at one instant. The new rule caught **894 of 1,000** simulated 100 ms faults. In a separate test it raised **zero false alarms in 1,000 healthy gaps** between faults. The earlier review found more faults across standard drives. The new rule also needs reliable sample times and a known lane, and can wait up to four extra seconds for reference data.
+
+Download the [checkpoint viewer](studies/checkpoint/VerdictTrace_Checkpoint_Lab.html) and open it offline to compare the experiments. The [motion study](studies/motion/PAPER.md) and [speed study](studies/speed/STUDY.md) explain how the earlier rules were developed. All results concern simulated observations.
+
+## Original 6.1.1 baseline
+
+[Preserved branch](https://github.com/DhanushSS/CAPSTONE/tree/6.1.1) · [Four-page overview](simulation/docs/VerdictTrace_6.1.1_Overview.pdf) · [What we built and what remains](simulation/RELEASE_6.1.1.md) · [Architecture and code tour](simulation/README.md#how-the-simulation-works) · [Research review](simulation/docs/research/VerdictTrace_Research_Review.pdf)
+
+## Run the 6.1.1 demo
 
 Download and extract the repository. Open **simulation/sim_reference/simulation.html** in a browser. The saved example works offline. GitHub previews the source code of the HTML file.
 
@@ -29,7 +39,7 @@ python3 -m unittest discover -s tests
 
 The [setup instructions](simulation/README.md#start-with-the-simulation) explain how to enable signed observers and verify the two saved experiments.
 
-## Results so far
+## Original 6.1.1 results
 
 | Study | What we measured | What we learned |
 | --- | --- | --- |
@@ -39,7 +49,7 @@ The [setup instructions](simulation/README.md#start-with-the-simulation) explain
 | [Four simulated witnesses](simulation/verdicttrace/sim/fleet.py) | At least three agreed in 1,260 primary cases. They were wrong in 90. | Every wrong majority shared the same bad observation. Signatures authenticate statements without proving their accuracy. |
 | [1,920 follow-up trials](simulation/sim_reference/followup/summary.json) | The cautious rule blocked 0 of 1,080 valid and 77 of 720 misleading warnings. It marked 1,113 cases for review. | A mistaken hold went unenforced and 280 valid outcomes remained unknown. Zero confirmed false blocks does not establish safety. |
 
-The two main studies cover **3,600 cases**. Related alternatives share the same drive history. These counts describe controlled scenarios. They cannot estimate error rates on public roads. Longer histories, an independent evidence store, human review and a read-only AI investigator remain future work.
+The two main studies cover **3,600 cases**. Related alternatives share the same drive history. These counts describe controlled scenarios. They cannot estimate error rates on public roads. The newer speed studies use different test cases and scoring rules. Their counts are reported separately above.
 
 ## Research and project history
 

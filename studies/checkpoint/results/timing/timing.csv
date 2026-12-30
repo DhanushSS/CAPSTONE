@@ -1,0 +1,11 @@
+condition,n,kind,nominal,guard,two_sides,untimed,bounded,calibrated
+gap_1,1000,wrong,787,569,774,0,0,0
+gap_10,1000,wrong,1000,0,969,0,0,0
+gap_20,1000,wrong,1000,0,963,0,0,0
+gap_40,1000,wrong,1000,0,920,0,0,0
+gap_60,1000,wrong,1000,0,800,0,0,0
+gap_80,1000,wrong,1000,0,422,0,0,0
+gap_98,1000,wrong,1000,0,0,0,0,0
+gap_99,1000,wrong,1000,0,0,0,0,0
+continuous,1000,correct,797,573,784,188,551,894
+one_tick_fault,1000,correct,1000,124,124,188,551,894

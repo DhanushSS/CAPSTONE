@@ -1,0 +1,59 @@
+{
+  "standard_offsets/busy": {
+    "extra_calls": 547,
+    "grid_wait_correct": 3893,
+    "grid_wait_wrong": 0,
+    "lost": 1144,
+    "n": 20496,
+    "overlap": 568,
+    "past_block": 94,
+    "planned_correct": 2368,
+    "planned_wrong": 0,
+    "radio_missing": 576,
+    "rejected_grid": 0,
+    "sum_wait_ms": 6014442,
+    "wait_ms_max": 4000,
+    "wait_radio_correct": 2915,
+    "wait_radio_wrong": 0
+  },
+  "standard_offsets/clear": {
+    "grid_wait_correct": 3972,
+    "grid_wait_wrong": 0,
+    "lost": 787,
+    "n": 17502,
+    "overlap": 787,
+    "planned_correct": 2970,
+    "planned_wrong": 0,
+    "rejected_grid": 0,
+    "sum_wait_ms": 6120000,
+    "wait_ms_max": 4000,
+    "wait_radio_correct": 2970,
+    "wait_radio_wrong": 0
+  },
+  "uniform_offsets/busy": {
+    "extra_calls": 568,
+    "grid_wait_correct": 3225,
+    "grid_wait_wrong": 3342,
+    "n": 20496,
+    "past_block": 100,
+    "planned_correct": 2442,
+    "planned_wrong": 0,
+    "rejected_grid": 3129,
+    "sum_wait_ms": 6225918,
+    "wait_ms_max": 4000,
+    "wait_radio_correct": 3010,
+    "wait_radio_wrong": 0
+  },
+  "uniform_offsets/clear": {
+    "grid_wait_correct": 3289,
+    "grid_wait_wrong": 2815,
+    "n": 17502,
+    "planned_correct": 3066,
+    "planned_wrong": 0,
+    "rejected_grid": 2697,
+    "sum_wait_ms": 6332000,
+    "wait_ms_max": 4000,
+    "wait_radio_correct": 3066,
+    "wait_radio_wrong": 0
+  }
+}

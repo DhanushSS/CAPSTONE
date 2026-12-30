@@ -1,0 +1,52 @@
+{
+  "constant": {
+    "bounded_correct": 10095,
+    "bounded_wrong": 0,
+    "calibrated_correct": 10832,
+    "calibrated_wrong": 0,
+    "healthy": 12000,
+    "one_change_correct": 10256,
+    "one_change_wrong": 0,
+    "shared": 12000
+  },
+  "middle_step": {
+    "bounded_correct": 10082,
+    "bounded_wrong": 0,
+    "calibrated_correct": 5209,
+    "calibrated_wrong": 1380,
+    "healthy": 12000,
+    "one_change_correct": 10185,
+    "one_change_wrong": 0,
+    "shared": 12000
+  },
+  "random_step": {
+    "bounded_correct": 10087,
+    "bounded_wrong": 0,
+    "calibrated_correct": 6829,
+    "calibrated_wrong": 465,
+    "healthy": 12000,
+    "one_change_correct": 10258,
+    "one_change_wrong": 0,
+    "shared": 12000
+  },
+  "standard_step": {
+    "bounded_correct": 1368,
+    "bounded_wrong": 0,
+    "calibrated_correct": 1528,
+    "calibrated_wrong": 1294,
+    "healthy": 15996,
+    "one_change_correct": 1464,
+    "one_change_wrong": 0,
+    "shared": 4500
+  },
+  "two_changes": {
+    "bounded_correct": 10074,
+    "bounded_wrong": 0,
+    "calibrated_correct": 2697,
+    "calibrated_wrong": 478,
+    "healthy": 12000,
+    "one_change_correct": 9375,
+    "one_change_wrong": 147,
+    "shared": 12000
+  }
+}
