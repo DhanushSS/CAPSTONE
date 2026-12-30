@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>VerdictTrace · Motion evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#132e37;font:16px/1.52 system-ui,sans-serif;--deep:#10323b;--a:#00685d;--muted:#50666b;--line:#d8e1de;--warn:#9d4119;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1100px,92%);margin:auto}header{background:var(--deep);color:white;padding:28px 0 30px}
+.brand,.heading,.row,.quick{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.brand,.tag{font-weight:700;letter-spacing:1.65px;text-transform:uppercase;font-size:12px}
+.brand strong{font-size:17px;letter-spacing:0;text-transform:none}.brand{color:#a5e4d3}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,45px);letter-spacing:-.035em;line-height:1.1;margin:19px 0 10px}h2{font-size:21px;letter-spacing:-.022em}h3{font-size:17px}header p{max-width:810px;color:#daebe7}
+p{max-width:86ch}section{background:white;border:1px solid var(--line);border-radius:16px;margin-top:18px;padding:23px}
+button,select,input{font:inherit;accent-color:var(--a)}select,button{border:1px solid #b1c5c0;color:var(--deep);border-radius:8px;background:white;padding:9px 12px;min-height:41px;cursor:pointer}select{display:block;width:100%;font-size:15px;min-width:0;margin-top:6px}label{min-width:0;display:block;font-size:14px;font-weight:650}
+button:hover{background:#e3f4ee}button{font-size:14px;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67625;outline-offset:3px}
+.grid3,.grid2,.stats{display:grid;gap:20px;grid-template-columns:1fr 1.4fr .8fr}.grid2{grid-template-columns:1fr 1fr;gap:32px}
+.grid3{margin:15px 0}.small,small,td small{color:var(--muted);font-size:14px;line-height:1.55}#notice{font-size:14px;border-left:4px solid #0d7c6d;background:#edf8f3;padding:11px 14px;margin-top:12px}
+#notice.warn{border-color:#bb5620;background:#fff1e5;color:#733909}
+.quick{justify-content:flex-start;margin-top:14px;gap:8px}.quick button{padding:6px 10px;min-height:34px}
+.stats{grid-template-columns:repeat(4,1fr);gap:0;margin:20px 0 10px}
+.stats>div{padding:0 20px;border-left:1px solid var(--line)}.stats>div:first-child{padding-left:0;border-left:0}
+.stats span{display:block;font-size:14px;color:var(--muted)}.stats output{display:block;font-size:clamp(28px,4vw,38px);font-weight:700;color:var(--a);letter-spacing:-.03em;line-height:1.3}
+output.bad{color:var(--warn)}label output{color:var(--a);font-size:16px}
+input{width:100%;margin:8px 0 3px;cursor:pointer}.rule{border:0;border-top:1px solid var(--line);margin:20px 0}
+.chart{padding-top:9px}.bars{display:grid;grid-template-columns:42px 1fr 60px;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.track{height:13px;background:#e8efeb;overflow:hidden;border-radius:3px}.track i{display:block;background:#0d7e70;height:100%}.bars b{text-align:right}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0 10px;font-size:15px}th,td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}th:first-child,td:first-child{text-align:left}tr.active{background:#e4f6ef;font-weight:650}td.error{color:#93390e;font-weight:700}
+.tag{color:var(--a);margin-bottom:4px}.reading{background:#eef5f1;padding:15px 18px;border-radius:10px}.reading h3{margin-bottom:8px}
+details p,details h3{margin-top:12px}summary{font-weight:650;font-size:18px;cursor:pointer}footer{font-size:13px;color:var(--muted);padding:22px 0 36px}noscript{padding:20px;display:block}
+@media(max-width:750px){section{padding:16px}.grid3,.grid2{grid-template-columns:1fr;gap:14px}.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stats>div{padding:0 9px}.stats>div:nth-child(odd){padding-left:0;border:none}.stats span,.stats small{font-size:13px}header{padding:22px 0}.brand{font-size:10px}.brand strong{font-size:16px}th,td{font-size:13px;padding:9px 6px}th:first-child,td:first-child{min-width:105px}}
+@media print{header{background:white;color:var(--deep)}header p,.brand{color:var(--deep)}body{background:white}button,input{display:none}section,.grid2,table{break-inside:avoid}section{border:0;padding:10px 0}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><strong>VerdictTrace</strong><span>Simulation study &nbsp; / &nbsp; 30 Dec 2026</span></div>
+<h1>Can a longer record settle the diagnosis?</h1>
+<p>Sometimes both speed channels report another car’s speed. Compare the guarded decision with a review that checks the target’s recorded travel before and after the same checkpoint.</p>
+</div></header>
+<noscript>Enable JavaScript to explore the saved data, or read all_results.csv in the package.</noscript>
+<main>
+<section aria-labelledby="sel">
+<div class="heading"><h2 id="sel">Choose a test</h2><button id="reset">Reset to main result</button></div>
+<div class="grid3">
+<label>Drive set<select id="batch"><option value="standard">New · Standard route</option><option value="braking">New · Stronger braking</option><option value="archive">Earlier · Replay</option></select></label>
+<label>Observation condition<select id="case"></select></label>
+<label>Radio link<select id="link"><option value="busy">Congested</option><option value="clear">Clear</option></select></label>
+</div>
+<div class="small" id="context"></div>
+<div role="status" id="notice"></div>
+<div class="quick"><span class="small">Try a failure</span><button id="drift">Position drift</button><button id="wrongcar">Wrong vehicle</button><button id="late">After the fault</button></div>
+</section>
+<section aria-labelledby="result">
+<div class="heading"><h2 id="result">Effect of the extra evidence</h2><div class="small">300 drives · 36,000 checkpoints</div></div>
+<div class="stats" aria-live="polite">
+<div><span>Correct recoveries</span><output id="gain"></output><small id="frac"></small></div>
+<div><span>New mistakes</span><output id="wrong"></output><small>Beyond the guard</small></div>
+<div><span>Total coverage</span><output id="cover"></output><small id="by"></small></div>
+<div><span>All errors</span><output id="err"></output><small id="prior"></small></div>
+</div>
+<hr class="rule">
+<div class="grid2">
+<div>
+<label for="h"><span class="row"><span>Maximum time on each side</span><output id="hval"></output></span></label>
+<input type="range" min="1" max="50" value="50" step="1" id="h">
+<p class="small">The right side requires future readings. Only a retrospective review can use them.</p>
+</div>
+<div>
+<label for="g"><span class="row"><span>Guaranteed gap between faults</span><output id="gval"></output></span></label>
+<input type="range" min="0" max="99" value="99" step="1" id="g">
+<p class="small">This is a minimum separation you can justify. Set it to zero to keep every guarded decision unchanged.</p>
+</div>
+</div>
+<hr class="rule">
+<div class="grid2">
+<div><h3>Correct recoveries by time limit</h3><p class="small">At the selected gap, out of all withheld correct cases.</p><div id="bars" class="chart"></div></div>
+<div class="reading"><h3>How to read this test</h3><p id="takeaway" class="small"></p><p id="fixed" class="small" style="margin-top:9px"></p></div>
+</div>
+</section>
+<section aria-labelledby="compare">
+<div class="tag">Same observations</div><h2 id="compare">Compare decisions</h2>
+<p class="small">The two speed columns only count diagnoses made after both earlier stages declined to answer. Totals include all stages. The past-only check always uses up to five seconds.</p>
+<div class="tablewrap" role="region" aria-label="Method comparison" tabindex="0"><table>
+<thead><tr><th>Method</th><th>Correct speed</th><th>Wrong speed</th><th>All answers</th><th>All errors</th><th>Coverage</th></tr></thead>
+<tbody id="method"></tbody></table></div>
+<p class="small" id="withheld"></p>
+</section>
+<section>
+<details id="extras" open><summary>Could we skip the original speed vote?</summary>
+<p class="small">Exploratory checks added after seeing the primary result. Both use the full five seconds and a 9.9 s gap, regardless of the sliders. The two earlier stages still run first. Compare position drift before choosing the simpler rule.</p>
+<div class="tablewrap" role="region" aria-label="Exploratory comparison" tabindex="0"><table>
+<thead><tr><th>Fixed comparison</th><th>Correct speed</th><th>Wrong speed</th><th>All errors</th></tr></thead>
+<tbody id="explore"></tbody></table></div>
+</details>
+</section>
+<section>
+<div class="tag">Separate experiment · 100 additional drives</div>
+<h2>What if the same fault comes back?</h2>
+<p class="small">The test below isolates the speed rule. Each healthy interval sits between two faults. A ±1 m/s reference error is imposed every time. The two earlier stages are bypassed and the settings above do not apply.</p>
+<div class="grid2" style="margin-top:15px">
+<div>
+<label>Actual healthy time between faults<select id="actual"></select></label>
+<div id="gapbars" class="chart"></div>
+<p class="small">Wrong diagnoses per 1,000 healthy checkpoints. The first row assumes 9.9 s. The second uses the actual minimum.</p>
+</div>
+<div class="reading"><h3>What the stricter check costs</h3><p class="small" id="tradeoff"></p><p style="margin-top:9px" class="small">The 9.8 s simulation happened to have no errors. A separate constructed example still fails at that gap. The worst case needs 9.9 s.</p></div>
+</div>
+</section>
+<section>
+<details><summary>Why check both sides?</summary>
+<p>For each uninterrupted interval, multiply the sum of its local speeds by 0.1 seconds and compare it with the change in the target’s position. For n ticks, a difference above 3.12 + 0.012n metres exceeds the allowed mismatch. This inference assumes the right vehicle, bounded sensor errors and correct timestamps. Other causes of bad local speeds are outside this model.</p>
+<p>A past mismatch may belong to a fault that has ended. Two mismatches can also surround a healthy period. If their outer radii are L and R ticks, the intervening period can contain up to L + R − 2 healthy ticks. A justified minimum gap of L + R − 1 rules it out. The maximum is 99 ticks, or 9.9 seconds.</p>
+<p>Each simulated drive has one 15-second shared fault. The sliders filter the recorded evidence. They do not simulate new faults. The package contains a separate example where a 98-tick gap fools a rule that assumes 99.</p>
+<h3>One example from the main test</h3>
+<p>At second 109 of drive 642000, the recorded car moved 27.757 m while its speed implied 24.405 m in an earlier interval. The 3.352 m mismatch exceeded 3.252 m. Later the mismatch was 3.529 m against 3.372 m allowed. The second clue arrived 3.4 seconds later. Together the clues required a guaranteed gap of 56 ticks.</p>
+</details>
+</section>
+</main>
+<footer>VerdictTrace &nbsp; / &nbsp; Simulation only &nbsp; · &nbsp; 900 benchmark drives and 100 additional drives for the timing test. Each condition reuses its set of drives. All results run offline.</footer>
+<script>
+'use strict';
+const DATA=__DATA__;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pct=n=>n.toFixed(2)+'%',sec=n=>(n/10).toFixed(1)+' s';
+const choices={
+block_glitch:['Five-second reference errors','Each five-second block has a 1% chance of a +1 or −1 m/s offset in the reference speed.'],
+reference_ok:['Correct reference association','The reference stays with the target. Only the baseline measurement errors apply.'],
+near_glitch:['Nearby switches and errors','The reference can switch to a nearby car. The same five-second speed errors are added.'],
+continuous:['Continuous bounded noise','Every reference reading receives an extra uniform error between −1 and +1 m/s.'],
+exit_plus:['+1 m/s after fault ends','The reference is biased high for up to five seconds after the fault. See how often the past-only check misfires.'],
+exit_minus:['−1 m/s after fault ends','The reference is biased low for up to five seconds after the fault. See how often the past-only check misfires.'],
+near_coupled:['Track and reference switch together','The reference and the position track can follow the same wrong vehicle. The motion check loses its independent target.',1],
+track_drift:['Drifting position track','The position used by the motion check drifts by +2 m/s. This violates the position error limit. The original guard still uses its intact inputs.',1],
+split:['Mismatched reference packet','Speed and position can describe different vehicles. This violates the packet assumption.',1],
+overstated:['Spacing smaller than assumed','Vehicles are 2.8 m apart laterally while the guard assumes at least 3.6 m.',1],
+beyond:['Larger reference errors','An extra ±1.5 m/s reference error exceeds the guard’s ±1 m/s allowance.',1]};
+function choose(name){
+ const sel=$('case'),keys=DATA[$('batch').value].comparisons;
+ sel.replaceChildren();
+ for(const [k,v] of Object.entries(choices))if(keys[k+'/busy'])sel.add(new Option(v[0],k));
+ sel.value=keys[name+'/busy']?name:'block_glitch';
+ sel.disabled=sel.options.length===1;
+ draw();
+}
+function row(label,v,focus=false,short=false){
+ const t=document.createElement('tr');if(focus)t.className='active';
+ const contents=short?[label,fmt(v.correct),fmt(v.wrong),fmt(v.all_errors)]:
+ [label,fmt(v.correct),fmt(v.wrong),fmt(v.answers),fmt(v.all_errors),pct(100*v.answers/36000)];
+ contents.forEach((s,i)=>{const cell=t.insertCell();cell.textContent=s;if(i===2&&v.wrong>0)cell.className='error'});
+ return t;
+}
+function draw(){
+ const b=$('batch').value,k=$('case').value,key=k+'/'+$('link').value;
+ const data=DATA[b],d=data.comparisons[key],m=d.methods,base=m.guard,x=data.controls[key];
+ const H=Number($('h').value),G=Number($('g').value);
+ const pick=(limit,truth)=>d.hist.reduce((sum,[r,g,y,n])=>sum+(r<=limit&&g<=G&&y===truth?n:0),0);
+ const good=pick(H,1),bad=pick(H,0),answers=base.answers+good+bad;
+ const chosen={answers,correct:base.correct+good,wrong:base.wrong+bad,all_errors:base.all_errors+bad};
+ const put=(id,val)=>$(id).textContent=val;
+ const meta=data.meta;
+ put('context',(b==='archive'?'Earlier drives are replayed for comparison. ':b==='braking'?'Alternating 30 and 14 m/s limits. ':'Standard speed profile. ')+fmt(meta.braking_ticks)+' simulated target samples show deceleration of at least 2 m/s².'+(k==='block_glitch'?' '+meta.affected_blocks+' of 7,200 blocks received an offset.':''));
+ put('notice',(choices[k][2]?'Stress test · ':'')+choices[k][1]);$('notice').className=choices[k][2]?'warn':'';
+ put('gain','+'+fmt(good));put('frac',d.withheld?(100*good/d.withheld).toFixed(1)+'% of '+fmt(d.withheld):'No eligible cases');
+ put('wrong',fmt(bad));$('wrong').className=bad?'bad':'';
+ put('cover',pct(100*answers/d.n));put('by','+'+(100*(good+bad)/d.n).toFixed(2)+' percentage points');
+ put('err',fmt(chosen.all_errors));put('prior',fmt(m.journal.all_errors)+' from earlier stages');
+ put('hval',sec(H));put('gval',G?sec(G):'No guarantee');
+ const bars=$('bars');bars.replaceChildren();
+ for(const h of [10,20,30,50]){
+  const count=pick(h,1),line=document.createElement('div');line.className='bars';
+  line.innerHTML='<span>'+sec(h)+'</span><div class="track"><i style="width:'+(100*count/(d.withheld||1))+'%"></i></div><b>'+fmt(count)+'</b>';
+  bars.appendChild(line);
+ }
+ put('takeaway',G===0?'Without a guaranteed gap, the rule makes no extra decisions.':choices[k][2]?'This deliberately breaks an assumption. Treat the new decisions as a stress test. A rise in coverage can include additional mistakes.':'The original rule made '+fmt(m.original.wrong)+' incorrect speed calls. The guard made '+fmt(base.wrong)+'. With the selected limits, the review leaves '+fmt(d.n-answers)+' checkpoints unanswered.');
+ put('fixed',k==='block_glitch'?'With the full five seconds and 99 ticks, the median extra wait was '+sec(d.times.median_ticks)+' and 90% waited at most '+sec(d.times.p90_ticks)+'. The 95% resampling interval for the recovery rate was '+d.ci.recovered_percent.map(n=>n.toFixed(1)).join('–')+'%.':'Each drive contains a single shared fault. Adjusting the gap changes how much evidence qualifies, without changing the simulated drives.');
+ $('method').replaceChildren(row('Earlier stages',m.journal),row('Original vote',m.original),row('Guard',base),row('Past only',m.past),row('Two sides · selected',chosen,true));
+ put('withheld','Of '+fmt(m.original.correct)+' correct original speed calls, the guard withheld '+fmt(d.withheld)+'. The selected review still withholds '+fmt(d.withheld-good)+' of them. Coverage counts every answer, including errors.');
+ function control(type){return {correct:x[type+'_correct'],wrong:x[type+'_wrong'],all_errors:m.journal.all_errors+x[type+'_wrong']}}
+ $('explore').replaceChildren(row('Two sides · planned',m.both50,false,true),row('Motion alone',control('motion'),false,true),row('Motion or guard',control('union'),false,true));
+}
+$('batch').onchange=()=>choose($('case').value);$('link').onchange=$('case').onchange=draw;
+$('h').oninput=$('g').oninput=draw;
+function reset(name){$('batch').value='standard';$('link').value='busy';$('h').value='50';$('g').value='99';choose(name)}
+$('reset').onclick=()=>{reset('block_glitch');$('actual').value='10';drawGap()};
+for(const [id,k] of [['drift','track_drift'],['wrongcar','near_coupled'],['late','exit_plus']])$(id).onclick=()=>reset(k);
+reset('block_glitch');
+for(const k of Object.keys(DATA.gaps))$('actual').add(new Option(sec(Number(k)),k));
+function drawGap(){
+ const x=DATA.gaps[$('actual').value],v=x.healthy,t=x.continuous;
+ const target=$('gapbars');target.replaceChildren();
+ for(const [label,n] of [['9.9 s',v.planned_99],['Actual',v.planned_gap]]){
+   const line=document.createElement('div');line.className='bars';
+   line.innerHTML='<span>'+label+'</span><div class="track"><i style="background:#ad491d;width:'+n/10+'%"></i></div><b>'+fmt(n)+'</b>';
+   target.appendChild(line);
+ }
+ $('tradeoff').textContent='In the paired control, the fault persists throughout. The guard identifies '+t.guard+' of 1,000 faults. Review with a '+sec(Number($('actual').value))+' minimum identifies '+t.planned_gap+'. A 9.9 s minimum identifies '+t.planned_99+' when that assumption holds.';
+}
+$('actual').onchange=drawGap;drawGap();
+</script>
+</body></html>

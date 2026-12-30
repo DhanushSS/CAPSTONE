@@ -1,0 +1,3627 @@
+{
+  "labels": [
+    "normal",
+    "cadence",
+    "local",
+    "external",
+    "dual",
+    "shared",
+    "outage"
+  ],
+  "protocol": "94c3cac56b56a35466fe17dbf8ceac7baaa006e4b41f8147d9b0721091bfd834",
+  "tests": {
+    "changed": {
+      "paired": {
+        "extended": {
+          "both": {
+            "n": 4435,
+            "other_wrong": 0,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.02041667,
+              -0.01743056
+            ],
+            "delta": -0.01895833
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "neither": {
+            "n": 9692,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 273,
+            "other_wrong": 0,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 0,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "logistic": {
+          "both": {
+            "n": 4263,
+            "other_wrong": 1,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.01666667,
+              -0.01166667
+            ],
+            "delta": -0.01416667
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.01396309,
+              0.02335337
+            ],
+            "delta": 0.01863765
+          },
+          "neither": {
+            "n": 9589,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 376,
+            "other_wrong": 14,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 172,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.00511005,
+              -0.00152831
+            ],
+            "delta": -0.00323346
+          }
+        },
+        "mixed_guard": {
+          "both": {
+            "n": 4286,
+            "other_wrong": 1,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.005625,
+              0.00923611
+            ],
+            "delta": 0.00743056
+          },
+          "criterion": true,
+          "f1": {
+            "ci": [
+              0.00718349,
+              0.01677867
+            ],
+            "delta": 0.01200271
+          },
+          "neither": {
+            "n": 9923,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 42,
+            "other_wrong": 13,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 149,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.00507392,
+              -0.00161289
+            ],
+            "delta": -0.00323475
+          }
+        },
+        "mixed_rf": {
+          "both": {
+            "n": 4286,
+            "other_wrong": 1,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.01486111,
+              -0.00993056
+            ],
+            "delta": -0.01236111
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.00718349,
+              0.01677867
+            ],
+            "delta": 0.01200271
+          },
+          "neither": {
+            "n": 9638,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 327,
+            "other_wrong": 13,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 149,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.00476203,
+              -0.00151383
+            ],
+            "delta": -0.0030349
+          }
+        },
+        "original": {
+          "both": {
+            "n": 4149,
+            "other_wrong": 136,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.02395833,
+              -0.01610937
+            ],
+            "delta": -0.01993056
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.12900946,
+              0.14848485
+            ],
+            "delta": 0.13874536
+          },
+          "neither": {
+            "n": 9392,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 573,
+            "other_wrong": 266,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 286,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.09955665,
+              -0.07009285
+            ],
+            "delta": -0.08513342
+          }
+        },
+        "prior_rf": {
+          "both": {
+            "n": 4190,
+            "other_wrong": 6,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.00652778,
+              0.00055556
+            ],
+            "delta": -0.00298611
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.06526729,
+              0.08142289
+            ],
+            "delta": 0.07367958
+          },
+          "neither": {
+            "n": 9677,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 288,
+            "other_wrong": 39,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 245,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.01345299,
+              -0.00674142
+            ],
+            "delta": -0.01004913
+          }
+        }
+      },
+      "scores": {
+        "extended": {
+          "answers": 4708,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1164,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1123,
+              "errors": 0,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1087,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1061,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 273,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              2883,
+              0,
+              8,
+              11,
+              4,
+              82,
+              612
+            ],
+            [
+              0,
+              1730,
+              1,
+              0,
+              0,
+              0,
+              69
+            ],
+            [
+              327,
+              0,
+              1258,
+              3,
+              117,
+              22,
+              73
+            ],
+            [
+              65,
+              0,
+              2,
+              1322,
+              65,
+              2,
+              344
+            ],
+            [
+              51,
+              0,
+              140,
+              175,
+              1359,
+              4,
+              71
+            ],
+            [
+              1409,
+              0,
+              3,
+              3,
+              2,
+              74,
+              309
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "coverage": 0.32694444,
+          "coverage_ci": [
+            0.32125,
+            0.33236111
+          ],
+          "errors": 0,
+          "f1": 0.69262316,
+          "f1_ci": [
+            0.68630251,
+            0.69845353
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 4708,
+            "missing": 5963,
+            "sparse": 11,
+            "uncertain": 3718
+          },
+          "risk": 0.0,
+          "risk_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "logistic": {
+          "answers": 4639,
+          "at_25": {
+            "errors": 9,
+            "n": 3600,
+            "risk": 0.0025
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1171,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1083,
+              "errors": 4,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1033,
+              "errors": 1,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1024,
+              "errors": 4,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 326,
+              "errors": 4,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 2,
+              "errors": 2,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              2794,
+              0,
+              85,
+              37,
+              21,
+              67,
+              596
+            ],
+            [
+              0,
+              1731,
+              0,
+              0,
+              0,
+              0,
+              69
+            ],
+            [
+              319,
+              0,
+              1228,
+              3,
+              147,
+              23,
+              80
+            ],
+            [
+              71,
+              0,
+              3,
+              1267,
+              95,
+              20,
+              344
+            ],
+            [
+              59,
+              0,
+              136,
+              171,
+              1344,
+              12,
+              78
+            ],
+            [
+              1367,
+              0,
+              40,
+              23,
+              13,
+              49,
+              308
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              1796
+            ]
+          ],
+          "coverage": 0.32215278,
+          "coverage_ci": [
+            0.31604167,
+            0.32798611
+          ],
+          "errors": 15,
+          "f1": 0.67398551,
+          "f1_ci": [
+            0.66805108,
+            0.67974225
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 4639,
+            "missing": 5963,
+            "sparse": 33,
+            "uncertain": 3765
+          },
+          "risk": 0.00323346,
+          "risk_ci": [
+            0.00152831,
+            0.00511005
+          ]
+        },
+        "mixed_guard": {
+          "answers": 4328,
+          "at_25": {
+            "errors": 9,
+            "n": 3600,
+            "risk": 0.0025
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1146,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1096,
+              "errors": 6,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1052,
+              "errors": 2,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1028,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 1,
+              "errors": 1,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 5,
+              "errors": 5,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              2860,
+              0,
+              30,
+              26,
+              6,
+              86,
+              592
+            ],
+            [
+              0,
+              1731,
+              0,
+              0,
+              0,
+              0,
+              69
+            ],
+            [
+              319,
+              0,
+              1241,
+              6,
+              120,
+              39,
+              75
+            ],
+            [
+              72,
+              0,
+              2,
+              1287,
+              80,
+              16,
+              343
+            ],
+            [
+              65,
+              0,
+              151,
+              199,
+              1295,
+              11,
+              79
+            ],
+            [
+              1356,
+              0,
+              25,
+              30,
+              7,
+              73,
+              309
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              2,
+              0,
+              1788
+            ]
+          ],
+          "coverage": 0.30055556,
+          "coverage_ci": [
+            0.2952066,
+            0.30597222
+          ],
+          "errors": 14,
+          "f1": 0.68062045,
+          "f1_ci": [
+            0.67445547,
+            0.68638368
+          ],
+          "n": 14400,
+          "reasons": {
+            "ambiguous": 3687,
+            "answered": 4328,
+            "missing": 5963,
+            "sparse": 60,
+            "uncertain": 362
+          },
+          "risk": 0.00323475,
+          "risk_ci": [
+            0.00161289,
+            0.00507392
+          ]
+        },
+        "mixed_rf": {
+          "answers": 4613,
+          "at_25": {
+            "errors": 9,
+            "n": 3600,
+            "risk": 0.0025
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1146,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1096,
+              "errors": 6,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1052,
+              "errors": 2,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1028,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 286,
+              "errors": 1,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 5,
+              "errors": 5,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              2860,
+              0,
+              30,
+              26,
+              6,
+              86,
+              592
+            ],
+            [
+              0,
+              1731,
+              0,
+              0,
+              0,
+              0,
+              69
+            ],
+            [
+              319,
+              0,
+              1241,
+              6,
+              120,
+              39,
+              75
+            ],
+            [
+              72,
+              0,
+              2,
+              1287,
+              80,
+              16,
+              343
+            ],
+            [
+              65,
+              0,
+              151,
+              199,
+              1295,
+              11,
+              79
+            ],
+            [
+              1356,
+              0,
+              25,
+              30,
+              7,
+              73,
+              309
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              2,
+              0,
+              1788
+            ]
+          ],
+          "coverage": 0.32034722,
+          "coverage_ci": [
+            0.31486111,
+            0.32569444
+          ],
+          "errors": 14,
+          "f1": 0.68062045,
+          "f1_ci": [
+            0.67445547,
+            0.68638368
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 4613,
+            "missing": 5963,
+            "sparse": 66,
+            "uncertain": 3758
+          },
+          "risk": 0.0030349,
+          "risk_ci": [
+            0.00151383,
+            0.00476203
+          ]
+        },
+        "original": {
+          "answers": 4722,
+          "at_25": {
+            "errors": 205,
+            "n": 3600,
+            "risk": 0.05694444
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1038,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1167,
+              "errors": 30,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1113,
+              "errors": 138,
+              "total": 1800
+            },
+            "local": {
+              "answered": 984,
+              "errors": 28,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 347,
+              "errors": 133,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 73,
+              "errors": 73,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              1915,
+              651,
+              155,
+              80,
+              131,
+              108,
+              560
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              40,
+              343,
+              986,
+              2,
+              166,
+              10,
+              253
+            ],
+            [
+              48,
+              293,
+              4,
+              1016,
+              148,
+              9,
+              282
+            ],
+            [
+              24,
+              319,
+              28,
+              19,
+              1156,
+              6,
+              248
+            ],
+            [
+              920,
+              326,
+              89,
+              60,
+              69,
+              77,
+              259
+            ],
+            [
+              0,
+              317,
+              0,
+              0,
+              0,
+              0,
+              1483
+            ]
+          ],
+          "coverage": 0.32791667,
+          "coverage_ci": [
+            0.32208333,
+            0.33354167
+          ],
+          "errors": 402,
+          "f1": 0.5538778,
+          "f1_ci": [
+            0.54381409,
+            0.56389038
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 4722,
+            "missing": 5963,
+            "sparse": 527,
+            "uncertain": 3188
+          },
+          "risk": 0.08513342,
+          "risk_ci": [
+            0.07009285,
+            0.09955665
+          ]
+        },
+        "prior_rf": {
+          "answers": 4478,
+          "at_25": {
+            "errors": 38,
+            "n": 3600,
+            "risk": 0.01055556
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1118,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1121,
+              "errors": 7,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1003,
+              "errors": 7,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1004,
+              "errors": 4,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 219,
+              "errors": 14,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 13,
+              "errors": 13,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              2460,
+              43,
+              129,
+              163,
+              42,
+              93,
+              670
+            ],
+            [
+              0,
+              1452,
+              0,
+              0,
+              0,
+              0,
+              348
+            ],
+            [
+              303,
+              23,
+              1109,
+              9,
+              41,
+              6,
+              309
+            ],
+            [
+              46,
+              8,
+              5,
+              1288,
+              95,
+              14,
+              344
+            ],
+            [
+              34,
+              8,
+              30,
+              284,
+              1143,
+              3,
+              298
+            ],
+            [
+              1211,
+              24,
+              63,
+              88,
+              34,
+              71,
+              309
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1800
+            ]
+          ],
+          "coverage": 0.31097222,
+          "coverage_ci": [
+            0.30492882,
+            0.31701389
+          ],
+          "errors": 45,
+          "f1": 0.61894358,
+          "f1_ci": [
+            0.61019458,
+            0.62761143
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 4478,
+            "missing": 5963,
+            "sparse": 827,
+            "uncertain": 3132
+          },
+          "risk": 0.01004913,
+          "risk_ci": [
+            0.00674142,
+            0.01345299
+          ]
+        },
+        "proposed": {
+          "answers": 4435,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1164,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1123,
+              "errors": 0,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1087,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1061,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 0,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              2883,
+              0,
+              8,
+              11,
+              4,
+              82,
+              612
+            ],
+            [
+              0,
+              1730,
+              1,
+              0,
+              0,
+              0,
+              69
+            ],
+            [
+              327,
+              0,
+              1258,
+              3,
+              117,
+              22,
+              73
+            ],
+            [
+              65,
+              0,
+              2,
+              1322,
+              65,
+              2,
+              344
+            ],
+            [
+              51,
+              0,
+              140,
+              175,
+              1359,
+              4,
+              71
+            ],
+            [
+              1409,
+              0,
+              3,
+              3,
+              2,
+              74,
+              309
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "coverage": 0.30798611,
+          "coverage_ci": [
+            0.3025,
+            0.31326389
+          ],
+          "errors": 0,
+          "f1": 0.69262316,
+          "f1_ci": [
+            0.68630251,
+            0.69845353
+          ],
+          "n": 14400,
+          "reasons": {
+            "ambiguous": 3730,
+            "answered": 4435,
+            "missing": 5963,
+            "sparse": 6,
+            "uncertain": 266
+          },
+          "risk": 0.0,
+          "risk_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "route": {
+      "paired": {
+        "extended": {
+          "both": {
+            "n": 3715,
+            "other_wrong": 23,
+            "proposed_wrong": 23
+          },
+          "coverage": {
+            "ci": [
+              -0.00256944,
+              -0.00111111
+            ],
+            "delta": -0.00180556
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "neither": {
+            "n": 10659,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 26,
+            "other_wrong": 8,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 0,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.00389425,
+              -0.00075826
+            ],
+            "delta": -0.00209544
+          }
+        },
+        "logistic": {
+          "both": {
+            "n": 3505,
+            "other_wrong": 72,
+            "proposed_wrong": 6
+          },
+          "coverage": {
+            "ci": [
+              -0.114375,
+              -0.09659549
+            ],
+            "delta": -0.10520833
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              -0.02804584,
+              -0.01354246
+            ],
+            "delta": -0.02053613
+          },
+          "neither": {
+            "n": 8960,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 1725,
+            "other_wrong": 244,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 210,
+            "other_wrong": null,
+            "proposed_wrong": 17
+          },
+          "risk": {
+            "ci": [
+              -0.06254141,
+              -0.04635166
+            ],
+            "delta": -0.05422953
+          }
+        },
+        "mixed_guard": {
+          "both": {
+            "n": 3531,
+            "other_wrong": 9,
+            "proposed_wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              -0.04298611,
+              -0.03013889
+            ],
+            "delta": -0.03652778
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              -0.0330641,
+              -0.01700822
+            ],
+            "delta": -0.0247713
+          },
+          "neither": {
+            "n": 9975,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 710,
+            "other_wrong": 73,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 184,
+            "other_wrong": null,
+            "proposed_wrong": 15
+          },
+          "risk": {
+            "ci": [
+              -0.01828155,
+              -0.00838812
+            ],
+            "delta": -0.01314395
+          }
+        },
+        "mixed_rf": {
+          "both": {
+            "n": 3531,
+            "other_wrong": 9,
+            "proposed_wrong": 8
+          },
+          "coverage": {
+            "ci": [
+              -0.050625,
+              -0.03743056
+            ],
+            "delta": -0.04395833
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              -0.0330641,
+              -0.01700822
+            ],
+            "delta": -0.0247713
+          },
+          "neither": {
+            "n": 9868,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 817,
+            "other_wrong": 107,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 184,
+            "other_wrong": null,
+            "proposed_wrong": 15
+          },
+          "risk": {
+            "ci": [
+              -0.02628304,
+              -0.01511499
+            ],
+            "delta": -0.02048782
+          }
+        },
+        "original": {
+          "both": {
+            "n": 3339,
+            "other_wrong": 189,
+            "proposed_wrong": 11
+          },
+          "coverage": {
+            "ci": [
+              -0.12055729,
+              -0.10388715
+            ],
+            "delta": -0.11236111
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.10757992,
+              0.1310687
+            ],
+            "delta": 0.11936857
+          },
+          "neither": {
+            "n": 8691,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 1994,
+            "other_wrong": 991,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 376,
+            "other_wrong": null,
+            "proposed_wrong": 12
+          },
+          "risk": {
+            "ci": [
+              -0.2387824,
+              -0.1928074
+            ],
+            "delta": -0.21507271
+          }
+        },
+        "prior_rf": {
+          "both": {
+            "n": 3321,
+            "other_wrong": 28,
+            "proposed_wrong": 14
+          },
+          "coverage": {
+            "ci": [
+              -0.03486285,
+              -0.0214566
+            ],
+            "delta": -0.02819444
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.0433891,
+              0.06528172
+            ],
+            "delta": 0.05448696
+          },
+          "neither": {
+            "n": 9885,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 800,
+            "other_wrong": 241,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 394,
+            "other_wrong": null,
+            "proposed_wrong": 9
+          },
+          "risk": {
+            "ci": [
+              -0.07008125,
+              -0.04904804
+            ],
+            "delta": -0.0590843
+          }
+        }
+      },
+      "scores": {
+        "extended": {
+          "answers": 3741,
+          "at_25": {
+            "errors": 31,
+            "n": 3600,
+            "risk": 0.00861111
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1249,
+              "errors": 0,
+              "total": 1840
+            },
+            "dual": {
+              "answered": 475,
+              "errors": 4,
+              "total": 1743
+            },
+            "external": {
+              "answered": 955,
+              "errors": 2,
+              "total": 1823
+            },
+            "local": {
+              "answered": 1019,
+              "errors": 0,
+              "total": 1839
+            },
+            "normal": {
+              "answered": 29,
+              "errors": 11,
+              "total": 3594
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1825
+            },
+            "shared": {
+              "answered": 14,
+              "errors": 14,
+              "total": 1736
+            }
+          },
+          "confusion": [
+            [
+              2341,
+              85,
+              282,
+              236,
+              151,
+              57,
+              442
+            ],
+            [
+              0,
+              1738,
+              29,
+              20,
+              16,
+              0,
+              37
+            ],
+            [
+              161,
+              14,
+              1449,
+              13,
+              164,
+              4,
+              34
+            ],
+            [
+              40,
+              17,
+              13,
+              1369,
+              144,
+              0,
+              240
+            ],
+            [
+              24,
+              0,
+              130,
+              114,
+              1440,
+              1,
+              34
+            ],
+            [
+              1163,
+              53,
+              135,
+              92,
+              64,
+              30,
+              199
+            ],
+            [
+              41,
+              77,
+              96,
+              0,
+              3,
+              0,
+              1608
+            ]
+          ],
+          "coverage": 0.25979167,
+          "coverage_ci": [
+            0.25,
+            0.269375
+          ],
+          "errors": 31,
+          "f1": 0.65065974,
+          "f1_ci": [
+            0.64285806,
+            0.6580645
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 3741,
+            "missing": 4717,
+            "sparse": 196,
+            "uncertain": 5746
+          },
+          "risk": 0.00828655,
+          "risk_ci": [
+            0.00547795,
+            0.01134886
+          ]
+        },
+        "logistic": {
+          "answers": 5230,
+          "at_25": {
+            "errors": 272,
+            "n": 3600,
+            "risk": 0.07555556
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1318,
+              "errors": 76,
+              "total": 1840
+            },
+            "dual": {
+              "answered": 1251,
+              "errors": 26,
+              "total": 1743
+            },
+            "external": {
+              "answered": 1147,
+              "errors": 36,
+              "total": 1823
+            },
+            "local": {
+              "answered": 1217,
+              "errors": 29,
+              "total": 1839
+            },
+            "normal": {
+              "answered": 198,
+              "errors": 50,
+              "total": 3594
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1825
+            },
+            "shared": {
+              "answered": 99,
+              "errors": 99,
+              "total": 1736
+            }
+          },
+          "confusion": [
+            [
+              2537,
+              1,
+              182,
+              133,
+              134,
+              133,
+              474
+            ],
+            [
+              169,
+              1613,
+              3,
+              0,
+              24,
+              0,
+              31
+            ],
+            [
+              178,
+              0,
+              1433,
+              2,
+              172,
+              15,
+              39
+            ],
+            [
+              76,
+              0,
+              3,
+              1332,
+              150,
+              7,
+              255
+            ],
+            [
+              52,
+              0,
+              113,
+              92,
+              1451,
+              0,
+              35
+            ],
+            [
+              1253,
+              0,
+              83,
+              63,
+              64,
+              59,
+              214
+            ],
+            [
+              67,
+              1,
+              0,
+              0,
+              60,
+              0,
+              1697
+            ]
+          ],
+          "coverage": 0.36319444,
+          "coverage_ci": [
+            0.35451389,
+            0.37257118
+          ],
+          "errors": 316,
+          "f1": 0.67119587,
+          "f1_ci": [
+            0.6625875,
+            0.67958338
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 5230,
+            "missing": 4717,
+            "sparse": 104,
+            "uncertain": 4349
+          },
+          "risk": 0.06042065,
+          "risk_ci": [
+            0.05232112,
+            0.06896077
+          ]
+        },
+        "mixed_guard": {
+          "answers": 4241,
+          "at_25": {
+            "errors": 71,
+            "n": 3600,
+            "risk": 0.01972222
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1302,
+              "errors": 0,
+              "total": 1840
+            },
+            "dual": {
+              "answered": 627,
+              "errors": 10,
+              "total": 1743
+            },
+            "external": {
+              "answered": 1092,
+              "errors": 13,
+              "total": 1823
+            },
+            "local": {
+              "answered": 1170,
+              "errors": 9,
+              "total": 1839
+            },
+            "normal": {
+              "answered": 35,
+              "errors": 35,
+              "total": 3594
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1825
+            },
+            "shared": {
+              "answered": 15,
+              "errors": 15,
+              "total": 1736
+            }
+          },
+          "confusion": [
+            [
+              2592,
+              0,
+              207,
+              153,
+              73,
+              102,
+              467
+            ],
+            [
+              0,
+              1803,
+              0,
+              0,
+              0,
+              0,
+              37
+            ],
+            [
+              178,
+              0,
+              1412,
+              6,
+              190,
+              17,
+              36
+            ],
+            [
+              62,
+              0,
+              12,
+              1316,
+              171,
+              8,
+              254
+            ],
+            [
+              38,
+              0,
+              120,
+              115,
+              1433,
+              3,
+              34
+            ],
+            [
+              1275,
+              0,
+              98,
+              76,
+              34,
+              45,
+              208
+            ],
+            [
+              66,
+              0,
+              71,
+              0,
+              15,
+              0,
+              1673
+            ]
+          ],
+          "coverage": 0.29451389,
+          "coverage_ci": [
+            0.28222049,
+            0.306875
+          ],
+          "errors": 82,
+          "f1": 0.67543104,
+          "f1_ci": [
+            0.66502812,
+            0.68542439
+          ],
+          "n": 14400,
+          "reasons": {
+            "ambiguous": 3646,
+            "answered": 4241,
+            "missing": 4717,
+            "sparse": 170,
+            "uncertain": 1626
+          },
+          "risk": 0.01933506,
+          "risk_ci": [
+            0.01435353,
+            0.02463831
+          ]
+        },
+        "mixed_rf": {
+          "answers": 4348,
+          "at_25": {
+            "errors": 71,
+            "n": 3600,
+            "risk": 0.01972222
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1302,
+              "errors": 0,
+              "total": 1840
+            },
+            "dual": {
+              "answered": 628,
+              "errors": 11,
+              "total": 1743
+            },
+            "external": {
+              "answered": 1095,
+              "errors": 16,
+              "total": 1823
+            },
+            "local": {
+              "answered": 1171,
+              "errors": 10,
+              "total": 1839
+            },
+            "normal": {
+              "answered": 108,
+              "errors": 35,
+              "total": 3594
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1825
+            },
+            "shared": {
+              "answered": 44,
+              "errors": 44,
+              "total": 1736
+            }
+          },
+          "confusion": [
+            [
+              2592,
+              0,
+              207,
+              153,
+              73,
+              102,
+              467
+            ],
+            [
+              0,
+              1803,
+              0,
+              0,
+              0,
+              0,
+              37
+            ],
+            [
+              178,
+              0,
+              1412,
+              6,
+              190,
+              17,
+              36
+            ],
+            [
+              62,
+              0,
+              12,
+              1316,
+              171,
+              8,
+              254
+            ],
+            [
+              38,
+              0,
+              120,
+              115,
+              1433,
+              3,
+              34
+            ],
+            [
+              1275,
+              0,
+              98,
+              76,
+              34,
+              45,
+              208
+            ],
+            [
+              66,
+              0,
+              71,
+              0,
+              15,
+              0,
+              1673
+            ]
+          ],
+          "coverage": 0.30194444,
+          "coverage_ci": [
+            0.28923264,
+            0.31444618
+          ],
+          "errors": 116,
+          "f1": 0.67543104,
+          "f1_ci": [
+            0.66502812,
+            0.68542439
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 4348,
+            "missing": 4717,
+            "sparse": 171,
+            "uncertain": 5164
+          },
+          "risk": 0.02667893,
+          "risk_ci": [
+            0.02122355,
+            0.03266512
+          ]
+        },
+        "original": {
+          "answers": 5333,
+          "at_25": {
+            "errors": 488,
+            "n": 3600,
+            "risk": 0.13555556
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1116,
+              "errors": 0,
+              "total": 1840
+            },
+            "dual": {
+              "answered": 1075,
+              "errors": 15,
+              "total": 1743
+            },
+            "external": {
+              "answered": 1313,
+              "errors": 397,
+              "total": 1823
+            },
+            "local": {
+              "answered": 1114,
+              "errors": 122,
+              "total": 1839
+            },
+            "normal": {
+              "answered": 480,
+              "errors": 411,
+              "total": 3594
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1825
+            },
+            "shared": {
+              "answered": 235,
+              "errors": 235,
+              "total": 1736
+            }
+          },
+          "confusion": [
+            [
+              1425,
+              373,
+              464,
+              302,
+              371,
+              193,
+              466
+            ],
+            [
+              0,
+              1840,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              23,
+              187,
+              1008,
+              5,
+              372,
+              5,
+              239
+            ],
+            [
+              30,
+              185,
+              6,
+              941,
+              414,
+              6,
+              241
+            ],
+            [
+              22,
+              182,
+              14,
+              11,
+              1301,
+              3,
+              210
+            ],
+            [
+              723,
+              180,
+              221,
+              136,
+              181,
+              74,
+              221
+            ],
+            [
+              0,
+              204,
+              0,
+              0,
+              0,
+              0,
+              1621
+            ]
+          ],
+          "coverage": 0.37034722,
+          "coverage_ci": [
+            0.36090104,
+            0.37972222
+          ],
+          "errors": 1180,
+          "f1": 0.53129116,
+          "f1_ci": [
+            0.51855591,
+            0.5435593
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 5333,
+            "missing": 4717,
+            "sparse": 1399,
+            "uncertain": 2951
+          },
+          "risk": 0.22126383,
+          "risk_ci": [
+            0.19858064,
+            0.244585
+          ]
+        },
+        "prior_rf": {
+          "answers": 4121,
+          "at_25": {
+            "errors": 210,
+            "n": 3600,
+            "risk": 0.05833333
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1198,
+              "errors": 0,
+              "total": 1840
+            },
+            "dual": {
+              "answered": 634,
+              "errors": 8,
+              "total": 1743
+            },
+            "external": {
+              "answered": 980,
+              "errors": 45,
+              "total": 1823
+            },
+            "local": {
+              "answered": 1065,
+              "errors": 24,
+              "total": 1839
+            },
+            "normal": {
+              "answered": 161,
+              "errors": 109,
+              "total": 3594
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1825
+            },
+            "shared": {
+              "answered": 83,
+              "errors": 83,
+              "total": 1736
+            }
+          },
+          "confusion": [
+            [
+              1906,
+              42,
+              427,
+              427,
+              172,
+              98,
+              522
+            ],
+            [
+              0,
+              1558,
+              0,
+              0,
+              0,
+              0,
+              282
+            ],
+            [
+              146,
+              29,
+              1238,
+              16,
+              143,
+              3,
+              264
+            ],
+            [
+              25,
+              4,
+              8,
+              1226,
+              288,
+              2,
+              270
+            ],
+            [
+              16,
+              1,
+              21,
+              173,
+              1294,
+              1,
+              237
+            ],
+            [
+              938,
+              27,
+              209,
+              194,
+              84,
+              45,
+              239
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1825
+            ]
+          ],
+          "coverage": 0.28618056,
+          "coverage_ci": [
+            0.27346701,
+            0.29868229
+          ],
+          "errors": 269,
+          "f1": 0.59617278,
+          "f1_ci": [
+            0.58375777,
+            0.60793474
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 4121,
+            "missing": 4717,
+            "sparse": 2734,
+            "uncertain": 2828
+          },
+          "risk": 0.06527542,
+          "risk_ci": [
+            0.05517674,
+            0.07600899
+          ]
+        },
+        "proposed": {
+          "answers": 3715,
+          "at_25": {
+            "errors": 23,
+            "n": 3600,
+            "risk": 0.00638889
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1249,
+              "errors": 0,
+              "total": 1840
+            },
+            "dual": {
+              "answered": 475,
+              "errors": 4,
+              "total": 1743
+            },
+            "external": {
+              "answered": 955,
+              "errors": 2,
+              "total": 1823
+            },
+            "local": {
+              "answered": 1019,
+              "errors": 0,
+              "total": 1839
+            },
+            "normal": {
+              "answered": 11,
+              "errors": 11,
+              "total": 3594
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1825
+            },
+            "shared": {
+              "answered": 6,
+              "errors": 6,
+              "total": 1736
+            }
+          },
+          "confusion": [
+            [
+              2341,
+              85,
+              282,
+              236,
+              151,
+              57,
+              442
+            ],
+            [
+              0,
+              1738,
+              29,
+              20,
+              16,
+              0,
+              37
+            ],
+            [
+              161,
+              14,
+              1449,
+              13,
+              164,
+              4,
+              34
+            ],
+            [
+              40,
+              17,
+              13,
+              1369,
+              144,
+              0,
+              240
+            ],
+            [
+              24,
+              0,
+              130,
+              114,
+              1440,
+              1,
+              34
+            ],
+            [
+              1163,
+              53,
+              135,
+              92,
+              64,
+              30,
+              199
+            ],
+            [
+              41,
+              77,
+              96,
+              0,
+              3,
+              0,
+              1608
+            ]
+          ],
+          "coverage": 0.25798611,
+          "coverage_ci": [
+            0.24812326,
+            0.26764062
+          ],
+          "errors": 23,
+          "f1": 0.65065974,
+          "f1_ci": [
+            0.64285806,
+            0.6580645
+          ],
+          "n": 14400,
+          "reasons": {
+            "ambiguous": 3202,
+            "answered": 3715,
+            "missing": 4717,
+            "sparse": 195,
+            "uncertain": 2571
+          },
+          "risk": 0.00619112,
+          "risk_ci": [
+            0.00382391,
+            0.00863946
+          ]
+        }
+      }
+    },
+    "smooth": {
+      "paired": {
+        "extended": {
+          "both": {
+            "n": 6720,
+            "other_wrong": 0,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.03333333,
+              -0.03284722
+            ],
+            "delta": -0.033125
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          },
+          "neither": {
+            "n": 7203,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 477,
+            "other_wrong": 0,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 0,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "logistic": {
+          "both": {
+            "n": 6482,
+            "other_wrong": 0,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.02034896,
+              -0.01486111
+            ],
+            "delta": -0.01777778
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.00728788,
+              0.01461227
+            ],
+            "delta": 0.01087055
+          },
+          "neither": {
+            "n": 7186,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 494,
+            "other_wrong": 1,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 238,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.00043122,
+              0.0
+            ],
+            "delta": -0.00014335
+          }
+        },
+        "mixed_guard": {
+          "both": {
+            "n": 6586,
+            "other_wrong": 0,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              0.00666667,
+              0.01048611
+            ],
+            "delta": 0.00854167
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              -0.00208787,
+              0.00678003
+            ],
+            "delta": 0.00235224
+          },
+          "neither": {
+            "n": 7669,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 11,
+            "other_wrong": 0,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 134,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "mixed_rf": {
+          "both": {
+            "n": 6586,
+            "other_wrong": 0,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.02652778,
+              -0.02277778
+            ],
+            "delta": -0.02465278
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              -0.00208787,
+              0.00678003
+            ],
+            "delta": 0.00235224
+          },
+          "neither": {
+            "n": 7191,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 489,
+            "other_wrong": 0,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 134,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        },
+        "original": {
+          "both": {
+            "n": 6619,
+            "other_wrong": 28,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.03618056,
+              -0.03180556
+            ],
+            "delta": -0.03388889
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              0.0030173,
+              0.01269006
+            ],
+            "delta": 0.00803337
+          },
+          "neither": {
+            "n": 7091,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 589,
+            "other_wrong": 24,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 101,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              -0.00970621,
+              -0.0048753
+            ],
+            "delta": -0.00721421
+          }
+        },
+        "prior_rf": {
+          "both": {
+            "n": 6654,
+            "other_wrong": 0,
+            "proposed_wrong": 0
+          },
+          "coverage": {
+            "ci": [
+              -0.03131944,
+              -0.02861111
+            ],
+            "delta": -0.02993056
+          },
+          "criterion": false,
+          "f1": {
+            "ci": [
+              -0.00619387,
+              0.00350051
+            ],
+            "delta": -0.00108636
+          },
+          "neither": {
+            "n": 7183,
+            "other_wrong": null,
+            "proposed_wrong": null
+          },
+          "other_only": {
+            "n": 497,
+            "other_wrong": 0,
+            "proposed_wrong": null
+          },
+          "proposed_only": {
+            "n": 66,
+            "other_wrong": null,
+            "proposed_wrong": 0
+          },
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0
+          }
+        }
+      },
+      "scores": {
+        "extended": {
+          "answers": 7197,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1800,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1652,
+              "errors": 0,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1632,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1636,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 477,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              3525,
+              0,
+              0,
+              0,
+              0,
+              75,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              78,
+              0,
+              1697,
+              2,
+              5,
+              18,
+              0
+            ],
+            [
+              93,
+              0,
+              0,
+              1703,
+              3,
+              1,
+              0
+            ],
+            [
+              34,
+              0,
+              8,
+              5,
+              1750,
+              3,
+              0
+            ],
+            [
+              1715,
+              0,
+              0,
+              0,
+              0,
+              85,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1800
+            ]
+          ],
+          "coverage": 0.49979167,
+          "coverage_ci": [
+            0.49791667,
+            0.50159722
+          ],
+          "errors": 0,
+          "f1": 0.82680116,
+          "f1_ci": [
+            0.82284867,
+            0.83096361
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 7197,
+            "missing": 1800,
+            "sparse": 8,
+            "uncertain": 5395
+          },
+          "risk": 0.0,
+          "risk_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "logistic": {
+          "answers": 6976,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1800,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1575,
+              "errors": 1,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1558,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1563,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 480,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              3487,
+              0,
+              4,
+              5,
+              1,
+              103,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              71,
+              0,
+              1677,
+              1,
+              9,
+              42,
+              0
+            ],
+            [
+              92,
+              0,
+              0,
+              1677,
+              3,
+              28,
+              0
+            ],
+            [
+              71,
+              0,
+              30,
+              28,
+              1657,
+              14,
+              0
+            ],
+            [
+              1714,
+              0,
+              3,
+              3,
+              1,
+              79,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1799
+            ]
+          ],
+          "coverage": 0.48444444,
+          "coverage_ci": [
+            0.48076389,
+            0.48777778
+          ],
+          "errors": 1,
+          "f1": 0.81593062,
+          "f1_ci": [
+            0.81186063,
+            0.81968652
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 6976,
+            "missing": 1800,
+            "sparse": 36,
+            "uncertain": 5588
+          },
+          "risk": 0.00014335,
+          "risk_ci": [
+            0.0,
+            0.00043122
+          ]
+        },
+        "mixed_guard": {
+          "answers": 6597,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1800,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1602,
+              "errors": 0,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1593,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1602,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 0,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              3455,
+              0,
+              4,
+              2,
+              1,
+              138,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              71,
+              0,
+              1679,
+              4,
+              5,
+              41,
+              0
+            ],
+            [
+              95,
+              0,
+              1,
+              1685,
+              0,
+              19,
+              0
+            ],
+            [
+              82,
+              0,
+              23,
+              13,
+              1671,
+              11,
+              0
+            ],
+            [
+              1665,
+              0,
+              1,
+              3,
+              1,
+              130,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1800
+            ]
+          ],
+          "coverage": 0.458125,
+          "coverage_ci": [
+            0.45569444,
+            0.46034722
+          ],
+          "errors": 0,
+          "f1": 0.82444892,
+          "f1_ci": [
+            0.81965686,
+            0.82917411
+          ],
+          "n": 14400,
+          "reasons": {
+            "ambiguous": 5707,
+            "answered": 6597,
+            "missing": 1800,
+            "sparse": 32,
+            "uncertain": 264
+          },
+          "risk": 0.0,
+          "risk_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "mixed_rf": {
+          "answers": 7075,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1800,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1602,
+              "errors": 0,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1593,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1602,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 478,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              3455,
+              0,
+              4,
+              2,
+              1,
+              138,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              71,
+              0,
+              1679,
+              4,
+              5,
+              41,
+              0
+            ],
+            [
+              95,
+              0,
+              1,
+              1685,
+              0,
+              19,
+              0
+            ],
+            [
+              82,
+              0,
+              23,
+              13,
+              1671,
+              11,
+              0
+            ],
+            [
+              1665,
+              0,
+              1,
+              3,
+              1,
+              130,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1800
+            ]
+          ],
+          "coverage": 0.49131944,
+          "coverage_ci": [
+            0.48881944,
+            0.49354167
+          ],
+          "errors": 0,
+          "f1": 0.82444892,
+          "f1_ci": [
+            0.81965686,
+            0.82917411
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 7075,
+            "missing": 1800,
+            "sparse": 44,
+            "uncertain": 5481
+          },
+          "risk": 0.0,
+          "risk_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "original": {
+          "answers": 7208,
+          "at_25": {
+            "errors": 5,
+            "n": 3600,
+            "risk": 0.00138889
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1771,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1680,
+              "errors": 13,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1642,
+              "errors": 24,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1656,
+              "errors": 8,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 456,
+              "errors": 4,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 3,
+              "errors": 3,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              3449,
+              0,
+              23,
+              6,
+              4,
+              118,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              73,
+              0,
+              1676,
+              1,
+              29,
+              21,
+              0
+            ],
+            [
+              87,
+              0,
+              1,
+              1667,
+              29,
+              16,
+              0
+            ],
+            [
+              60,
+              0,
+              14,
+              9,
+              1711,
+              6,
+              0
+            ],
+            [
+              1674,
+              0,
+              14,
+              7,
+              4,
+              101,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1800
+            ]
+          ],
+          "coverage": 0.50055556,
+          "coverage_ci": [
+            0.49854167,
+            0.50256944
+          ],
+          "errors": 52,
+          "f1": 0.81876779,
+          "f1_ci": [
+            0.81398101,
+            0.82381237
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 7208,
+            "missing": 1800,
+            "sparse": 193,
+            "uncertain": 5199
+          },
+          "risk": 0.00721421,
+          "risk_ci": [
+            0.0048753,
+            0.00970621
+          ]
+        },
+        "prior_rf": {
+          "answers": 7151,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1800,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1632,
+              "errors": 0,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1623,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1632,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 464,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              3443,
+              0,
+              14,
+              13,
+              1,
+              129,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              65,
+              0,
+              1711,
+              2,
+              3,
+              19,
+              0
+            ],
+            [
+              72,
+              0,
+              3,
+              1704,
+              10,
+              11,
+              0
+            ],
+            [
+              54,
+              0,
+              19,
+              18,
+              1691,
+              18,
+              0
+            ],
+            [
+              1642,
+              0,
+              10,
+              8,
+              1,
+              139,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1800
+            ]
+          ],
+          "coverage": 0.49659722,
+          "coverage_ci": [
+            0.49444444,
+            0.49861111
+          ],
+          "errors": 0,
+          "f1": 0.82788752,
+          "f1_ci": [
+            0.822834,
+            0.83294431
+          ],
+          "n": 14400,
+          "reasons": {
+            "answered": 7151,
+            "missing": 1800,
+            "sparse": 362,
+            "uncertain": 5087
+          },
+          "risk": 0.0,
+          "risk_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "proposed": {
+          "answers": 6720,
+          "at_25": {
+            "errors": 0,
+            "n": 3600,
+            "risk": 0.0
+          },
+          "by_label": {
+            "cadence": {
+              "answered": 1800,
+              "errors": 0,
+              "total": 1800
+            },
+            "dual": {
+              "answered": 1652,
+              "errors": 0,
+              "total": 1800
+            },
+            "external": {
+              "answered": 1632,
+              "errors": 0,
+              "total": 1800
+            },
+            "local": {
+              "answered": 1636,
+              "errors": 0,
+              "total": 1800
+            },
+            "normal": {
+              "answered": 0,
+              "errors": 0,
+              "total": 3600
+            },
+            "outage": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            },
+            "shared": {
+              "answered": 0,
+              "errors": 0,
+              "total": 1800
+            }
+          },
+          "confusion": [
+            [
+              3525,
+              0,
+              0,
+              0,
+              0,
+              75,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              78,
+              0,
+              1697,
+              2,
+              5,
+              18,
+              0
+            ],
+            [
+              93,
+              0,
+              0,
+              1703,
+              3,
+              1,
+              0
+            ],
+            [
+              34,
+              0,
+              8,
+              5,
+              1750,
+              3,
+              0
+            ],
+            [
+              1715,
+              0,
+              0,
+              0,
+              0,
+              85,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1800
+            ]
+          ],
+          "coverage": 0.46666667,
+          "coverage_ci": [
+            0.46479167,
+            0.46847222
+          ],
+          "errors": 0,
+          "f1": 0.82680116,
+          "f1_ci": [
+            0.82284867,
+            0.83096361
+          ],
+          "n": 14400,
+          "reasons": {
+            "ambiguous": 5627,
+            "answered": 6720,
+            "missing": 1800,
+            "uncertain": 253
+          },
+          "risk": 0.0,
+          "risk_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  }
+}

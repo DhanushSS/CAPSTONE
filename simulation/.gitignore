@@ -9,3 +9,7 @@ run-*/
 .env
 *.secret
 data/raw/
+*.sqlite
+*.sqlite-*
+*.receipt
+*.entry

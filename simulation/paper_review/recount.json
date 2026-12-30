@@ -1,0 +1,1142 @@
+{
+  "new_holdout": {
+    "overlap": {
+      "both": {
+        "n": 4721,
+        "rf_error": 2,
+        "vt_error": 10
+      },
+      "neither": {
+        "n": 4717,
+        "rf_error": null,
+        "vt_error": null
+      },
+      "rf_only": {
+        "n": 67,
+        "rf_error": 0,
+        "vt_error": null
+      },
+      "vt_only": {
+        "n": 95,
+        "rf_error": null,
+        "vt_error": 31
+      }
+    },
+    "selective": {
+      "AvailabilityRF": {
+        "cadence": {
+          "answers": 1200,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 320,
+          "errors": 0,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        }
+      },
+      "CART": {
+        "cadence": {
+          "answers": 1200,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 1125,
+          "errors": 11,
+          "n": 1200
+        },
+        "external": {
+          "answers": 1106,
+          "errors": 1,
+          "n": 1200
+        },
+        "local": {
+          "answers": 1101,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 316,
+          "errors": 2,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        }
+      },
+      "Logistic": {
+        "cadence": {
+          "answers": 1200,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 1071,
+          "errors": 8,
+          "n": 1200
+        },
+        "external": {
+          "answers": 1108,
+          "errors": 0,
+          "n": 1200
+        },
+        "local": {
+          "answers": 1104,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 321,
+          "errors": 1,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        }
+      },
+      "Majority": {
+        "cadence": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 0,
+          "errors": 0,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        }
+      },
+      "RF": {
+        "cadence": {
+          "answers": 1200,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 1090,
+          "errors": 2,
+          "n": 1200
+        },
+        "external": {
+          "answers": 1093,
+          "errors": 0,
+          "n": 1200
+        },
+        "local": {
+          "answers": 1095,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 310,
+          "errors": 0,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        }
+      },
+      "V1": {
+        "cadence": {
+          "answers": 1177,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 1127,
+          "errors": 13,
+          "n": 1200
+        },
+        "external": {
+          "answers": 1085,
+          "errors": 10,
+          "n": 1200
+        },
+        "local": {
+          "answers": 1082,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 9,
+          "errors": 9,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 5,
+          "errors": 5,
+          "n": 1200
+        }
+      },
+      "V5": {
+        "cadence": {
+          "answers": 1187,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 1126,
+          "errors": 19,
+          "n": 1200
+        },
+        "external": {
+          "answers": 1088,
+          "errors": 10,
+          "n": 1200
+        },
+        "local": {
+          "answers": 1100,
+          "errors": 2,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 310,
+          "errors": 5,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 5,
+          "errors": 5,
+          "n": 1200
+        }
+      }
+    }
+  },
+  "new_transfer": {
+    "overlap": {
+      "both": {
+        "n": 2818,
+        "rf_error": 20,
+        "vt_error": 33
+      },
+      "neither": {
+        "n": 6275,
+        "rf_error": null,
+        "vt_error": null
+      },
+      "rf_only": {
+        "n": 168,
+        "rf_error": 8,
+        "vt_error": null
+      },
+      "vt_only": {
+        "n": 339,
+        "rf_error": null,
+        "vt_error": 260
+      }
+    },
+    "selective": {
+      "AvailabilityRF": {
+        "cadence": {
+          "answers": 801,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 217,
+          "errors": 0,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        }
+      },
+      "CART": {
+        "cadence": {
+          "answers": 801,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 771,
+          "errors": 16,
+          "n": 1200
+        },
+        "external": {
+          "answers": 759,
+          "errors": 67,
+          "n": 1200
+        },
+        "local": {
+          "answers": 724,
+          "errors": 56,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 252,
+          "errors": 69,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 45,
+          "errors": 45,
+          "n": 1200
+        }
+      },
+      "Logistic": {
+        "cadence": {
+          "answers": 801,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 740,
+          "errors": 11,
+          "n": 1200
+        },
+        "external": {
+          "answers": 744,
+          "errors": 3,
+          "n": 1200
+        },
+        "local": {
+          "answers": 724,
+          "errors": 3,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 229,
+          "errors": 13,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 15,
+          "errors": 15,
+          "n": 1200
+        }
+      },
+      "Majority": {
+        "cadence": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 0,
+          "errors": 0,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        }
+      },
+      "RF": {
+        "cadence": {
+          "answers": 769,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 743,
+          "errors": 2,
+          "n": 1200
+        },
+        "external": {
+          "answers": 659,
+          "errors": 5,
+          "n": 1200
+        },
+        "local": {
+          "answers": 659,
+          "errors": 4,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 151,
+          "errors": 12,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 5,
+          "errors": 5,
+          "n": 1200
+        }
+      },
+      "V1": {
+        "cadence": {
+          "answers": 689,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 763,
+          "errors": 11,
+          "n": 1200
+        },
+        "external": {
+          "answers": 740,
+          "errors": 99,
+          "n": 1200
+        },
+        "local": {
+          "answers": 625,
+          "errors": 6,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 87,
+          "errors": 87,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 43,
+          "errors": 43,
+          "n": 1200
+        }
+      },
+      "V5": {
+        "cadence": {
+          "answers": 701,
+          "errors": 0,
+          "n": 1200
+        },
+        "dual": {
+          "answers": 774,
+          "errors": 16,
+          "n": 1200
+        },
+        "external": {
+          "answers": 743,
+          "errors": 103,
+          "n": 1200
+        },
+        "local": {
+          "answers": 651,
+          "errors": 27,
+          "n": 1200
+        },
+        "normal": {
+          "answers": 238,
+          "errors": 97,
+          "n": 2400
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "shared": {
+          "answers": 50,
+          "errors": 50,
+          "n": 1200
+        }
+      }
+    }
+  },
+  "original_holdout": {
+    "overlap": {
+      "both": {
+        "n": 2364,
+        "rf_error": 0,
+        "vt_error": 7
+      },
+      "neither": {
+        "n": 2367,
+        "rf_error": null,
+        "vt_error": null
+      },
+      "rf_only": {
+        "n": 22,
+        "rf_error": 0,
+        "vt_error": null
+      },
+      "vt_only": {
+        "n": 47,
+        "rf_error": null,
+        "vt_error": 13
+      }
+    },
+    "selective": {
+      "AvailabilityRF": {
+        "cadence": {
+          "answers": 600,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "normal": {
+          "answers": 160,
+          "errors": 0,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        }
+      },
+      "CART": {
+        "cadence": {
+          "answers": 600,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 560,
+          "errors": 2,
+          "n": 600
+        },
+        "external": {
+          "answers": 554,
+          "errors": 3,
+          "n": 600
+        },
+        "local": {
+          "answers": 547,
+          "errors": 0,
+          "n": 600
+        },
+        "normal": {
+          "answers": 157,
+          "errors": 2,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 1,
+          "errors": 1,
+          "n": 600
+        }
+      },
+      "Logistic": {
+        "cadence": {
+          "answers": 600,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 532,
+          "errors": 2,
+          "n": 600
+        },
+        "external": {
+          "answers": 550,
+          "errors": 0,
+          "n": 600
+        },
+        "local": {
+          "answers": 552,
+          "errors": 0,
+          "n": 600
+        },
+        "normal": {
+          "answers": 161,
+          "errors": 1,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 1,
+          "errors": 1,
+          "n": 600
+        }
+      },
+      "Majority": {
+        "cadence": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "normal": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        }
+      },
+      "RF": {
+        "cadence": {
+          "answers": 600,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 545,
+          "errors": 0,
+          "n": 600
+        },
+        "external": {
+          "answers": 542,
+          "errors": 0,
+          "n": 600
+        },
+        "local": {
+          "answers": 545,
+          "errors": 0,
+          "n": 600
+        },
+        "normal": {
+          "answers": 154,
+          "errors": 0,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        }
+      },
+      "V1": {
+        "cadence": {
+          "answers": 585,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 561,
+          "errors": 2,
+          "n": 600
+        },
+        "external": {
+          "answers": 543,
+          "errors": 12,
+          "n": 600
+        },
+        "local": {
+          "answers": 547,
+          "errors": 1,
+          "n": 600
+        },
+        "normal": {
+          "answers": 3,
+          "errors": 3,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 3,
+          "errors": 3,
+          "n": 600
+        }
+      },
+      "V5": {
+        "cadence": {
+          "answers": 595,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 562,
+          "errors": 5,
+          "n": 600
+        },
+        "external": {
+          "answers": 546,
+          "errors": 12,
+          "n": 600
+        },
+        "local": {
+          "answers": 552,
+          "errors": 2,
+          "n": 600
+        },
+        "normal": {
+          "answers": 156,
+          "errors": 1,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        }
+      }
+    }
+  },
+  "original_transfer": {
+    "overlap": {
+      "both": {
+        "n": 1422,
+        "rf_error": 4,
+        "vt_error": 17
+      },
+      "neither": {
+        "n": 3142,
+        "rf_error": null,
+        "vt_error": null
+      },
+      "rf_only": {
+        "n": 93,
+        "rf_error": 4,
+        "vt_error": null
+      },
+      "vt_only": {
+        "n": 143,
+        "rf_error": null,
+        "vt_error": 107
+      }
+    },
+    "selective": {
+      "AvailabilityRF": {
+        "cadence": {
+          "answers": 415,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "normal": {
+          "answers": 103,
+          "errors": 0,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        }
+      },
+      "CART": {
+        "cadence": {
+          "answers": 415,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 386,
+          "errors": 8,
+          "n": 600
+        },
+        "external": {
+          "answers": 368,
+          "errors": 26,
+          "n": 600
+        },
+        "local": {
+          "answers": 366,
+          "errors": 18,
+          "n": 600
+        },
+        "normal": {
+          "answers": 115,
+          "errors": 30,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 22,
+          "errors": 22,
+          "n": 600
+        }
+      },
+      "Logistic": {
+        "cadence": {
+          "answers": 415,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 368,
+          "errors": 5,
+          "n": 600
+        },
+        "external": {
+          "answers": 361,
+          "errors": 0,
+          "n": 600
+        },
+        "local": {
+          "answers": 367,
+          "errors": 1,
+          "n": 600
+        },
+        "normal": {
+          "answers": 109,
+          "errors": 6,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 5,
+          "errors": 5,
+          "n": 600
+        }
+      },
+      "Majority": {
+        "cadence": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "external": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "local": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "normal": {
+          "answers": 0,
+          "errors": 0,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        }
+      },
+      "RF": {
+        "cadence": {
+          "answers": 401,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 373,
+          "errors": 2,
+          "n": 600
+        },
+        "external": {
+          "answers": 333,
+          "errors": 1,
+          "n": 600
+        },
+        "local": {
+          "answers": 343,
+          "errors": 1,
+          "n": 600
+        },
+        "normal": {
+          "answers": 64,
+          "errors": 3,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 1,
+          "errors": 1,
+          "n": 600
+        }
+      },
+      "V1": {
+        "cadence": {
+          "answers": 347,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 382,
+          "errors": 6,
+          "n": 600
+        },
+        "external": {
+          "answers": 359,
+          "errors": 41,
+          "n": 600
+        },
+        "local": {
+          "answers": 317,
+          "errors": 3,
+          "n": 600
+        },
+        "normal": {
+          "answers": 35,
+          "errors": 35,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 18,
+          "errors": 18,
+          "n": 600
+        }
+      },
+      "V5": {
+        "cadence": {
+          "answers": 360,
+          "errors": 0,
+          "n": 600
+        },
+        "dual": {
+          "answers": 386,
+          "errors": 7,
+          "n": 600
+        },
+        "external": {
+          "answers": 363,
+          "errors": 42,
+          "n": 600
+        },
+        "local": {
+          "answers": 322,
+          "errors": 6,
+          "n": 600
+        },
+        "normal": {
+          "answers": 114,
+          "errors": 49,
+          "n": 1200
+        },
+        "outage": {
+          "answers": 0,
+          "errors": 0,
+          "n": 600
+        },
+        "shared": {
+          "answers": 20,
+          "errors": 20,
+          "n": 600
+        }
+      }
+    }
+  }
+}

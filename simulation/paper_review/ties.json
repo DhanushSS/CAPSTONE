@@ -1,0 +1,374 @@
+{
+  "new_holdout": {
+    "AvailabilityRF": {
+      "cutoff": 0.30851388,
+      "expected_errors": 608.354,
+      "fixed_errors": 0,
+      "observed": 589,
+      "selected_ties": 880,
+      "tie_interval": [
+        583,
+        633
+      ],
+      "tied": 6560,
+      "tied_errors": 4535
+    },
+    "CART": {
+      "cutoff": 0.99279279,
+      "expected_errors": 6.368,
+      "fixed_errors": 0,
+      "observed": 7,
+      "selected_ties": 886,
+      "tie_interval": [
+        4,
+        8
+      ],
+      "tied": 1113,
+      "tied_errors": 8
+    },
+    "Logistic": {
+      "cutoff": 0.99814126,
+      "expected_errors": 3.0,
+      "fixed_errors": 3,
+      "observed": 3,
+      "selected_ties": 126,
+      "tie_interval": [
+        3,
+        3
+      ],
+      "tied": 1063,
+      "tied_errors": 0
+    },
+    "Majority": {
+      "cutoff": 0.25010412,
+      "expected_errors": 1714.286,
+      "fixed_errors": 0,
+      "observed": 1707,
+      "selected_ties": 2400,
+      "tie_interval": [
+        1678,
+        1751
+      ],
+      "tied": 8400,
+      "tied_errors": 6000
+    },
+    "RF": {
+      "cutoff": 0.99818512,
+      "expected_errors": 2.0,
+      "fixed_errors": 2,
+      "observed": 2,
+      "selected_ties": 103,
+      "tie_interval": [
+        2,
+        2
+      ],
+      "tied": 1088,
+      "tied_errors": 0
+    },
+    "V1": {
+      "cutoff": 0.98384201,
+      "expected_errors": 12.907,
+      "fixed_errors": 11,
+      "observed": 12,
+      "selected_ties": 130,
+      "tie_interval": [
+        11,
+        16
+      ],
+      "tied": 1091,
+      "tied_errors": 16
+    },
+    "V5": {
+      "cutoff": 0.99272727,
+      "expected_errors": 10.623,
+      "fixed_errors": 9,
+      "observed": 9,
+      "selected_ties": 196,
+      "tie_interval": [
+        9,
+        13
+      ],
+      "tied": 1087,
+      "tied_errors": 9
+    }
+  },
+  "new_transfer": {
+    "AvailabilityRF": {
+      "cutoff": 0.30851388,
+      "expected_errors": 964.609,
+      "fixed_errors": 0,
+      "observed": 976,
+      "selected_ties": 1382,
+      "tie_interval": [
+        937,
+        992
+      ],
+      "tied": 4407,
+      "tied_errors": 3076
+    },
+    "CART": {
+      "cutoff": 0.99103943,
+      "expected_errors": 124.724,
+      "fixed_errors": 70,
+      "observed": 126,
+      "selected_ties": 654,
+      "tie_interval": [
+        120,
+        129
+      ],
+      "tied": 729,
+      "tied_errors": 61
+    },
+    "Logistic": {
+      "cutoff": 0.99632353,
+      "expected_errors": 6.701,
+      "fixed_errors": 6,
+      "observed": 7,
+      "selected_ties": 169,
+      "tie_interval": [
+        6,
+        8
+      ],
+      "tied": 723,
+      "tied_errors": 3
+    },
+    "Majority": {
+      "cutoff": 0.25010412,
+      "expected_errors": 1717.373,
+      "fixed_errors": 0,
+      "observed": 1698,
+      "selected_ties": 2400,
+      "tie_interval": [
+        1684,
+        1750
+      ],
+      "tied": 5664,
+      "tied_errors": 4053
+    },
+    "RF": {
+      "cutoff": 0.9981685,
+      "expected_errors": 21.932,
+      "fixed_errors": 19,
+      "observed": 23,
+      "selected_ties": 216,
+      "tie_interval": [
+        19,
+        25
+      ],
+      "tied": 663,
+      "tied_errors": 9
+    },
+    "V1": {
+      "cutoff": 0.9825784,
+      "expected_errors": 169.107,
+      "fixed_errors": 123,
+      "observed": 171,
+      "selected_ties": 328,
+      "tie_interval": [
+        159,
+        179
+      ],
+      "tied": 875,
+      "tied_errors": 123
+    },
+    "V5": {
+      "cutoff": 0.98412698,
+      "expected_errors": 155.521,
+      "fixed_errors": 105,
+      "observed": 157,
+      "selected_ties": 296,
+      "tie_interval": [
+        145,
+        166
+      ],
+      "tied": 914,
+      "tied_errors": 156
+    }
+  },
+  "original_holdout": {
+    "AvailabilityRF": {
+      "cutoff": 0.30851388,
+      "expected_errors": 304.356,
+      "fixed_errors": 0,
+      "observed": 298,
+      "selected_ties": 440,
+      "tie_interval": [
+        287,
+        322
+      ],
+      "tied": 3260,
+      "tied_errors": 2255
+    },
+    "CART": {
+      "cutoff": 0.99279279,
+      "expected_errors": 1.609,
+      "fixed_errors": 0,
+      "observed": 1,
+      "selected_ties": 445,
+      "tie_interval": [
+        0,
+        2
+      ],
+      "tied": 553,
+      "tied_errors": 2
+    },
+    "Logistic": {
+      "cutoff": 0.99814126,
+      "expected_errors": 0.0,
+      "fixed_errors": 0,
+      "observed": 0,
+      "selected_ties": 72,
+      "tie_interval": [
+        0,
+        0
+      ],
+      "tied": 530,
+      "tied_errors": 0
+    },
+    "Majority": {
+      "cutoff": 0.25010412,
+      "expected_errors": 857.143,
+      "fixed_errors": 0,
+      "observed": 854,
+      "selected_ties": 1200,
+      "tie_interval": [
+        831,
+        883
+      ],
+      "tied": 4200,
+      "tied_errors": 3000
+    },
+    "RF": {
+      "cutoff": 0.99818512,
+      "expected_errors": 0.0,
+      "fixed_errors": 0,
+      "observed": 0,
+      "selected_ties": 55,
+      "tie_interval": [
+        0,
+        0
+      ],
+      "tied": 545,
+      "tied_errors": 0
+    },
+    "V1": {
+      "cutoff": 0.98384201,
+      "expected_errors": 5.36,
+      "fixed_errors": 5,
+      "observed": 5,
+      "selected_ties": 64,
+      "tie_interval": [
+        5,
+        7
+      ],
+      "tied": 534,
+      "tied_errors": 3
+    },
+    "V5": {
+      "cutoff": 0.99272727,
+      "expected_errors": 1.358,
+      "fixed_errors": 1,
+      "observed": 1,
+      "selected_ties": 96,
+      "tie_interval": [
+        1,
+        3
+      ],
+      "tied": 536,
+      "tied_errors": 2
+    }
+  },
+  "original_transfer": {
+    "AvailabilityRF": {
+      "cutoff": 0.30851388,
+      "expected_errors": 475.857,
+      "fixed_errors": 0,
+      "observed": 463,
+      "selected_ties": 682,
+      "tie_interval": [
+        456,
+        495
+      ],
+      "tied": 2210,
+      "tied_errors": 1542
+    },
+    "CART": {
+      "cutoff": 0.99103943,
+      "expected_errors": 54.074,
+      "fixed_errors": 27,
+      "observed": 54,
+      "selected_ties": 331,
+      "tie_interval": [
+        50,
+        57
+      ],
+      "tied": 379,
+      "tied_errors": 31
+    },
+    "Logistic": {
+      "cutoff": 0.99632353,
+      "expected_errors": 2.0,
+      "fixed_errors": 2,
+      "observed": 2,
+      "selected_ties": 70,
+      "tie_interval": [
+        2,
+        2
+      ],
+      "tied": 344,
+      "tied_errors": 0
+    },
+    "Majority": {
+      "cutoff": 0.25010412,
+      "expected_errors": 864.102,
+      "fixed_errors": 0,
+      "observed": 850,
+      "selected_ties": 1200,
+      "tie_interval": [
+        841,
+        887
+      ],
+      "tied": 2833,
+      "tied_errors": 2040
+    },
+    "RF": {
+      "cutoff": 0.9981685,
+      "expected_errors": 5.725,
+      "fixed_errors": 5,
+      "observed": 5,
+      "selected_ties": 81,
+      "tie_interval": [
+        5,
+        7
+      ],
+      "tied": 335,
+      "tied_errors": 3
+    },
+    "V1": {
+      "cutoff": 0.9825784,
+      "expected_errors": 72.718,
+      "fixed_errors": 53,
+      "observed": 77,
+      "selected_ties": 168,
+      "tie_interval": [
+        66,
+        79
+      ],
+      "tied": 426,
+      "tied_errors": 50
+    },
+    "V5": {
+      "cutoff": 0.98412698,
+      "expected_errors": 70.073,
+      "fixed_errors": 48,
+      "observed": 72,
+      "selected_ties": 157,
+      "tie_interval": [
+        63,
+        77
+      ],
+      "tied": 441,
+      "tied_errors": 62
+    }
+  }
+}

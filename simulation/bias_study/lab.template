@@ -1,0 +1,67 @@
+</head><body><header id="start"><div class="max"><div class="bar"><span class="brand"><span></span>VerdictTrace</span><span class="kicker">Simulation only &nbsp; / &nbsp; 29 December 2026</span></div>
+<h1>What can a later reading settle?</h1>
+<p>A second look found 3,068 more correct explanations and 7 more mistakes. Every decision made at the original deadline stayed in place.</p></div></header>
+<main><nav><a href="#late">Late evidence</a><a href="#votes">Witness checks</a><a href="#records">Recorded cases</a><a href="#outside">External logs</a></nav>
+<noscript>Open this file in a JavaScript-enabled browser or use the accompanying PDF.</noscript>
+<section id="late"><span class="small">01 / Separate follow-up · 240 drives</span>
+<h2>Give the analyst more time</h2><p>The first pass uses readings received by 40 ms. Later review can use delayed packets sampled by the same checkpoint. It cannot use future movement. Witnesses provide context only.</p>
+<div class="controls"><div><label for="group">Motion process</label><select id="group"><option value="changed">Changed motion and timing</option><option value="route">Car following and steering</option></select></div>
+<div><label for="delay">Review cutoff</label><select id="delay"><option value="40">40 ms · original</option><option value="50">50 ms</option><option value="60">60 ms</option><option value="80">80 ms</option><option value="100" selected>100 ms</option></select></div></div>
+<div id="tiles" class="tiles" aria-live="polite"></div><div id="timeRows"></div><p id="timeNote" class="note"></p>
+<details><summary>Which patterns gained answers?</summary><div id="byLabel"></div><p>Rows indicate the simulator’s injected pattern. A shared error may be mistaken for another fault even though the classifier never issues a definite shared-error suggestion.</p></details>
+</section>
+<section id="votes"><span class="small">02 / Earlier experiment · 360 different drives</span>
+<h2>When can the witnesses be trusted?</h2><p>Each row uses the same 14,400 checkpoints for the selected motion. Try a fixed error affecting the target alone, then a sudden one. The known reference is an additional simulated input.</p>
+<div class="controls"><div><label for="motion">Motion process</label><select id="motion"><option value="changed">Changed motion and timing</option><option value="route">Car following and steering</option><option value="smooth">Smooth motion</option></select></div>
+<div><label for="mode">Witness condition</label><select id="mode">
+<option value="independent">Independent observers</option><option value="one_biased">One biased witness</option><option value="coupled">Full bias on reference and target</option><option value="half">50% of offset reaches reference</option><option value="quarter">25% of offset reaches reference</option><option value="target_only" selected>Fixed bias on target alone</option><option value="sudden">Sudden target bias</option><option value="drifting">Slowly changing target bias</option><option value="copy">Identical copies</option><option value="missing_control">No reference available</option><option value="bad_control">Reference alone is biased</option></select></div></div>
+<div id="methodTable"></div><p class="note warn" id="headline"></p>
+<details><summary>How to interpret the rows</summary><p>The core forest receives two streams. Previous voting needs four timely packets and three agreements. Three timely packets now suffice for an experimental alternative. Reference adds a check of a known state. History looks for a changing discrepancy over two seconds. Combined requires the same three witnesses to pass both tests. Late review here uses the experimental reference method. The separate follow-up in section 01 uses no witnesses for its label.</p>
+<p>The original 1,669 errors came from an older run. An added reference with the full common bias withheld all 2,453 relevant suggestions, including 784 correct ones. An unaffected reference withheld none. Among 1,000 deliberately identical pairs with opposite explanations, every decisive rule got one side wrong.</p></details>
+</section>
+<section id="records"><span class="small">03 / Signed archive · 288 cases</span><h2>Compare a label with the receiver outcome</h2>
+<div class="browse"><select aria-label="Window number" id="windowSelect"></select><button id="later" class="action">Late evidence · 157</button><button id="hold">Hold request · 32</button></div><div class="review" id="record" aria-live="polite"></div>
+<p>Seventeen previously unanswered windows gained an explanation. All 98 unresolved deliveries remain unresolved. The archive is a demonstration using previously seen cases.</p></section>
+<section id="outside"><span class="small">04 / External simulation · VeReMi NextGen</span>
+<h2>How often can the same vehicle be matched?</h2>
+<div class="controls"><div><label for="scenario">Urban density 2 · Train</label><select id="scenario"><option value="stop">Sudden stop</option><option value="braking">Feigned braking</option></select></div></div>
+<div id="traffic"></div><p id="extnote"></p><p class="light">This offline comparison uses self-state logs and binary labels. The two files share 102,782 broadcast keys. They cannot verify the new witness method. The scenarios come from <a href="https://zenodo.org/records/19665762" target="_blank" rel="noopener noreferrer">Hermann et al., VeReMi NextGen v1</a>. The source link requires internet access.</p></section>
+<footer>Results saved locally. No hardware or vehicle connection. A dash signals an undefined rate. <a href="#start">Back to top</a></footer>
+</main><script>
+"use strict";
+const src=__DATA__;
+const el=id=>document.getElementById(id);
+const num=v=>v.toLocaleString("en-US"),pct=v=>v==null?"—":(100*v).toFixed(2)+"%";
+function table(cols,rows,mark=-1){
+ return '<div class="tablebox" tabindex="0"><table><thead><tr>'+cols.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===mark?'mark':'')+'">'+r.map(k=>'<td>'+k+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function card(name,value,detail){return '<div class="tile"><span class="small">'+name+'</span><b>'+value+'</b><p>'+detail+'</p></div>'}
+function timing(){
+ const group=el("group").value, d=el("delay").value,x=src.review.groups[group],v=x[d],times=["40","50","60","80","100"];
+ el("tiles").innerHTML=card("Coverage",pct(v.coverage),num(v.answers)+" of 14,400 answered")+card("Correct additions",num(v.extra-v.new_wrong),num(v.new_wrong)+" wrong additions")+card("Still unknown",num(v.unanswered),"No unique explanation supplied");
+ el("timeRows").innerHTML=table(["Cutoff","Answers","Wrong","Coverage","New answers","Wrong among new"],times.map(t=>[t+" ms",num(x[t].answers),num(x[t].wrong),pct(x[t].coverage),num(x[t].extra),num(x[t].new_wrong)]),times.indexOf(d));
+ el("timeNote").textContent=d==="40"?"The initial model sees only two timely streams. Later analysis cannot overwrite a definite answer.":"Coverage rose "+(100*v.coverage_gain).toFixed(2)+" percentage points. The paired 95% interval runs from "+(100*v.gain_ci[0]).toFixed(2)+" to "+(100*v.gain_ci[1]).toFixed(2)+" points. "+(v.new_wrong?"Observed error among additions was "+pct(v.new_error)+". Its 95% interval runs from "+pct(v.error_ci[0])+" to "+pct(v.error_ci[1])+".":"Zero observed errors cannot establish zero future risk.");
+ el("byLabel").innerHTML=table(["Pattern","Added","Correct","Wrong"],Object.entries(v.new_by_pattern).map(([k,t])=>[k,num(t.n),num(t.n-t.wrong),num(t.wrong)]));
+}
+function votes(){
+ const q=src.summary.groups[el("motion").value][el("mode").value].scores;
+ const names={core:"Two streams",previous:"Previous vote",three:"Three timely",reference:"Reference",history:"History",combined:"Combined",review:"Reference at 100 ms"};
+ el("methodTable").innerHTML=table(["Rule","Answers","Wrong","Coverage","Unanswered","Correct additions","Wrong additions"],Object.keys(names).map(k=>[names[k],num(q[k].answers),num(q[k].wrong),pct(q[k].coverage),num(q[k].abstained),num(q[k].added-q[k].added_wrong),num(q[k].added_wrong)]),3);
+ el("headline").textContent="The reference rule gave "+num(q.reference.added_wrong)+" wrong additions and "+num(q.reference.added-q.reference.added_wrong)+" correct additions. The previous vote gave "+num(q.previous.added_wrong)+" wrong additions and "+num(q.previous.added-q.previous.added_wrong)+" correct additions. An unaffected reference cannot detect bias confined to the target.";
+}
+function show(){
+ const r=src.archive.windows[Number(el("windowSelect").value)-1];
+ el("record").innerHTML='<div class="bar"><h3>Window '+r.window+'</h3><span class="chip">Delivery · '+r.outcome+'</span></div><div class="grid"><div><b>Advisory suggestion</b><p>40 ms · '+r.ms40+'<br>100 ms · '+r.ms100+'<br>Simulator label · '+r.truth+'</p></div><div><b>Recorded action</b><p>Gate · '+r.action+'<br>Witness context · '+r.witness_context+'<br>Outcome · '+r.outcome+'</p></div></div><p class="tiny">'+r.event+'</p>';
+}
+function traffic(){
+ const x=src.external[el("scenario").value],names={short:"100 ms",long:"500 ms",project:"500 ms, projected",rotated:"Wrong actor control"};
+ el("traffic").innerHTML=table(["State age","Matched","Coverage","True flags","False flags","Recall on matches","All positives flagged"],Object.keys(names).map(k=>{const t=x.scores[k];return [names[k],num(t.matched),pct(t.coverage),num(t.tp),num(t.fp),pct(t.matched_recall),pct(t.all_positive_yield)]}),1);
+ const t=x.scores.long;el("extnote").textContent="After excluding "+num(x.conflicts)+" conflicting groups, "+num(t.eligible)+" broadcasts were eligible. The 500 ms lookup left "+num(t.unmatched_positive)+" of "+num(t.positive)+" positive labels unmatched.";
+}
+el("group").onchange=el("delay").onchange=timing;el("motion").onchange=el("mode").onchange=votes;el("scenario").onchange=traffic;
+el("windowSelect").innerHTML=src.archive.windows.map(r=>'<option value="'+r.window+'">Window '+r.window+'</option>').join("");
+el("windowSelect").onchange=show;
+el("later").onclick=()=>{el("windowSelect").value="157";show()};
+el("hold").onclick=()=>{el("windowSelect").value="32";show()};
+timing();votes();traffic();el("later").onclick();
+</script></body></html>

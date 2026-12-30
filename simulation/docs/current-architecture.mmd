@@ -1,0 +1,19 @@
+flowchart TD
+    D["Simulated drive and noise"] --> S["Local track and external warning"]
+    S --> G["Freeze the original decision"]
+    G --> O["Simulated gate and receiver"]
+    D --> W["Four extra state measurements"]
+    W --> I["Verify signed statements and timing"]
+    I --> M["Count agreeing identities"]
+    I --> R["Count distinct declared sources"]
+    M --> H["Hypothetical requests only"]
+    R --> H
+    G --> H
+    H --> C["Separate receiver comparison"]
+    C --> A["Seal observations and traces"]
+    O --> A
+    A --> V["Verify and reconstruct"]
+    V --> P["Compare with hidden labels"]
+    D -.-> T["Separate answer record"]
+    T --> P
+    P --> B["Offline results and review"]

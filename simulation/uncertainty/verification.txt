@@ -1,0 +1,53 @@
+30 December 2026 | VerdictTrace, Linux x86-64, Python 3.12.16
+All suites run separately from the extracted project root.
+
+python -m unittest discover -s tests
+.........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 169 tests in 8.467s
+
+OK
+
+python -m unittest discover -s validation
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.180s
+
+OK
+
+python -m unittest discover -s extension
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 1.763s
+
+OK
+
+python -m unittest discover -s bias_study
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 1.797s
+
+OK
+
+python -m unittest discover -s sumo_study
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.842s
+
+OK
+
+python -m unittest discover -s uncertainty
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 0.009s
+
+OK
+
+Full regeneration on this host
+results 576,000 rows, 600 method summaries and 140 class summaries verified.
+wide 115,200 rows, 144 method summaries and 0 class summaries verified.
+360 distinct motion traces. No earlier definite review changed.
+All 10 generated files match the archived bytes.
+
+Offline viewer tested at 1360 x 940 and 390 x 844 with Chromium.
+Both widths passed 84 combinations, two examples and reset.

@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "bridges": 38259,
+    "calls": 57655,
+    "unique_windows": 13150
+  },
+  "examples": {
+    "past_error_stopped": {
+      "left": {
+        "a": 295,
+        "allowance_tenths": 32160000,
+        "b": 303,
+        "dx": 6426292,
+        "excess_tenths": 201839,
+        "integral_tenths": 96624759,
+        "radius": 15
+      },
+      "right": null,
+      "second": 31,
+      "seed": 644052
+    },
+    "recovered": {
+      "left": {
+        "a": 754,
+        "allowance_tenths": 32520000,
+        "b": 765,
+        "dx": 11833761,
+        "excess_tenths": 891450,
+        "integral_tenths": 151749060,
+        "radius": 16
+      },
+      "right": {
+        "a": 786,
+        "allowance_tenths": 32040000,
+        "b": 793,
+        "dx": 6395194,
+        "excess_tenths": 540469,
+        "integral_tenths": 96532409,
+        "radius": 23
+      },
+      "second": 77,
+      "seed": 644000
+    },
+    "still_withheld": {
+      "left": null,
+      "right": null,
+      "second": 31,
+      "seed": 644001
+    }
+  }
+}

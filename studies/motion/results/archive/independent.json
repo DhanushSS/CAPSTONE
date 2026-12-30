@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "bridges": 2687,
+    "calls": 3691,
+    "unique_windows": 1964
+  },
+  "examples": {
+    "past_error_stopped": {
+      "left": {
+        "a": 590,
+        "allowance_tenths": 32160000,
+        "b": 598,
+        "dx": 12147051,
+        "excess_tenths": 4699911,
+        "integral_tenths": 158330421,
+        "radius": 20
+      },
+      "right": null,
+      "second": 61,
+      "seed": 638162
+    },
+    "recovered": {
+      "left": {
+        "a": 1046,
+        "allowance_tenths": 32280000,
+        "b": 1055,
+        "dx": 22852793,
+        "excess_tenths": 397853,
+        "integral_tenths": 195850077,
+        "radius": 14
+      },
+      "right": {
+        "a": 1061,
+        "allowance_tenths": 32400000,
+        "b": 1071,
+        "dx": 24945069,
+        "excess_tenths": 3965299,
+        "integral_tenths": 213085391,
+        "radius": 11
+      },
+      "second": 106,
+      "seed": 638001
+    },
+    "still_withheld": {
+      "left": {
+        "a": 1181,
+        "allowance_tenths": 31920000,
+        "b": 1187,
+        "dx": 19891712,
+        "excess_tenths": 944081,
+        "integral_tenths": 166053039,
+        "radius": 9
+      },
+      "right": null,
+      "second": 119,
+      "seed": 638001
+    }
+  }
+}

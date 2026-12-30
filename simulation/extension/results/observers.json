@@ -1,0 +1,454 @@
+{
+  "conditions": {
+    "bias_0": {
+      "answers_withheld": 44,
+      "coverage_delta_ci": [
+        -0.01425,
+        -0.008
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.00725,
+        -0.003
+      ],
+      "event": {
+        "abstained": 44,
+        "active_unanswered": 24,
+        "answers": 3956,
+        "calm_unanswered": 20,
+        "coverage": 0.989,
+        "false_support": 1980,
+        "missed": 0,
+        "risk": 0.50050556,
+        "wrong": 1980
+      },
+      "flagged": 44,
+      "history": {
+        "abstained": 0,
+        "active_unanswered": 0,
+        "answers": 4000,
+        "calm_unanswered": 0,
+        "coverage": 1.0,
+        "false_support": 2000,
+        "missed": 0,
+        "risk": 0.5,
+        "wrong": 2000
+      },
+      "n": 4000,
+      "wrong_withheld": 20
+    },
+    "bias_100": {
+      "answers_withheld": 4000,
+      "coverage_delta_ci": [
+        -1.0,
+        -1.0
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.51600625,
+        -0.48425
+      ],
+      "event": {
+        "abstained": 4000,
+        "active_unanswered": 2000,
+        "answers": 0,
+        "calm_unanswered": 2000,
+        "coverage": 0.0,
+        "false_support": 0,
+        "missed": 0,
+        "risk": null,
+        "wrong": 0
+      },
+      "flagged": 4000,
+      "history": {
+        "abstained": 0,
+        "active_unanswered": 0,
+        "answers": 4000,
+        "calm_unanswered": 0,
+        "coverage": 1.0,
+        "false_support": 2000,
+        "missed": 0,
+        "risk": 0.5,
+        "wrong": 2000
+      },
+      "n": 4000,
+      "wrong_withheld": 2000
+    },
+    "bias_50": {
+      "answers_withheld": 145,
+      "coverage_delta_ci": [
+        -0.042,
+        -0.0305
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.02125,
+        -0.013
+      ],
+      "event": {
+        "abstained": 146,
+        "active_unanswered": 77,
+        "answers": 3854,
+        "calm_unanswered": 69,
+        "coverage": 0.9635,
+        "false_support": 1931,
+        "missed": 0,
+        "risk": 0.50103788,
+        "wrong": 1931
+      },
+      "flagged": 145,
+      "history": {
+        "abstained": 1,
+        "active_unanswered": 0,
+        "answers": 3999,
+        "calm_unanswered": 1,
+        "coverage": 0.99975,
+        "false_support": 1999,
+        "missed": 0,
+        "risk": 0.49987497,
+        "wrong": 1999
+      },
+      "n": 4000,
+      "wrong_withheld": 68
+    },
+    "bias_90": {
+      "answers_withheld": 1722,
+      "coverage_delta_ci": [
+        -0.44575,
+        -0.41425
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.22125,
+        -0.19675
+      ],
+      "event": {
+        "abstained": 1723,
+        "active_unanswered": 885,
+        "answers": 2277,
+        "calm_unanswered": 838,
+        "coverage": 0.56925,
+        "false_support": 1162,
+        "missed": 0,
+        "risk": 0.5103206,
+        "wrong": 1162
+      },
+      "flagged": 1722,
+      "history": {
+        "abstained": 1,
+        "active_unanswered": 0,
+        "answers": 3999,
+        "calm_unanswered": 1,
+        "coverage": 0.99975,
+        "false_support": 1999,
+        "missed": 0,
+        "risk": 0.49987497,
+        "wrong": 1999
+      },
+      "n": 4000,
+      "wrong_withheld": 837
+    },
+    "bias_99": {
+      "answers_withheld": 3999,
+      "coverage_delta_ci": [
+        -1.0,
+        -0.99925
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.5145062499999999,
+        -0.48474375000000003
+      ],
+      "event": {
+        "abstained": 4000,
+        "active_unanswered": 2000,
+        "answers": 0,
+        "calm_unanswered": 2000,
+        "coverage": 0.0,
+        "false_support": 0,
+        "missed": 0,
+        "risk": null,
+        "wrong": 0
+      },
+      "flagged": 4000,
+      "history": {
+        "abstained": 1,
+        "active_unanswered": 0,
+        "answers": 3999,
+        "calm_unanswered": 1,
+        "coverage": 0.99975,
+        "false_support": 1999,
+        "missed": 0,
+        "risk": 0.49987497,
+        "wrong": 1999
+      },
+      "n": 4000,
+      "wrong_withheld": 1999
+    },
+    "clean_0": {
+      "answers_withheld": 44,
+      "coverage_delta_ci": [
+        -0.01425,
+        -0.008
+      ],
+      "errors_per_clip_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "event": {
+        "abstained": 97,
+        "active_unanswered": 77,
+        "answers": 3903,
+        "calm_unanswered": 20,
+        "coverage": 0.97575,
+        "false_support": 0,
+        "missed": 3,
+        "risk": 0.00076864,
+        "wrong": 3
+      },
+      "flagged": 44,
+      "history": {
+        "abstained": 53,
+        "active_unanswered": 53,
+        "answers": 3947,
+        "calm_unanswered": 0,
+        "coverage": 0.98675,
+        "false_support": 0,
+        "missed": 3,
+        "risk": 0.00076007,
+        "wrong": 3
+      },
+      "n": 4000,
+      "wrong_withheld": 0
+    },
+    "clean_100": {
+      "answers_withheld": 4000,
+      "coverage_delta_ci": [
+        -1.0,
+        -1.0
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.02875,
+        -0.0195
+      ],
+      "event": {
+        "abstained": 4000,
+        "active_unanswered": 2000,
+        "answers": 0,
+        "calm_unanswered": 2000,
+        "coverage": 0.0,
+        "false_support": 0,
+        "missed": 0,
+        "risk": null,
+        "wrong": 0
+      },
+      "flagged": 4000,
+      "history": {
+        "abstained": 0,
+        "active_unanswered": 0,
+        "answers": 4000,
+        "calm_unanswered": 0,
+        "coverage": 1.0,
+        "false_support": 1,
+        "missed": 95,
+        "risk": 0.024,
+        "wrong": 96
+      },
+      "n": 4000,
+      "wrong_withheld": 96
+    },
+    "clean_50": {
+      "answers_withheld": 144,
+      "coverage_delta_ci": [
+        -0.0415,
+        -0.03025
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.00075,
+        0.0
+      ],
+      "event": {
+        "abstained": 209,
+        "active_unanswered": 140,
+        "answers": 3791,
+        "calm_unanswered": 69,
+        "coverage": 0.94775,
+        "false_support": 0,
+        "missed": 29,
+        "risk": 0.0076497,
+        "wrong": 29
+      },
+      "flagged": 145,
+      "history": {
+        "abstained": 65,
+        "active_unanswered": 64,
+        "answers": 3935,
+        "calm_unanswered": 1,
+        "coverage": 0.98375,
+        "false_support": 0,
+        "missed": 30,
+        "risk": 0.00762389,
+        "wrong": 30
+      },
+      "n": 4000,
+      "wrong_withheld": 1
+    },
+    "clean_90": {
+      "answers_withheld": 1716,
+      "coverage_delta_ci": [
+        -0.4445,
+        -0.41399375
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.01325,
+        -0.007
+      ],
+      "event": {
+        "abstained": 1744,
+        "active_unanswered": 907,
+        "answers": 2256,
+        "calm_unanswered": 837,
+        "coverage": 0.564,
+        "false_support": 1,
+        "missed": 36,
+        "risk": 0.01640071,
+        "wrong": 37
+      },
+      "flagged": 1722,
+      "history": {
+        "abstained": 28,
+        "active_unanswered": 28,
+        "answers": 3972,
+        "calm_unanswered": 0,
+        "coverage": 0.993,
+        "false_support": 1,
+        "missed": 76,
+        "risk": 0.0193857,
+        "wrong": 77
+      },
+      "n": 4000,
+      "wrong_withheld": 40
+    },
+    "clean_99": {
+      "answers_withheld": 3994,
+      "coverage_delta_ci": [
+        -0.9995,
+        -0.99725
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.02775,
+        -0.0185
+      ],
+      "event": {
+        "abstained": 4000,
+        "active_unanswered": 2000,
+        "answers": 0,
+        "calm_unanswered": 2000,
+        "coverage": 0.0,
+        "false_support": 0,
+        "missed": 0,
+        "risk": null,
+        "wrong": 0
+      },
+      "flagged": 4000,
+      "history": {
+        "abstained": 6,
+        "active_unanswered": 6,
+        "answers": 3994,
+        "calm_unanswered": 0,
+        "coverage": 0.9985,
+        "false_support": 1,
+        "missed": 91,
+        "risk": 0.02303455,
+        "wrong": 92
+      },
+      "n": 4000,
+      "wrong_withheld": 92
+    },
+    "quiet": {
+      "answers_withheld": 155,
+      "coverage_delta_ci": [
+        -0.04475,
+        -0.03275
+      ],
+      "errors_per_clip_delta_ci": [
+        0.0,
+        0.0
+      ],
+      "event": {
+        "abstained": 2857,
+        "active_unanswered": 1425,
+        "answers": 1143,
+        "calm_unanswered": 1432,
+        "coverage": 0.28575,
+        "false_support": 0,
+        "missed": 0,
+        "risk": 0.0,
+        "wrong": 0
+      },
+      "flagged": 479,
+      "history": {
+        "abstained": 2702,
+        "active_unanswered": 1353,
+        "answers": 1298,
+        "calm_unanswered": 1349,
+        "coverage": 0.3245,
+        "false_support": 0,
+        "missed": 0,
+        "risk": 0.0,
+        "wrong": 0
+      },
+      "n": 4000,
+      "wrong_withheld": 0
+    },
+    "three_copy": {
+      "answers_withheld": 3975,
+      "coverage_delta_ci": [
+        -0.996,
+        -0.99125
+      ],
+      "errors_per_clip_delta_ci": [
+        -0.50925625,
+        -0.47825
+      ],
+      "event": {
+        "abstained": 4000,
+        "active_unanswered": 2000,
+        "answers": 0,
+        "calm_unanswered": 2000,
+        "coverage": 0.0,
+        "false_support": 0,
+        "missed": 0,
+        "risk": null,
+        "wrong": 0
+      },
+      "flagged": 4000,
+      "history": {
+        "abstained": 25,
+        "active_unanswered": 1,
+        "answers": 3975,
+        "calm_unanswered": 24,
+        "coverage": 0.99375,
+        "false_support": 1976,
+        "missed": 0,
+        "risk": 0.49710692,
+        "wrong": 1976
+      },
+      "n": 4000,
+      "wrong_withheld": 1976
+    }
+  },
+  "criterion": true,
+  "event_cut": 0.14926537383980623,
+  "history_cut": 0.645746,
+  "n": 4000,
+  "order": [
+    "clean_0",
+    "clean_50",
+    "clean_90",
+    "clean_99",
+    "clean_100",
+    "bias_0",
+    "bias_50",
+    "bias_90",
+    "bias_99",
+    "bias_100",
+    "three_copy",
+    "quiet"
+  ]
+}

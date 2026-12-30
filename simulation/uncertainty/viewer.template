@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace • Evidence explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#112f41;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1150px,92%);margin:auto}header{background:#092b3e;color:#f6faf9;border-top:6px solid #4ad6ae;padding:28px 0 35px}header p{max-width:760px;color:#d4e4eb}
+nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav strong{font-size:21px}nav span,.eyebrow,label,th,.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}nav span{color:#9fead5}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:34px 0 12px;letter-spacing:-.035em}h2{font-size:24px;line-height:1.22;letter-spacing:-.025em}h3{font-size:17px}
+main{padding-top:28px}.score,.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.score div,.panel{background:white;border:1px solid #d9e3e1;border-radius:14px;padding:20px}
+.score div:first-child{background:#e2f6ef;border-color:#b8e6d8}.score b{font-size:30px;display:block;letter-spacing:-.03em}.score small{display:block}.eyebrow,label,.tag{color:#096951}.score small,.hint,footer,details p{font-size:14px;color:#476272}
+.panel{margin:22px auto;padding:clamp(14px,3vw,30px)}.controls{margin-top:20px;grid-template-columns:1fr 1.4fr 1fr 1fr}select,button{font:600 14px system-ui,sans-serif;border:1px solid #bdd0cf;border-radius:8px;padding:11px;color:#133346;background:#fbfdfd;cursor:pointer}
+select{width:100%;margin-top:5px}button:hover,select:hover{border-color:#087c61}button:focus-visible,select:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #1f8eb1;outline-offset:2px}
+.hint{margin-top:11px}.highlight{border-left:4px solid #00735c;background:#e8f6f1;margin:22px 0;padding:16px 18px;font-size:16px;border-radius:0 8px 8px 0}.highlight p{margin-top:5px;color:#244e4a}.tag{border-radius:50px;background:#e2f6ef;padding:6px 12px}
+.scroll{overflow-x:auto;margin:16px 0 6px}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}th,td{padding:12px;border-bottom:1px solid #dfebe9}th{background:#112f41;color:white;letter-spacing:.035em;font-size:11px}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tr:nth-child(even){background:#f4f8f8}tr.focus{background:#e3f5ee;color:#005640}td.err{color:#ac441e;font-weight:700}
+.bar{position:relative;display:inline-block;background:#dae6ea;height:9px;border-radius:5px;width:75px;margin-right:11px}.bar i{background:#457d95;display:block;height:100%;border-radius:5px}.focus .bar i{background:#007258}
+details{border-top:1px solid #dae6e3;padding-top:12px;margin-top:15px}summary{font-weight:650;cursor:pointer}details p{margin-top:12px}#cases{margin-top:17px;display:flex;gap:9px;flex-wrap:wrap}#cases button[aria-pressed=true]{background:#143b50;color:white;border-color:#143b50}#verdict{border-left-color:#b45a1c;background:#fff3e6;color:#73350a}#scenario{margin-top:14px}footer{padding:0 0 42px}
+@media(max-width:850px){.controls,.score{grid-template-columns:repeat(2,minmax(0,1fr))}.score div{padding:14px}.score b{font-size:24px}.eyebrow{font-size:11px}.tag{font-size:11px}}@media(max-width:550px){.controls{grid-template-columns:1fr}.score{gap:8px}.score small{font-size:13px}td,th{padding:10px}h2{font-size:21px}.panel{border-radius:10px}.highlight{font-size:15px}.score div{padding:12px}}
+@media print{.panel,.score div{break-inside:avoid}header{padding:10px 0}.panel{padding:10px}body{font-size:12px}table{font-size:11px}td,th{padding:5px}.bar,button#reset{display:none}}
+</style></head><body>
+<header><div><nav><strong>VerdictTrace</strong><span>Simulation only &nbsp; / &nbsp; 30 December 2026</span></nav>
+<h1>Which evidence can we trust?</h1><p>Explore 360 new drives on two roads. See when a sender log or a separate speed reading can explain a warning, and how often the explanation is wrong.</p></div></header>
+<main>
+<section class="score" aria-label="Project status">
+<div><span class="eyebrow">Engineering</span><b>96 / 100</b><small>Original checklist</small></div>
+<div><span class="eyebrow">Tests passed</span><b>260 / 260</b><small>Six Python suites</small></div>
+<div><span class="eyebrow">Research</span><b>6.8 / 10</b><small>Paper alone scores 5.5</small></div>
+<div><span class="eyebrow">Novelty</span><b>5.8 / 10</b><small>Internal assessment</small></div>
+</section>
+<section class="panel">
+<div class="heading"><h2>Compare the decision rules</h2><button type="button" id="reset">Reset comparison</button></div>
+<div class="controls">
+<label>Experiment<select id="batch"><option value="results">Main · 240 drives</option><option value="wide">Timing · 120 drives</option></select></label>
+<label>Evidence condition<select id="noise"></select></label>
+<label>Radio link<select id="link"><option value="busy">Congested</option><option value="clear">Clear</option></select></label>
+<label>Road<select id="road"><option value="pooled">Both roads</option><option value="signals">Signal corridor</option><option value="express">Express road</option></select></label>
+</div><p id="description" class="hint"></p>
+<div id="finding" class="highlight" aria-live="polite"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Decision counts by rule"><table>
+<thead><tr><th>Rule</th><th>Coverage</th><th>Answered</th><th>Withheld</th><th>All errors</th><th>Added</th><th>Wrong added</th></tr></thead><tbody id="counts"></tbody></table></div>
+<p class="hint">Coverage counts every definite explanation, including wrong ones. Added counts only answers that the base review left unresolved. Tables scroll sideways on small screens.</p>
+<details open><summary>Which source made the mistakes?</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Source counts"><table>
+<thead><tr><th>Rule</th><th>Log errors / added</th><th>Speed errors / added</th><th>Speed error rate</th></tr></thead><tbody id="sources"></tbody></table></div>
+<p>A dash means there were no speed-based answers. A measured zero is specific to these drives.</p></details>
+<details><summary>How the methods differ</summary>
+<p><b>Base review</b> preserves a definite 40 ms answer and uses a 100 ms answer only for an unresolved checkpoint. Every other method preserves this result. The extra sender log is available for offline review.</p>
+<p><b>Earlier method</b> accepts three documented silences ending now or one current speed conflict. The weak control counts missing records as silent with a receipt veto. The journal-only controls require three or two adjacent silences within five slots, a local reading, no recorded emissions and no radio receipts.</p>
+<p><b>Speed check</b> requires the local and radio readings to differ from a reference by more than 0.32 m/s in the same direction. Each aligned vote must agree at all allowed ages. A missing input cannot cast a vote. The revised rule requires three matching votes among five. The timing experiment compares this with requiring the newest three at either two or four possible ages.</p>
+<p><b>Scoring</b> uses simulator labels after the calls. All conditions and link profiles within a study repeat its motion. The two study batches have different seeds. Keep their denominators separate.</p></details>
+</section>
+<section class="panel"><div class="heading"><h2>Inspect a failure</h2><span class="tag">Fixed examples • congested link</span></div>
+<p class="hint">These two recorded cases are independent of the comparison above. Each column on the right compares the reference with both primary speeds at the indicated age. The newest three rows decide the wider rule.</p>
+<div id="cases"><button type="button" id="swap" aria-pressed="true">Wrong vehicle for five seconds</button><button type="button" id="stale" aria-pressed="false">Speed sampled 300 ms earlier</button></div>
+<h3 id="scenario"></h3><div class="scroll" tabindex="0" role="region" aria-label="Six measured observations"><table>
+<thead><tr><th>Time (s)</th><th>Local m/s</th><th>Radio m/s</th><th>Ref. m/s</th><th>0 ms</th><th>100 ms</th><th>200 ms</th><th>300 ms</th></tr></thead><tbody id="evidence"></tbody></table></div>
+<p class="hint">Above and below require both channels to clear the margin. “No vote” means insufficient disagreement or an unavailable measurement. A dash lies outside the six-slot window. Values are rounded for display only.</p>
+<div id="verdict" class="highlight" aria-live="polite"></div></section>
+</main><footer>Local study • All counts and examples are embedded. No network connection is required. Ratings reflect an internal review. The original manuscript needs major revision.</footer>
+<script>
+const data=%%DATA%%;
+const $=x=>document.getElementById(x),num=x=>x.toLocaleString('en-US'),pct=(x,n)=>n?(Math.floor((20000*x+n)/(2*n))/100).toFixed(2)+'%':'—';
+const conditions={
+ mixed:['Combined noise','The wrong vehicle supplies 1% of reference slots independently. Half of the speeds are 100 ms old. The sender log is missing 20% of its entries.'],
+ clean:['Clean reference and log','The reference is associated and current. Modeled sensor noise, packet losses and delivery delays remain.'],
+ wrong_1:['1% wrong vehicle','The wrong vehicle supplies a reference independently in 1% of slots.'],
+ wrong_5:['5% wrong vehicle','The wrong vehicle supplies a reference independently in 5% of slots.'],
+ age_100:['100 ms old speed','Reference values are one tick old. Transmission times stay fixed.'],
+ missing_20:['20% missing log','A random 20% of individual sender entries are missing.'],
+ persistent:['Wrong vehicle in blocks','The combined setting switches vehicles with probability 1% per five-second block instead of per slot.'],
+ lost_blocks:['Missing log in blocks','The combined setting removes whole five-second log blocks with probability 20% instead of individual entries.'],
+ age_300:['300 ms old speed','The reference reports a speed measured three ticks earlier. Its identity and sender journal are correct.'],
+ false_silence:['False silence in log','During 10% of five-second blocks in expectation, journal entries incorrectly indicate silence even for emitted reports.']};
+const names={review:'Base review',previous:'Earlier method',missing_as_silent:'Missing treated as silent',three_logged:'Three adjacent log entries',log_only:'Two adjacent log entries',single_new_log:'New log + current speed',time_only:'One aligned reading',vote_only:'Three votes, nominal time',two_votes:'Two of five, 0–100 ms',proposed:'Three of five, 0–100 ms',last_three:'Newest three, 0–100 ms',wide:'Newest three, 0–300 ms'};
+function populate(){
+ const active=$('noise').value, group=data[$('batch').value];
+ $('noise').replaceChildren();
+ for(const [k,[n]] of Object.entries(conditions))if(group[k+'/busy/pooled'])$('noise').add(new Option(n,k));
+ $('noise').value=group[active+'/busy/pooled']?active:'mixed';draw();
+}
+function draw(){
+ const test=$('batch').value,cond=$('noise').value,s=data[test][[cond,$('link').value,$('road').value].join('/')],wide=test==='wide';
+ const target=wide?'wide':'proposed',baseline=wide?'proposed':'previous',q=s[target],p=s[baseline];
+ const diff=100*(q[1]-p[1])/q[0],net=(q[1]-q[2])-(p[1]-p[2]);
+ $('description').textContent=conditions[cond][1];
+ const title=document.createElement('strong'),explain=document.createElement('p');
+ title.textContent=names[target]+' compared with '+names[baseline].toLowerCase();
+ explain.textContent='Across '+num(q[0])+' checkpoints, coverage '+(diff===0?'stayed the same':(diff>0?'rose':'fell')+' by '+Math.abs(diff).toFixed(2)+' percentage points')+'. Wrong additions '+(p[4]===q[4]?'stayed at '+num(q[4]):'changed from '+num(p[4])+' to '+num(q[4]))+'. '+(net===0?'The correct count did not change.':'The rule gave '+num(Math.abs(net))+(net>0?' more':' fewer')+' correct answers.');
+ $('finding').replaceChildren(title,explain);
+ let rows='',sources='';
+ for(const [k,n] of Object.entries(names))if(s[k]){
+ const [total,a,e,z,err,o,oe,h,he]=s[k],pc=pct(a,total),cl=k===target?'focus':'';
+ rows+='<tr class="'+cl+'"><td>'+n+'</td><td><span class="bar"><i style="width:'+pc+'"></i></span>'+pc+'</td><td>'+num(a)+'</td><td>'+num(total-a)+'</td><td>'+num(e)+'</td><td>'+num(z)+'</td><td class="'+(err?'err':'')+'">'+num(err)+'</td></tr>';
+ if([baseline,target,'log_only','last_three'].includes(k))sources+='<tr class="'+cl+'"><td>'+n+'</td><td>'+num(oe)+' / '+num(o)+'</td><td>'+num(he)+' / '+num(h)+'</td><td class="'+(he?'err':'')+'">'+pct(he,h)+'</td></tr>';
+ }
+ $('counts').innerHTML=rows;$('sources').innerHTML=sources;
+}
+function example(which){
+ $('swap').setAttribute('aria-pressed',String(!which));$('stale').setAttribute('aria-pressed',String(!!which));
+ $('scenario').textContent=which?'Drive 616001 · second 27 · both acceleration channels drifted':'Drive 616002 · second 1 · normal driving';
+ $('evidence').innerHTML=data.examples[which].map((r,i)=>'<tr class="'+(i>=3?'focus':'')+'"><td>'+(r.tick/10).toFixed(1)+'</td>'+[r.local,r.radio,r.ref].map(x=>'<td>'+x.toFixed(3)+'</td>').join('')+r.signs.map(x=>'<td>'+(x===null?'—':x===1?'Above':x===-1?'Below':'No vote')+'</td>').join('')+'</tr>').join('');
+ $('verdict').textContent=which?'At 0 and 100 ms both channels appear too slow. At 200 and 300 ms the discrepancy disappears. The wider rule withholds the incorrect shared-source claim. The actual acceleration drift remains unexplained.':'All twelve comparisons in the last three rows point in the same direction. The reference belongs to another vehicle. Both timing rules incorrectly blame the two primary channels. The journal-only method leaves the cause unresolved.';
+}
+$('batch').onchange=populate;for(const el of ['link','road','noise'])$(el).onchange=draw;
+$('reset').onclick=()=>{$('batch').value='results';$('link').value='busy';$('road').value='pooled';$('noise').value='mixed';populate()};
+$('swap').onclick=()=>example(0);$('stale').onclick=()=>example(1);populate();example(0);
+</script></body></html>

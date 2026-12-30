@@ -7,3 +7,9 @@
 reference/** -text
 
 sim_reference/** -text
+history_reference/** -text
+observer_reference/** -text
+*.template text eol=lf
+simulation_reference/** -text
+results/urban_holdout.json -text
+results/urban_pairs.json -text

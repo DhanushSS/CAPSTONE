@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>VerdictTrace | Project status and observer study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d40;--sea:#006c5e;--muted:#465f6f;--edge:#d9e5e5;--mint:#dbf4ec;--paper:#f4f7f6;--rust:#913d1c}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header div,footer{width:min(94%,1080px);margin:auto}
+header{background:var(--ink);border-top:5px solid #42d5b3;color:white}
+header div,.flex{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header div{padding:16px 0;font-size:18px}header strong:before{content:'';background:#42d5b3;width:13px;height:13px;display:inline-block;margin-right:10px;border-radius:4px}
+.tag,header span{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:var(--sea)}
+header span{color:#a5f1df}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.6px;line-height:1.12;margin:10px 0}
+h2{font-size:22px;letter-spacing:-.5px}h3{font-size:17px}main{padding-top:32px}
+p,.muted,small{color:var(--muted)}p{margin-top:6px}.intro{max-width:810px}
+section,article,aside{background:white;border:1px solid var(--edge);border-radius:14px;padding:22px;min-width:0}
+section{margin-top:16px}
+.cards,.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.side{grid-template-columns:1.38fr 1fr}
+article strong{display:block;font-size:34px;line-height:1.4;letter-spacing:-1px}article small{font-size:14px}
+article:first-child{background:var(--ink);color:white}article:first-child small,article:first-child .tag{color:#a5ead8}
+.notice{background:#fff0e2;color:#733712;border-left:4px solid #bf5523;padding:13px 16px;border-radius:8px;margin-top:16px}
+label{color:var(--muted);font-size:14px;font-weight:600}button,select{font:600 14px system-ui;padding:10px 12px;background:white;border:1px solid var(--edge);color:var(--ink);border-radius:8px;cursor:pointer;max-width:100%;min-height:42px}
+:focus-visible{outline:3px solid #009ed6;outline-offset:3px}
+#parts{display:grid;gap:5px}
+#parts button{display:grid;grid-template-columns:1fr auto;gap:5px 10px;text-align:left}
+#parts button:hover,#parts button[aria-pressed=true]{background:var(--mint);border-color:var(--sea)}
+.track{height:6px;border-radius:3px;display:block;background:#dde8e8;grid-column:1/-1;overflow:hidden}
+.track i{display:block;background:var(--sea);height:100%}
+aside{background:var(--paper)}aside h3{font-size:22px;margin:7px 0 16px}aside strong{font-size:15px}aside p{margin:3px 0 18px;font-size:15px}aside code{font-size:12px;overflow-wrap:anywhere;color:var(--sea);display:block;margin:6px 0}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.results{border-radius:10px;background:var(--paper);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px;margin:12px 0}
+.results b{font-size:26px;display:block}small{font-size:13px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:100%;white-space:nowrap;font-size:14px}
+td,th{padding:11px 13px;text-align:right;border-bottom:1px solid var(--edge)}th{color:var(--muted);font-weight:600;background:#eef4f3}td:first-child,th:first-child{text-align:left;font-weight:600}
+#interpret{font-size:15px;margin:12px 0}#conclusion{padding:14px;border-radius:9px;background:var(--mint);margin-top:12px}
+footer{padding:24px 0 42px;color:var(--muted);font-size:13px}
+@media(max-width:710px){.cards,.side{grid-template-columns:1fr;gap:9px}.results{grid-template-columns:1fr 1fr}.results b{font-size:23px}section,article,aside{padding:15px}article strong{font-size:28px}.controls label,select{display:block;width:100%}select{margin-top:4px}}
+@media print{header{color:var(--ink)}section{break-inside:avoid}.side{display:block}.cards{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header><div><strong>VerdictTrace</strong><span>Batch 51 &nbsp; / &nbsp; Local simulation &nbsp; / &nbsp; 29 Dec 2026</span></div></header>
+<main>
+<div class="tag">Engineering review &nbsp; / &nbsp; After 6.1.1</div>
+<h1>Project status and observer study</h1>
+<p class="intro">The prototype can compare warning decisions and verify the receiver’s evidence. Independent measurements helped distinguish identical sensor reports. Shared errors still defeated the vote.</p>
+<div class="cards">
+<article><div class="tag">Estimated completion</div><strong id="score"></strong><small id="change"></small></article>
+<article><div class="tag">Working demo</div><strong>25 / 25</strong><small>Internal checklist for the first milestone</small></article>
+<article><div class="tag">Primary experiment</div><strong id="primary"></strong><small>Pairs resolved with separate measurements</small></article>
+</div>
+<div class="notice"><b>The local simulation is complete.</b> The remaining research checks concern independent evidence, external validation, a user study and another computer. Open <code>simulation_reference/lab.html</code> in the project for the new end-to-end experiment.</div>
+<section>
+<div class="flex"><h2>Where the points come from</h2><span class="tag" id="remain"></span></div>
+<p>Select a work area to see the evidence and what remains. The original 100-point engineering plan is an internal estimate. The score describes our research plan. It does not measure safety or prediction accuracy.</p>
+<div class="side"><div id="parts"></div><aside aria-live="polite"><div class="tag" id="weight"></div><h3 id="area"></h3><strong>Completed</strong><p id="done"></p><strong>Remaining</strong><p id="todo"></p><strong>Evidence inside the ZIP</strong><div id="files"></div></aside></div>
+</section>
+<section>
+<div class="flex"><h2>When can we trust four observers?</h2><span class="tag">Controlled trials</span></div>
+<p>Two scenarios have the same original observations. One warning is genuine and one misleading. Resolving the pair requires getting both answers right.</p>
+<div class="controls">
+<label>Run <select id="run"><option value="731041">Primary · 731041</option><option value="731042">Repeat 1 · 731042</option><option value="731043">Repeat 2 · 731043</option><option value="612031">Earlier cases · 612031</option></select></label>
+<label>Condition <select id="mode"><option value="independent">Independent readings</option><option value="one_missing">One observer missing</option><option value="two_missing">Two missing</option><option value="two_late">Two late</option><option value="severe_noise">Severe noise</option><option value="shared">One known source</option><option value="three_copies">Three copies, one independent</option><option value="hidden">One hidden source</option></select></label>
+<button id="compare">Show hidden dependence</button>
+</div>
+<div id="interpret"></div>
+<div class="scroll"><table><thead><tr><th>Voting rule</th><th>Pairs resolved</th><th>Correct answers</th><th>Wrong answers</th><th>No answer</th><th>Coverage</th></tr></thead><tbody id="rates"></tbody></table></div>
+<p><small>Each pair has two answers. Coverage counts warnings with an answer. A split or too few votes leaves the warning unresolved.</small></p>
+<h3 style="margin-top:18px">If a vote could request a hold</h3>
+<div class="results" id="stops" aria-live="polite"></div>
+<p><small>These counts use the rule requiring three registered sources. We only count a stop with receiver evidence. The working simulator keeps votes advisory.</small></p>
+<div id="conclusion"></div>
+</section>
+<section><h2>Verify the simulation</h2><p>Run <code>python3 verdicttrace_lab.py --verify-example</code> from the extracted folder. The flat delivery logs, signed evidence and interactive case viewer can be regenerated offline.</p></section>
+</main>
+<footer>Offline snapshot • No live vehicle, hardware or external calls. The displayed counts come from saved results. Run <code>python3 observer_study.py --verify-example</code> inside the project for verification.</footer>
+<script>
+"use strict";
+const d=/*DATA*/;
+const p=d.progress, $=s=>document.getElementById(s), put=(id,s)=>{$(id).textContent=s};
+const pct=(v,n)=>(100*v/n).toFixed(1).replace(/\.0$/,'')+'%';
+put('score',p.points+'%');put('change','Previously '+p.before+'% · '+(p.points-p.before)+' points gained');
+put('remain',(100-p.points)+' points remaining');
+const primary=d.study.results['731041'].independent.sources;
+put('primary',primary.resolved+' / '+primary.pairs);
+function choose(n){
+ const x=p.items[n];
+ Array.from($('parts').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+ put('weight',x.now+' / '+x.limit+' points  ·  '+pct(x.now,x.limit));put('area',x.name);
+ put('done',x.done);put('todo',x.open);$('files').innerHTML=x.evidence.map(s=>'<code>'+s+'</code>').join('');
+}
+p.items.forEach((x,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span>'+x.name+'</span><span>'+x.now+' / '+x.limit+'</span><span class="track"><i style="width:'+pct(x.now,x.limit)+'"></i></span>';
+ b.onclick=()=>choose(i);$('parts').appendChild(b);
+});choose(2);
+const detail={
+ independent:'Each observer measures movement separately, using noisy speed or heading samples. This is the main test.',
+ one_missing:'Only three identities report. All three must agree to give an answer.',
+ two_missing:'Two available observers cannot form a three-source majority.',
+ two_late:'Two votes arrive at 1,041 ms. They miss the 1,040 ms cutoff and cannot count.',
+ severe_noise:'The measurement noise is three times its ordinary level. Even independent readings can be wrong.',
+ shared:'Four signed identities repeat a single measurement. Counting by its known origin leaves only one source.',
+ three_copies:'Three identities copy one estimate. A fourth takes an independent reading. Only two origins are available.',
+ hidden:'Four observers inherit one estimate. The registry incorrectly lists four sources, so the second rule cannot detect the shared error.'
+};
+function render(){
+ const m=$('mode').value,x=d.study.results[$('run').value][m],q=x.outcomes.sources;
+ put('interpret',detail[m]);
+ $('rates').innerHTML=['members','sources'].map((k,i)=>{
+ const v=x[k], t=[i?'Three sources':'Three identities',v.resolved+' / '+v.pairs+' ('+pct(v.resolved,v.pairs)+')',v.correct,v.wrong,v.n-v.answered,pct(v.answered,v.n)];
+ return '<tr>'+t.map(a=>'<td>'+a+'</td>').join('')+'</tr>';
+ }).join('');
+ const entries=[['Genuine stops',q.genuine.blocked+' / '+q.genuine.n],['Misleading stops',q.misleading.blocked+' / '+q.misleading.n],['Unknown outcomes',q.genuine.unknown+q.misleading.unknown]];
+ $('stops').innerHTML=entries.map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('');
+ const w=x.sources;
+ put('conclusion', w.answered===0?'No independent quorum. A lack of answers is not evidence that the rule was accurate.':m==='hidden'?'The rule was wrong on one warning per pair. Signatures cannot prove that the sources are independent.':'This is one constructed condition. The full study failed the checks for automatic holds. Use the votes as additional evidence for review.');
+}
+$('run').onchange=render;$('mode').onchange=render;$('compare').onclick=()=>{$('mode').value='hidden';render()};render();
+</script>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VerdictTrace · Transfer lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122f40;background:#f2f6f5;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,.max{max-width:1170px;width:93%;margin:auto}header{background:#092938;color:#fff;border-top:5px solid #49d3ae}
+header .max{padding:24px 0 34px}header p{color:#cfdee6;font-size:17px;max-width:850px;margin:12px 0 0}h1,h2,h3,p{margin:0}
+.small,.kicker,label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.25px;text-transform:uppercase}
+.kicker{color:#82edcb}.bar,.flex,nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.bar{justify-content:space-between}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.7px}.brand span{display:inline-block;background:#80efce;width:14px;height:14px;border-radius:3px;margin-right:9px}
+h1{font-size:clamp(31px,4.7vw,55px);line-height:1.1;letter-spacing:-.045em;margin-top:28px}h2{font-size:clamp(22px,3vw,28px);line-height:1.21;letter-spacing:-.9px}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.55px;margin-bottom:7px}p{color:#405b69;margin:8px 0 12px}p:last-child{margin-bottom:0}
+.small,label{color:#056b58;display:block;margin:0 0 7px}nav{gap:6px;padding:14px 0 0}nav a{font-size:14px;color:#154253;font-weight:650;text-decoration:none;padding:8px 13px;border-radius:8px}nav a:hover,nav a:focus{background:#d7ebe6}
+section,.paper{margin:14px 0 20px;border:1px solid #d2dfdf;background:white;padding:clamp(15px,2.5vw,26px);border-radius:16px;scroll-margin-top:14px}
+.controls{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;margin:18px 0}.controls>div{min-width:0}
+select,button,input{font:600 15px system-ui;color:#122f40;padding:12px;border:1px solid #b3c9ca;border-radius:8px;background:#fff;max-width:100%}
+select{display:block;width:100%;text-overflow:ellipsis}button,select{cursor:pointer}button:hover{background:#e3f3ef}button:disabled{opacity:.45}button.action{color:white;background:#006756}
+:focus-visible{outline:3px solid #0e97cf;outline-offset:3px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.tile{background:#eef5f4;padding:18px;border-radius:11px}.tile b{display:block;font-size:clamp(26px,3vw,37px);line-height:1.2;letter-spacing:-1.1px}.tile p{font-size:14px;margin-top:6px}.tile:first-child{background:#103547;color:white}.tile:first-child .small{color:#89e4ca}.tile:first-child p{color:#cddfe6}
+.note{border-left:4px solid #139779;background:#e5f6ef;color:#134f44;border-radius:4px 9px 9px 4px;padding:14px 17px;margin-top:14px}
+.warn{background:#fff1df;color:#743317;border-left-color:#e28b45}
+.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:20px 0 10px;font-size:13px;color:#344c59}
+.legend i{display:inline-block;border-radius:2px;width:11px;height:11px;margin-right:6px}i.good,.stack .good{background:#087e68}i.bad,.stack .bad{background:#db6931}i.none,.stack{background:#e1e9ec}
+.chartrow{display:grid;align-items:center;grid-template-columns:178px 1fr 83px;gap:15px;margin:13px 0;font-size:14px;font-weight:650}.stack{display:flex;height:21px;border-radius:4px;overflow:hidden}.chartrow em{font-style:normal;text-align:right}
+.tablebox{max-width:100%;overflow-x:auto;margin:16px 0}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px;text-align:right}
+th,td{padding:10px 12px;border-bottom:1px solid #e3eaea}th{font-weight:600;color:#eaf2f4;background:#123447;font-size:13px}th:first-child,td:first-child{text-align:left;font-weight:650}
+tr:nth-child(even){background:#f5f8f8}tr.mark{background:#d9f4ea;color:#0b503f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid>div{min-width:0}
+details{border-top:1px solid #dbe6e7;padding:14px 0 5px;margin-top:15px}summary{font-size:15px;font-weight:700;color:#006354;cursor:pointer}
+.light{color:#506877;font-size:14px}.tiny{font:12px/1.5 ui-monospace,monospace;color:#425e6f;overflow-wrap:anywhere}
+.browse{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.browse select{max-width:245px}.browse input{width:88px}.review{padding:19px;margin-top:16px;background:#eff5f5;border-radius:10px}
+.chip{padding:7px 10px;background:#d9ebe7;border-radius:6px;font-size:14px;font-weight:650}.review .grid{margin-top:17px}.track{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:9px 0 18px}.track span{font-size:14px;border:1px solid #b8cecf;background:#fff;border-radius:7px;padding:10px}
+footer{color:#46606a;padding:0 0 45px;font-size:13px}a{color:#046458}
+@media(max-width:700px){.controls,.grid{grid-template-columns:1fr;gap:12px}.tiles{grid-template-columns:1fr;gap:7px}.tile{padding:12px 14px}.tile b{font-size:27px}.tile .small{margin-bottom:3px}.tile p{font-size:13px;margin-top:3px}.chartrow{grid-template-columns:1fr auto;gap:3px}.stack{grid-row:2;grid-column:1/3;height:15px}.chartrow em{grid-row:1;grid-column:2}.small,.kicker,label{font-size:11px}header p{font-size:15px}nav{gap:2px}nav a{font-size:13px;padding:6px 9px}.legend{gap:8px;font-size:12px}.note{font-size:14px}body{font-size:15px}.browse select{max-width:100%}.review{padding:13px}th,td{padding:8px 9px}}
+@media print{nav,.browse,button,footer{display:none}.tablebox{overflow:visible}table{font-size:10px}td,th{font-size:10px;padding:6px}section{break-before:page}#witness{break-before:auto}.tiles,.note,tr{break-inside:avoid}body,header{background:white;color:#122f40}header p,.kicker{color:#122f40}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header id="top"><div class="max"><div class="bar"><div class="brand"><span></span>VerdictTrace</div><div class="kicker">Local simulation &nbsp; / &nbsp; 29 Dec 2026</div></div>
+<h1>When do four witnesses help?</h1><p>Compare three kinds of driving and five ways a witness can observe a warning. Each result comes from a saved experiment. The simulated gate still follows its original rule.</p></div></header>
+<main>
+<nav><a href="#witness">01 &nbsp; Extra measurements</a><a href="#model">02 &nbsp; Classifier</a><a href="#noise">03 &nbsp; Shared noise</a><a href="#replay">04 &nbsp; Case review</a></nav>
+<noscript>Open the local file in a browser with JavaScript enabled to see the measurements.</noscript>
+<section id="witness"><span class="small">01 &nbsp; / &nbsp; Follow-up study &nbsp; / &nbsp; 360 new drives</span>
+<h2>How many warnings get a useful answer?</h2>
+<div class="controls"><div><label for="motion">Drive group for sections 01 and 02</label><select id="motion"><option value="changed">Changed motion and timing</option><option value="smooth">Smooth motion</option><option value="route">Car following and steering</option></select></div>
+<div><label for="condition">Witness evidence</label><select id="condition"><option value="independent">Independent measurements</option><option value="one_biased">One biased witness</option><option value="blind">Same source, no new evidence</option><option value="copy_bias">Exact copies with a common bias</option><option value="common_bias">Common bias with separate noise</option></select></div></div>
+<div id="explain"></div><div id="headlines" class="tiles" aria-live="polite"></div>
+<div class="legend"><span><i class="good"></i>Correct</span><span><i class="bad"></i>Wrong</span><span><i class="none"></i>Unanswered</span></div>
+<div id="chart"></div><p class="light">The percentage at right is coverage. Each bar represents the same 14,400 scheduled checkpoints on 120 drives.</p>
+<div id="takeaway" class="note"></div><div id="stats"></div><div id="interval" class="light"></div>
+<details><summary>How the rule works</summary><p>When the model cannot distinguish normal motion from a hidden shared error, four extra simulated observers can add evidence. At both the current reading and 200 ms earlier, a witness must differ from both primary signals in one consistent direction by more than 0.4 m/s for speed or 0.65° for heading.</p>
+<p>The checked rule requires four timely packets, at least three agreeing votes and no unusually tight cluster of three observers. It can add only a shared-error suggestion. The two primary signals and all observers refer to the same simulated actor. No hold request depends on these labels.</p></details>
+</section>
+<section id="model"><span class="small">02 &nbsp; / &nbsp; Initial classifier study &nbsp; / &nbsp; Separate 360 drives</span>
+<h2>What changes with the original two streams?</h2><p id="modeltext"></p>
+<div id="models"></div><p class="light">Macro F1 uses every forced prediction, including guesses that the selective policy would withhold. The last column ranks 3,600 eligible cases per model. Different methods may pick different cases. Error rate divides mistakes by answers.</p>
+<div id="modelnote" class="note"></div>
+<details><summary>Which labels go unanswered?</summary><div id="classes"></div>
+<p>“Normal” and “shared” can look identical to the original two streams. The new rule withholds when the top guess is one of those two labels. A missing stream also triggers abstention. The rule can still misclassify a hidden error as a different pattern.</p></details>
+<details><summary>What changed in the model?</summary><p>The new model uses a random forest and 60 additional measurements of motion consistency over 0.5 to 5 seconds. It learned from 120 drives, then used 80 different drives for calibration. It needs both inputs, at least 20 calibration samples in a score bin and 80% estimated reliability. The car-following model was excluded from training and calibration.</p></details>
+</section>
+<section id="noise"><span class="small">03 &nbsp; / &nbsp; Mechanism check &nbsp; / &nbsp; 4,000 matched clips</span><h2>When can a common error go unnoticed?</h2>
+<p>Each clip has two recent readings from each observer. We test whether any three observers are unusually close together. The original rule groups observers using twelve earlier readings alone.</p>
+<div class="controls"><div><label for="bias">Final measurement</label><select id="bias"><option value="bias">Shared offset</option><option value="clean">No offset</option></select></div><div><label for="corr">Fraction of noise variance shared</label><select id="corr"><option value="0">0%</option><option value="50">50%</option><option value="90">90%</option><option value="99">99%</option><option value="100" selected>100%</option></select></div></div>
+<div id="noisebox"></div><div class="note warn" id="noiseword"></div>
+<details><summary>All controls and missed activity</summary><div id="allnoise"></div><p>Every condition reuses the same 4,000 clips. Each set includes 2,000 active and 2,000 calm events. An unanswered active event is counted separately from an incorrect vote. The quiet control halves individual sensor noise while keeping the original calibration.</p></details>
+</section>
+<section id="replay"><span class="small">04 &nbsp; / &nbsp; Signed archive &nbsp; / &nbsp; 288 original windows</span><h2>Trace a decision to the receiver</h2><p>Window 32 shows a genuine gap between a hold request and the recorded outcome. These cases were already seen in the earlier work. The additional four-witness experiment used different drives.</p>
+<div class="browse"><select aria-label="Filter original windows" id="pick"><option value="all">All 288 windows</option><option value="holds">Hold requests</option><option value="unresolved">Unknown deliveries</option><option value="changed">Changed model answers</option><option value="flags">Tight clusters</option></select>
+<button id="prev" aria-label="Previous case">←</button><select style="width:137px" aria-label="Choose original case" id="case"></select><button id="next" aria-label="Next case">→</button><button id="example" class="action">Window 32</button></div>
+<div class="review" id="record" aria-live="polite"></div>
+<p class="light">The original signed evidence was verified before this view was built. Only the original gate and receiver columns describe actions. The new assessment is advisory. The saved outcome remains unknown in 98 windows.</p>
+</section>
+<footer>VerdictTrace · 720 new evaluation drives · 86,400 checkpoints · simulation only. Results are conditional on these generators. A zero error count cannot establish zero risk. <a href="#top">Back to top</a></footer>
+</main><script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US"),pc=v=>v==null?"—":(v*100).toFixed(2)+"%",pp=v=>(v>0?"+":"")+(100*v).toFixed(2);
+const range=a=>a.map(pp).join(" to ");
+const tile=(s,v,d)=>'<div class="tile"><span class="small">'+s+'</span><b>'+v+'</b><p>'+d+'</p></div>';
+function table(heads,rows,active=-1){
+ return '<div class="tablebox" tabindex="0"><table><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(active===i?'mark':'')+'">'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function chart(names,cells){
+ return cells.map((v,i)=>'<div class="chartrow"><span>'+names[i]+'</span><div class="stack" aria-hidden="true"><i class="good" style="width:'+pc((v.answers-v.errors)/v.n)+'"></i><i class="bad" style="width:'+pc(v.errors/v.n)+'"></i></div><em>'+pc(v.coverage)+'</em></div>').join('');
+}
+const conditions={independent:"Each witness estimates the simulated vehicle state independently.",one_biased:"One witness has a systematic offset. Three others measure the state independently.",blind:"All four observers read the average of the original streams with separate noise. They have no additional view of motion.",copy_bias:"Four identities repeat one biased measurement. A simple majority can agree on the wrong explanation.",common_bias:"All four observers share an offset, but each has separate measurement noise. The readings can appear independent."};
+const title={changed:"Changed motion and timing",smooth:"Smooth motion",route:"Car following and steering"};
+function update(){
+ const k=$("motion").value, mode=$("condition").value, f=data.witness.tests[k], b=f.baselines, x=f.conditions[mode], v=x.checked;
+ $("explain").innerHTML='<p>'+conditions[mode]+'</p>';
+ $("headlines").innerHTML=tile("Checked vote",fmt(v.answers),"answers out of 14,400")+tile("Errors",fmt(v.errors),pc(v.risk)+" of answered cases")+tile("Still unresolved",fmt(v.unanswered),pc(1-v.coverage)+" of scheduled cases");
+ const names=["Original model","Earlier forest","New two-stream model","One extra observer","Three votes","Three votes + check"],cells=[b.original,b.prior_rf,b.core,x.one,x.quorum,v];
+ $("chart").innerHTML=chart(names,cells);
+ $("takeaway").className="note"+(v.extra_wrong||mode==="copy_bias"?" warn":"");
+ $("takeaway").innerHTML="<b>"+fmt(v.extra-v.extra_wrong)+" correct and "+fmt(v.extra_wrong)+" wrong additional answers.</b> "+(mode==="common_bias"?"Separate noise conceals the common bias. Agreement alone gives a misleading result.":mode==="copy_bias"?"The check removed "+fmt(x.quorum.extra_wrong)+" wrong suggestions and "+fmt(x.quorum.extra-x.quorum.extra_wrong)+" correct suggestions that a simple quorum would have added.":mode==="blind"?"The additional reports carried no new measurement.":"The checked rule identified "+fmt(v.shared_correct)+" of "+fmt(v.shared_total)+" simulated shared errors. This method needs four more measurements than the original model at each sample time.");
+ $("stats").innerHTML=table(["Method","Answers","Wrong","Unanswered","Coverage","Error rate","Shared found"],cells.map((g,i)=>[names[i],fmt(g.answers),fmt(g.errors),fmt(g.unanswered),pc(g.coverage),pc(g.risk),fmt(g.shared_correct)]),5);
+ const a=v.paired.original;
+ $("interval").textContent="Checked vote minus original, in percentage points. Coverage "+pp(a.coverage_delta)+" (95% interval "+range(a.coverage_ci)+"). Error among answers "+pp(a.risk_delta)+" ("+range(a.risk_ci)+"). Each interval uses 2,000 paired resamples of complete drives.";
+ const m=data.classification.tests[k], s=m.scores, current=s.proposed;
+ const models={original:"Original 5 s",prior_rf:"Earlier forest",logistic:"Logistic regression",mixed_rf:"Retrained forest",mixed_guard:"Retrained + abstention",extended:"Extended forest",proposed:"Extended + abstention"};
+ $("modeltext").textContent=title[k]+". The first experiment used only the two original streams and 14,400 separate checkpoints. Its goal was to lower error while maintaining coverage.";
+ $("models").innerHTML=table(["Model","Macro F1","Answers","Wrong","Coverage","Error rate","Wrong / 3,600"],Object.entries(models).map(([key,name])=>{let r=s[key];return [name,r.f1.toFixed(3),fmt(r.answers),fmt(r.errors),pc(r.coverage),pc(r.risk),r.at_25?fmt(r.at_25.errors):"—"]}),6);
+ $("modelnote").className="note warn";$("modelnote").textContent="The conservative model answered "+fmt(s.original.answers-current.answers)+" fewer checkpoints than the original. It made "+fmt(current.errors)+" errors among "+fmt(current.answers)+" answers. The first experiment missed its coverage target.";
+ $("classes").innerHTML=table(["Pattern","Scheduled","Answered","Correct","Wrong","Unanswered"],data.classification.labels.map(k=>{let z=current.by_label[k];return [k,fmt(z.total),fmt(z.answered),fmt(z.answered-z.errors),fmt(z.errors),fmt(z.total-z.answered)]}));
+}
+function noise(){
+ const o=data.observers, row=o.conditions[$("bias").value+"_"+$("corr").value];
+ $("noisebox").innerHTML=table(["Rule","Answers","Wrong","Unanswered","Error rate"],["history","event"].map((key,i)=>{let d=row[key];return [i?"History + event check":"History alone",fmt(d.answers),fmt(d.wrong),fmt(d.abstained),pc(d.risk)]}),1);
+ $("noiseword").textContent="The check withheld "+fmt(row.answers_withheld)+" additional votes, including "+fmt(row.wrong_withheld)+" that would have been wrong. "+(!row.event.answers?"No answers remain, so the error rate is undefined.":"A common offset can survive when observers have separate noise.");
+ $("allnoise").innerHTML=table(["Setting","Flagged","Wrong before","Wrong after","False support","Missed active","Active unanswered","All unanswered"],o.order.map(k=>{let g=o.conditions[k],v=g.event;return [k.replaceAll("_"," "),fmt(g.flagged),fmt(g.history.wrong),fmt(v.wrong),fmt(v.false_support),fmt(v.missed),fmt(v.active_unanswered),fmt(v.abstained)]}));
+}
+const records=data.replay.windows, reasons={answered:"Meets the input and calibration rules",ambiguous:"Normal and hidden shared error overlap",missing:"A timely stream is missing",sparse:"Too few calibration examples",uncertain:"Below the reliability threshold"};
+function view(){
+ const q=$("case"),v=records[Number(q.value)-1];
+ $("prev").disabled=q.selectedIndex<=0;$("next").disabled=q.selectedIndex>=q.options.length-1;
+ const events=[["observation",1000],[v.gate,1040],...v.timeline];
+ $("record").innerHTML='<div class="bar"><h3>Window '+v.index+' · '+v.axis+' · '+v.second+' s</h3><div class="chip">Receiver · '+v.outcome+'</div></div><div class="track">'+events.map(x=>'<span>'+x[0].replaceAll("_"," ")+' &nbsp; '+fmt(x[1])+' ms</span>').join(" → ")+'</div><div class="grid"><div><b>Pattern estimate</b><p>Original · '+v.original+'<br>New · '+v.new+'<br>'+reasons[v.reason]+'</p></div><div><b>Observer vote</b><p>History · '+v.history+'<br>Event check · '+v.event_vote+'<br>Injected pattern · '+v.truth+'</p></div></div><div class="tiny">Event '+v.event+' &nbsp; / &nbsp; '+v.split+'</div>';
+}
+function filter(wanted){
+ let k=$("pick").value,q=$("case");
+ let rows=records.filter(v=>k==="all"||k==="holds"&&v.gate==="QUARANTINE"||k==="unresolved"&&v.outcome==="unknown"||k==="changed"&&v.new!==v.original||k==="flags"&&v.flag);
+ q.innerHTML=rows.map(v=>'<option value="'+v.index+'">Window '+v.index+'</option>').join("");
+ if(wanted)q.value=String(wanted);
+ view();
+}
+$("motion").onchange=$("condition").onchange=update;
+$("bias").onchange=$("corr").onchange=noise;
+$("pick").onchange=()=>filter();$("case").onchange=view;
+$("next").onclick=()=>{$("case").selectedIndex++;view()};$("prev").onclick=()=>{$("case").selectedIndex--;view()};
+$("example").onclick=()=>{$("pick").value="all";filter(32)};
+update();noise();filter(32);
+</script></body></html>

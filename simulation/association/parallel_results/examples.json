@@ -1,0 +1,232 @@
+{
+  "avoided": {
+    "lateral": [
+      [
+        -1077889,
+        null
+      ],
+      [
+        -291896,
+        4313050
+      ],
+      [
+        -499523,
+        2739522
+      ],
+      [
+        783995,
+        4018939
+      ],
+      [
+        -659935,
+        5021154
+      ],
+      [
+        -1404405,
+        3984491
+      ],
+      [
+        890546,
+        2513753
+      ],
+      [
+        -1337879,
+        4602219
+      ]
+    ],
+    "observed": [
+      {
+        "local": 26127786,
+        "log": "Y",
+        "packet_x": null,
+        "radio": 26115764,
+        "reference": null,
+        "track_x": 1281241585
+      },
+      {
+        "local": 26144952,
+        "log": "?",
+        "packet_x": 1278668363,
+        "radio": 26193729,
+        "reference": 25471018,
+        "track_x": 1282435532
+      },
+      {
+        "local": 26334960,
+        "log": "Y",
+        "packet_x": 1280384499,
+        "radio": 26285463,
+        "reference": 25539942,
+        "track_x": 1286545531
+      },
+      {
+        "local": 26318748,
+        "log": "Y",
+        "packet_x": 1283665104,
+        "radio": 26363652,
+        "reference": 25461682,
+        "track_x": 1289398617
+      },
+      {
+        "local": 26320125,
+        "log": "Y",
+        "packet_x": 1288409929,
+        "radio": 26154099,
+        "reference": 25397208,
+        "track_x": 1291207229
+      },
+      {
+        "local": 26243618,
+        "log": "Y",
+        "packet_x": 1287260380,
+        "radio": 26214443,
+        "reference": 25248764,
+        "track_x": 1292283843
+      },
+      {
+        "local": 26304841,
+        "log": "Y",
+        "packet_x": 1290792899,
+        "radio": null,
+        "reference": 25631666,
+        "track_x": 1296887748
+      },
+      {
+        "local": 26226689,
+        "log": "Y",
+        "packet_x": 1296625435,
+        "radio": 26357604,
+        "reference": 25684721,
+        "track_x": 1299718268
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "near_target",
+      "journal": "unknown",
+      "link": "busy",
+      "prior": "shared",
+      "review": "unknown",
+      "second": 16,
+      "seed": 628002,
+      "target_window": 1,
+      "truth": "local",
+      "two_axes": "unknown"
+    }
+  },
+  "still_wrong": {
+    "lateral": [
+      [
+        -788722,
+        4313698
+      ],
+      [
+        null,
+        2555062
+      ],
+      [
+        1405042,
+        2371546
+      ],
+      [
+        -889899,
+        3686021
+      ],
+      [
+        1119197,
+        null
+      ],
+      [
+        -36200,
+        2566360
+      ],
+      [
+        -307419,
+        2815446
+      ],
+      [
+        1100711,
+        3704712
+      ]
+    ],
+    "observed": [
+      {
+        "local": 26456838,
+        "log": "Y",
+        "packet_x": 1301334695,
+        "radio": 26400110,
+        "reference": 25573990,
+        "track_x": 1307552334
+      },
+      {
+        "local": 26444799,
+        "log": "Y",
+        "packet_x": 1306001617,
+        "radio": 26374107,
+        "reference": 25651954,
+        "track_x": null
+      },
+      {
+        "local": 26451139,
+        "log": "Y",
+        "packet_x": 1309381070,
+        "radio": 26481218,
+        "reference": 25381073,
+        "track_x": 1312088194
+      },
+      {
+        "local": 26468675,
+        "log": "?",
+        "packet_x": 1307784150,
+        "radio": 26376864,
+        "reference": 25740169,
+        "track_x": 1313995234
+      },
+      {
+        "local": 26530511,
+        "log": "Y",
+        "packet_x": null,
+        "radio": 26370008,
+        "reference": null,
+        "track_x": 1318240401
+      },
+      {
+        "local": 26538222,
+        "log": "?",
+        "packet_x": 1315417033,
+        "radio": 26362172,
+        "reference": 25797989,
+        "track_x": 1318814159
+      },
+      {
+        "local": 26458992,
+        "log": "Y",
+        "packet_x": 1317591799,
+        "radio": null,
+        "reference": 25781484,
+        "track_x": 1323005662
+      },
+      {
+        "local": 26468291,
+        "log": "Y",
+        "packet_x": 1318721505,
+        "radio": null,
+        "reference": 25742860,
+        "track_x": 1325947800
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "near_target",
+      "journal": "unknown",
+      "link": "busy",
+      "prior": "unknown",
+      "review": "unknown",
+      "second": 17,
+      "seed": 628002,
+      "target_window": 1,
+      "truth": "local",
+      "two_axes": "shared"
+    }
+  }
+}

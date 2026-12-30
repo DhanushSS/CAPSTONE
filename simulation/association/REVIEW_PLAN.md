@@ -1,0 +1,7 @@
+# Post-review checks
+
+Set after a guest Gemini web critique and after the 300-drive study. These are exploratory replays on the same 36,000 checkpoints. The data have already been inspected. They do not constitute another independent test set.
+
+The mathematical question is whether a single certified vote alone could cause a false shared label when all assumptions hold. Compare a single certified vote passing on all possible ages, the frozen three agreeing votes including one certified vote, and three certified votes. Use the existing paired observations, including the assumption failures. Preserve the base review and journal only. Count wrong additions and coverage on both links and report lost correct diagnoses. Check each original one-of-three decision against its archived result.
+
+Additionally introduce individual reference speed glitches in 1% of slots, and persistent glitches in 1% of five-second blocks, in separate trials of the correctly associated reference control. Apply a random +1 or −1 m/s offset, constant within a selected block, without changing positions, availability or the ground truth. Use fixed streams per drive and share them across links and rules. These artificial stress tests violate the reference speed premise. Add exact edge cases for a 0.32 m/s margin, a 3.6 m maximum separation, the same vehicle with very noisy locations and the out-of-bound primary speed example from the review.

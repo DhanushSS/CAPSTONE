@@ -1,0 +1,83 @@
+{
+  "630000-630149.zip": {
+    "destinations": [
+      "speed/data/old"
+    ],
+    "sha256": "817db138f1c674e17536c1be42d344674f45f8425a21c31c28d5dc5f9532f665"
+  },
+  "630150-630299.zip": {
+    "destinations": [
+      "speed/data/old"
+    ],
+    "sha256": "2a230aadf632183da41ea658b118e4a8caa9cd599b95b8f2190aa92321d97852"
+  },
+  "638000-638149.zip": {
+    "destinations": [
+      "motion/data/archive",
+      "speed/data/new"
+    ],
+    "sha256": "7d26bcc6af62c4fc61597786ed3c47631aeedc530fb5ff4be5beecafa47daf3e"
+  },
+  "638150-638299.zip": {
+    "destinations": [
+      "motion/data/archive",
+      "speed/data/new"
+    ],
+    "sha256": "df33c625bfdd191b9e2160e675d4088e2fa74e75ff29dbf13200cf8a979f3ef2"
+  },
+  "642000-642149.zip": {
+    "destinations": [
+      "motion/data/standard"
+    ],
+    "sha256": "ab7acf09bc0712bed6215df75ef1aa0565f6892098ce23f83c3ba5c431dd01f8"
+  },
+  "642150-642299.zip": {
+    "destinations": [
+      "motion/data/standard"
+    ],
+    "sha256": "181bb188e00877229f61d0a0a4bea04a6ea377f95d85d40ded55184072d421d5"
+  },
+  "644000-644149.zip": {
+    "destinations": [
+      "motion/data/braking"
+    ],
+    "sha256": "74a5418a39db7ed068ae2014d57d63c362219654a53f0bebc1ed06ca137b4a6b"
+  },
+  "644150-644299.zip": {
+    "destinations": [
+      "motion/data/braking"
+    ],
+    "sha256": "2cdca52de2af27607ac2a110618558f0ad12fd1218938b8fe5aabab06221a10f"
+  },
+  "646000-646099.zip": {
+    "destinations": [
+      "checkpoint/gap_inputs",
+      "motion/gap_inputs"
+    ],
+    "sha256": "e9023c88a1718f76d0563fdc23001ed341289698868cc0fc1dbbdb138beac5c9"
+  },
+  "648000-648149.zip": {
+    "destinations": [
+      "checkpoint/data/standard"
+    ],
+    "sha256": "db1b45aadcd83238c1d5d4f0dd4b7c683b7a0ff0e5a09af2e1baa56c64cb4c34"
+  },
+  "648150-648299.zip": {
+    "destinations": [
+      "checkpoint/data/standard"
+    ],
+    "sha256": "3190bd43c676901ae9b3b7adbded2bf2d6c70bb45733decea1a1af4f4d64fc31"
+  },
+  "650000-650149.zip": {
+    "destinations": [
+      "checkpoint/data/stop_start"
+    ],
+    "sha256": "e2e325c89ff96f76ccd16ee32c424425f9cd9e4b2f82d2522264dd1e11fad151"
+  },
+  "650150-650199.zip": {
+    "destinations": [
+      "checkpoint/data/stop_start"
+    ],
+    "sha256": "fd2b3da2572123dab1cf9bbf6ba0492ec6b67aee523a1df8c2b0e756d046a6c8"
+  }
+}

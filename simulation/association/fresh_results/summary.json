@@ -1,0 +1,1398 @@
+{
+  "affected": 279,
+  "blocks": 721,
+  "tables": {
+    "blocks/busy/all": {
+      "aligned": {
+        "added": 7809,
+        "answers": 18913,
+        "errors": 13,
+        "n": 36000,
+        "shared": 3583,
+        "wrong": 10
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 15330,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 7795,
+        "answers": 18899,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3569,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 8060,
+        "answers": 19164,
+        "errors": 123,
+        "n": 36000,
+        "shared": 3834,
+        "wrong": 120
+      },
+      "review": {
+        "added": 0,
+        "answers": 11104,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 7645,
+        "answers": 18749,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3419,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 7803,
+        "answers": 18907,
+        "errors": 7,
+        "n": 36000,
+        "shared": 3577,
+        "wrong": 4
+      }
+    },
+    "blocks/busy/selected": {
+      "aligned": {
+        "added": 814,
+        "answers": 1950,
+        "errors": 8,
+        "n": 3605,
+        "shared": 316,
+        "wrong": 7
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 807,
+        "answers": 1943,
+        "errors": 1,
+        "n": 3605,
+        "shared": 309,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 833,
+        "answers": 1969,
+        "errors": 15,
+        "n": 3605,
+        "shared": 335,
+        "wrong": 14
+      },
+      "review": {
+        "added": 0,
+        "answers": 1136,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 793,
+        "answers": 1929,
+        "errors": 1,
+        "n": 3605,
+        "shared": 295,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 810,
+        "answers": 1946,
+        "errors": 4,
+        "n": 3605,
+        "shared": 312,
+        "wrong": 3
+      }
+    },
+    "blocks/clear/all": {
+      "aligned": {
+        "added": 8178,
+        "answers": 22263,
+        "errors": 12,
+        "n": 36000,
+        "shared": 3952,
+        "wrong": 10
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 18311,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 8163,
+        "answers": 22248,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3937,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 8349,
+        "answers": 22434,
+        "errors": 123,
+        "n": 36000,
+        "shared": 4123,
+        "wrong": 121
+      },
+      "review": {
+        "added": 0,
+        "answers": 14085,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 8038,
+        "answers": 22123,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3812,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 8172,
+        "answers": 22257,
+        "errors": 6,
+        "n": 36000,
+        "shared": 3946,
+        "wrong": 4
+      }
+    },
+    "blocks/clear/selected": {
+      "aligned": {
+        "added": 860,
+        "answers": 2284,
+        "errors": 6,
+        "n": 3605,
+        "shared": 362,
+        "wrong": 6
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 854,
+        "answers": 2278,
+        "errors": 0,
+        "n": 3605,
+        "shared": 356,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 874,
+        "answers": 2298,
+        "errors": 14,
+        "n": 3605,
+        "shared": 376,
+        "wrong": 14
+      },
+      "review": {
+        "added": 0,
+        "answers": 1424,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 844,
+        "answers": 2268,
+        "errors": 0,
+        "n": 3605,
+        "shared": 346,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 857,
+        "answers": 2281,
+        "errors": 3,
+        "n": 3605,
+        "shared": 359,
+        "wrong": 3
+      }
+    },
+    "near_coupled/busy/all": {
+      "aligned": {
+        "added": 8623,
+        "answers": 19727,
+        "errors": 1085,
+        "n": 36000,
+        "shared": 4397,
+        "wrong": 1082
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 15330,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 8618,
+        "answers": 19722,
+        "errors": 1084,
+        "n": 36000,
+        "shared": 4392,
+        "wrong": 1081
+      },
+      "prior": {
+        "added": 8806,
+        "answers": 19910,
+        "errors": 1138,
+        "n": 36000,
+        "shared": 4580,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 11104,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 8434,
+        "answers": 19538,
+        "errors": 1036,
+        "n": 36000,
+        "shared": 4208,
+        "wrong": 1033
+      },
+      "two_axes": {
+        "added": 8623,
+        "answers": 19727,
+        "errors": 1085,
+        "n": 36000,
+        "shared": 4397,
+        "wrong": 1082
+      }
+    },
+    "near_coupled/busy/selected": {
+      "aligned": {
+        "added": 1580,
+        "answers": 2716,
+        "errors": 1083,
+        "n": 3605,
+        "shared": 1082,
+        "wrong": 1082
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 1579,
+        "answers": 2715,
+        "errors": 1082,
+        "n": 3605,
+        "shared": 1081,
+        "wrong": 1081
+      },
+      "prior": {
+        "added": 1633,
+        "answers": 2769,
+        "errors": 1136,
+        "n": 3605,
+        "shared": 1135,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 1136,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 1531,
+        "answers": 2667,
+        "errors": 1034,
+        "n": 3605,
+        "shared": 1033,
+        "wrong": 1033
+      },
+      "two_axes": {
+        "added": 1580,
+        "answers": 2716,
+        "errors": 1083,
+        "n": 3605,
+        "shared": 1082,
+        "wrong": 1082
+      }
+    },
+    "near_coupled/clear/all": {
+      "aligned": {
+        "added": 8937,
+        "answers": 23022,
+        "errors": 1071,
+        "n": 36000,
+        "shared": 4711,
+        "wrong": 1069
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 18311,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 8931,
+        "answers": 23016,
+        "errors": 1070,
+        "n": 36000,
+        "shared": 4705,
+        "wrong": 1068
+      },
+      "prior": {
+        "added": 9009,
+        "answers": 23094,
+        "errors": 1089,
+        "n": 36000,
+        "shared": 4783,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 14085,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 8784,
+        "answers": 22869,
+        "errors": 1038,
+        "n": 36000,
+        "shared": 4558,
+        "wrong": 1036
+      },
+      "two_axes": {
+        "added": 8937,
+        "answers": 23022,
+        "errors": 1071,
+        "n": 36000,
+        "shared": 4711,
+        "wrong": 1069
+      }
+    },
+    "near_coupled/clear/selected": {
+      "aligned": {
+        "added": 1567,
+        "answers": 2991,
+        "errors": 1069,
+        "n": 3605,
+        "shared": 1069,
+        "wrong": 1069
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 1566,
+        "answers": 2990,
+        "errors": 1068,
+        "n": 3605,
+        "shared": 1068,
+        "wrong": 1068
+      },
+      "prior": {
+        "added": 1585,
+        "answers": 3009,
+        "errors": 1087,
+        "n": 3605,
+        "shared": 1087,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 1424,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 1534,
+        "answers": 2958,
+        "errors": 1036,
+        "n": 3605,
+        "shared": 1036,
+        "wrong": 1036
+      },
+      "two_axes": {
+        "added": 1567,
+        "answers": 2991,
+        "errors": 1069,
+        "n": 3605,
+        "shared": 1069,
+        "wrong": 1069
+      }
+    },
+    "near_target/busy/all": {
+      "aligned": {
+        "added": 8300,
+        "answers": 19404,
+        "errors": 762,
+        "n": 36000,
+        "shared": 4074,
+        "wrong": 759
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 15330,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 7537,
+        "answers": 18641,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3311,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 8806,
+        "answers": 19910,
+        "errors": 1138,
+        "n": 36000,
+        "shared": 4580,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 11104,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 7401,
+        "answers": 18505,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3175,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 7757,
+        "answers": 18861,
+        "errors": 219,
+        "n": 36000,
+        "shared": 3531,
+        "wrong": 216
+      }
+    },
+    "near_target/busy/selected": {
+      "aligned": {
+        "added": 1257,
+        "answers": 2393,
+        "errors": 760,
+        "n": 3605,
+        "shared": 759,
+        "wrong": 759
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 1633,
+        "answers": 2769,
+        "errors": 1136,
+        "n": 3605,
+        "shared": 1135,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 1136,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 714,
+        "answers": 1850,
+        "errors": 217,
+        "n": 3605,
+        "shared": 216,
+        "wrong": 216
+      }
+    },
+    "near_target/clear/all": {
+      "aligned": {
+        "added": 8609,
+        "answers": 22694,
+        "errors": 743,
+        "n": 36000,
+        "shared": 4383,
+        "wrong": 741
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 18311,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 7863,
+        "answers": 21948,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3637,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 9009,
+        "answers": 23094,
+        "errors": 1089,
+        "n": 36000,
+        "shared": 4783,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 14085,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 7748,
+        "answers": 21833,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3522,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 8085,
+        "answers": 22170,
+        "errors": 219,
+        "n": 36000,
+        "shared": 3859,
+        "wrong": 217
+      }
+    },
+    "near_target/clear/selected": {
+      "aligned": {
+        "added": 1239,
+        "answers": 2663,
+        "errors": 741,
+        "n": 3605,
+        "shared": 741,
+        "wrong": 741
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 1585,
+        "answers": 3009,
+        "errors": 1087,
+        "n": 3605,
+        "shared": 1087,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 1424,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 715,
+        "answers": 2139,
+        "errors": 217,
+        "n": 3605,
+        "shared": 217,
+        "wrong": 217
+      }
+    },
+    "overstated/busy/all": {
+      "aligned": {
+        "added": 8300,
+        "answers": 19404,
+        "errors": 762,
+        "n": 36000,
+        "shared": 4074,
+        "wrong": 759
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 15330,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 7786,
+        "answers": 18890,
+        "errors": 252,
+        "n": 36000,
+        "shared": 3560,
+        "wrong": 249
+      },
+      "prior": {
+        "added": 8806,
+        "answers": 19910,
+        "errors": 1138,
+        "n": 36000,
+        "shared": 4580,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 11104,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 7425,
+        "answers": 18529,
+        "errors": 27,
+        "n": 36000,
+        "shared": 3199,
+        "wrong": 24
+      },
+      "two_axes": {
+        "added": 8001,
+        "answers": 19105,
+        "errors": 463,
+        "n": 36000,
+        "shared": 3775,
+        "wrong": 460
+      }
+    },
+    "overstated/busy/selected": {
+      "aligned": {
+        "added": 1257,
+        "answers": 2393,
+        "errors": 760,
+        "n": 3605,
+        "shared": 759,
+        "wrong": 759
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 747,
+        "answers": 1883,
+        "errors": 250,
+        "n": 3605,
+        "shared": 249,
+        "wrong": 249
+      },
+      "prior": {
+        "added": 1633,
+        "answers": 2769,
+        "errors": 1136,
+        "n": 3605,
+        "shared": 1135,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 1136,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 522,
+        "answers": 1658,
+        "errors": 25,
+        "n": 3605,
+        "shared": 24,
+        "wrong": 24
+      },
+      "two_axes": {
+        "added": 958,
+        "answers": 2094,
+        "errors": 461,
+        "n": 3605,
+        "shared": 460,
+        "wrong": 460
+      }
+    },
+    "overstated/clear/all": {
+      "aligned": {
+        "added": 8609,
+        "answers": 22694,
+        "errors": 743,
+        "n": 36000,
+        "shared": 4383,
+        "wrong": 741
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 18311,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 8123,
+        "answers": 22208,
+        "errors": 262,
+        "n": 36000,
+        "shared": 3897,
+        "wrong": 260
+      },
+      "prior": {
+        "added": 9009,
+        "answers": 23094,
+        "errors": 1089,
+        "n": 36000,
+        "shared": 4783,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 14085,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 7777,
+        "answers": 21862,
+        "errors": 31,
+        "n": 36000,
+        "shared": 3551,
+        "wrong": 29
+      },
+      "two_axes": {
+        "added": 8334,
+        "answers": 22419,
+        "errors": 468,
+        "n": 36000,
+        "shared": 4108,
+        "wrong": 466
+      }
+    },
+    "overstated/clear/selected": {
+      "aligned": {
+        "added": 1239,
+        "answers": 2663,
+        "errors": 741,
+        "n": 3605,
+        "shared": 741,
+        "wrong": 741
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 758,
+        "answers": 2182,
+        "errors": 260,
+        "n": 3605,
+        "shared": 260,
+        "wrong": 260
+      },
+      "prior": {
+        "added": 1585,
+        "answers": 3009,
+        "errors": 1087,
+        "n": 3605,
+        "shared": 1087,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 1424,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 527,
+        "answers": 1951,
+        "errors": 29,
+        "n": 3605,
+        "shared": 29,
+        "wrong": 29
+      },
+      "two_axes": {
+        "added": 964,
+        "answers": 2388,
+        "errors": 466,
+        "n": 3605,
+        "shared": 466,
+        "wrong": 466
+      }
+    },
+    "reference_ok/busy/all": {
+      "aligned": {
+        "added": 7850,
+        "answers": 18954,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3624,
+        "wrong": 0
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 15330,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 7846,
+        "answers": 18950,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3620,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 7992,
+        "answers": 19096,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3766,
+        "wrong": 0
+      },
+      "review": {
+        "added": 0,
+        "answers": 11104,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 7696,
+        "answers": 18800,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3470,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 7850,
+        "answers": 18954,
+        "errors": 3,
+        "n": 36000,
+        "shared": 3624,
+        "wrong": 0
+      }
+    },
+    "reference_ok/busy/selected": {
+      "aligned": {
+        "added": 807,
+        "answers": 1943,
+        "errors": 1,
+        "n": 3605,
+        "shared": 309,
+        "wrong": 0
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 807,
+        "answers": 1943,
+        "errors": 1,
+        "n": 3605,
+        "shared": 309,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 819,
+        "answers": 1955,
+        "errors": 1,
+        "n": 3605,
+        "shared": 321,
+        "wrong": 0
+      },
+      "review": {
+        "added": 0,
+        "answers": 1136,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 793,
+        "answers": 1929,
+        "errors": 1,
+        "n": 3605,
+        "shared": 295,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 807,
+        "answers": 1943,
+        "errors": 1,
+        "n": 3605,
+        "shared": 309,
+        "wrong": 0
+      }
+    },
+    "reference_ok/clear/all": {
+      "aligned": {
+        "added": 8224,
+        "answers": 22309,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3998,
+        "wrong": 0
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 18311,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 8219,
+        "answers": 22304,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3993,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 8284,
+        "answers": 22369,
+        "errors": 2,
+        "n": 36000,
+        "shared": 4058,
+        "wrong": 0
+      },
+      "review": {
+        "added": 0,
+        "answers": 14085,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 8094,
+        "answers": 22179,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3868,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 8224,
+        "answers": 22309,
+        "errors": 2,
+        "n": 36000,
+        "shared": 3998,
+        "wrong": 0
+      }
+    },
+    "reference_ok/clear/selected": {
+      "aligned": {
+        "added": 854,
+        "answers": 2278,
+        "errors": 0,
+        "n": 3605,
+        "shared": 356,
+        "wrong": 0
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 854,
+        "answers": 2278,
+        "errors": 0,
+        "n": 3605,
+        "shared": 356,
+        "wrong": 0
+      },
+      "prior": {
+        "added": 860,
+        "answers": 2284,
+        "errors": 0,
+        "n": 3605,
+        "shared": 362,
+        "wrong": 0
+      },
+      "review": {
+        "added": 0,
+        "answers": 1424,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 844,
+        "answers": 2268,
+        "errors": 0,
+        "n": 3605,
+        "shared": 346,
+        "wrong": 0
+      },
+      "two_axes": {
+        "added": 854,
+        "answers": 2278,
+        "errors": 0,
+        "n": 3605,
+        "shared": 356,
+        "wrong": 0
+      }
+    },
+    "split/busy/all": {
+      "aligned": {
+        "added": 8620,
+        "answers": 19724,
+        "errors": 1082,
+        "n": 36000,
+        "shared": 4394,
+        "wrong": 1079
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 15330,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 8615,
+        "answers": 19719,
+        "errors": 1081,
+        "n": 36000,
+        "shared": 4389,
+        "wrong": 1078
+      },
+      "prior": {
+        "added": 8806,
+        "answers": 19910,
+        "errors": 1138,
+        "n": 36000,
+        "shared": 4580,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 11104,
+        "errors": 3,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 8431,
+        "answers": 19535,
+        "errors": 1033,
+        "n": 36000,
+        "shared": 4205,
+        "wrong": 1030
+      },
+      "two_axes": {
+        "added": 8620,
+        "answers": 19724,
+        "errors": 1082,
+        "n": 36000,
+        "shared": 4394,
+        "wrong": 1079
+      }
+    },
+    "split/busy/selected": {
+      "aligned": {
+        "added": 1577,
+        "answers": 2713,
+        "errors": 1080,
+        "n": 3605,
+        "shared": 1079,
+        "wrong": 1079
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1634,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 1576,
+        "answers": 2712,
+        "errors": 1079,
+        "n": 3605,
+        "shared": 1078,
+        "wrong": 1078
+      },
+      "prior": {
+        "added": 1633,
+        "answers": 2769,
+        "errors": 1136,
+        "n": 3605,
+        "shared": 1135,
+        "wrong": 1135
+      },
+      "review": {
+        "added": 0,
+        "answers": 1136,
+        "errors": 1,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 1528,
+        "answers": 2664,
+        "errors": 1031,
+        "n": 3605,
+        "shared": 1030,
+        "wrong": 1030
+      },
+      "two_axes": {
+        "added": 1577,
+        "answers": 2713,
+        "errors": 1080,
+        "n": 3605,
+        "shared": 1079,
+        "wrong": 1079
+      }
+    },
+    "split/clear/all": {
+      "aligned": {
+        "added": 8937,
+        "answers": 23022,
+        "errors": 1071,
+        "n": 36000,
+        "shared": 4711,
+        "wrong": 1069
+      },
+      "journal": {
+        "added": 4226,
+        "answers": 18311,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 8931,
+        "answers": 23016,
+        "errors": 1070,
+        "n": 36000,
+        "shared": 4705,
+        "wrong": 1068
+      },
+      "prior": {
+        "added": 9009,
+        "answers": 23094,
+        "errors": 1089,
+        "n": 36000,
+        "shared": 4783,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 14085,
+        "errors": 2,
+        "n": 36000,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 8784,
+        "answers": 22869,
+        "errors": 1038,
+        "n": 36000,
+        "shared": 4558,
+        "wrong": 1036
+      },
+      "two_axes": {
+        "added": 8937,
+        "answers": 23022,
+        "errors": 1071,
+        "n": 36000,
+        "shared": 4711,
+        "wrong": 1069
+      }
+    },
+    "split/clear/selected": {
+      "aligned": {
+        "added": 1567,
+        "answers": 2991,
+        "errors": 1069,
+        "n": 3605,
+        "shared": 1069,
+        "wrong": 1069
+      },
+      "journal": {
+        "added": 498,
+        "answers": 1922,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "one": {
+        "added": 1566,
+        "answers": 2990,
+        "errors": 1068,
+        "n": 3605,
+        "shared": 1068,
+        "wrong": 1068
+      },
+      "prior": {
+        "added": 1585,
+        "answers": 3009,
+        "errors": 1087,
+        "n": 3605,
+        "shared": 1087,
+        "wrong": 1087
+      },
+      "review": {
+        "added": 0,
+        "answers": 1424,
+        "errors": 0,
+        "n": 3605,
+        "shared": 0,
+        "wrong": 0
+      },
+      "three": {
+        "added": 1534,
+        "answers": 2958,
+        "errors": 1036,
+        "n": 3605,
+        "shared": 1036,
+        "wrong": 1036
+      },
+      "two_axes": {
+        "added": 1567,
+        "answers": 2991,
+        "errors": 1069,
+        "n": 3605,
+        "shared": 1069,
+        "wrong": 1069
+      }
+    }
+  }
+}

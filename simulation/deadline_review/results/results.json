@@ -1,0 +1,5595 @@
+{
+  "groups": {
+    "changed_native": {
+      "LR19": {
+        "added_correct": 2044,
+        "added_risk": {
+          "ci": [
+            0.00048307,
+            0.00535599
+          ],
+          "estimate": 0.002440215
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 6309,
+          "coverage": {
+            "ci": [
+              0.00972222,
+              0.01555556
+            ],
+            "estimate": 0.012708333
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              -0.00405428,
+              -0.00155758
+            ],
+            "estimate": -0.002655835
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 542,
+            "added_wrong": 0,
+            "answered": 1800,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 529,
+            "added_wrong": 2,
+            "answered": 1572,
+            "total": 1800,
+            "wrong": 8
+          },
+          "external": {
+            "added": 498,
+            "added_wrong": 0,
+            "answered": 1520,
+            "total": 1800,
+            "wrong": 2
+          },
+          "local": {
+            "added": 477,
+            "added_wrong": 0,
+            "answered": 1506,
+            "total": 1800,
+            "wrong": 4
+          },
+          "normal": {
+            "added": 3,
+            "added_wrong": 3,
+            "answered": 3,
+            "total": 3600,
+            "wrong": 3
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 2049,
+        "extra_sources": {
+          "missing": 2049
+        },
+        "extra_wrong": 5,
+        "gain": {
+          "ci": [
+            0.13777778,
+            0.14701562
+          ],
+          "estimate": 0.142291667
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6401,
+          "correct": 6384,
+          "coverage": 0.444513889,
+          "forced_macro_f1": 0.803317951,
+          "forced_matrix": [
+            [
+              3409,
+              0,
+              59,
+              44,
+              13,
+              75,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              83,
+              0,
+              1655,
+              11,
+              21,
+              30,
+              0
+            ],
+            [
+              72,
+              0,
+              5,
+              1675,
+              14,
+              34,
+              0
+            ],
+            [
+              58,
+              0,
+              38,
+              42,
+              1647,
+              15,
+              0
+            ],
+            [
+              1645,
+              0,
+              36,
+              33,
+              14,
+              72,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              1789
+            ]
+          ],
+          "risk": 0.002655835,
+          "unanswered": 7999,
+          "wrong": 17,
+          "yield_correct": 0.443333333
+        },
+        "ms40": {
+          "answered": 4352,
+          "correct": 4340,
+          "coverage": 0.302222222,
+          "forced_macro_f1": 0.676740143,
+          "forced_matrix": [
+            [
+              2814,
+              0,
+              94,
+              29,
+              27,
+              56,
+              580
+            ],
+            [
+              0,
+              1747,
+              0,
+              0,
+              1,
+              0,
+              52
+            ],
+            [
+              307,
+              0,
+              1246,
+              6,
+              142,
+              27,
+              72
+            ],
+            [
+              60,
+              0,
+              7,
+              1291,
+              91,
+              20,
+              331
+            ],
+            [
+              58,
+              0,
+              144,
+              172,
+              1316,
+              14,
+              96
+            ],
+            [
+              1345,
+              0,
+              37,
+              19,
+              15,
+              54,
+              330
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              1790
+            ]
+          ],
+          "risk": 0.002757353,
+          "unanswered": 10048,
+          "wrong": 12,
+          "yield_correct": 0.301388889
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99196326,
+          "max_wrong": 11,
+          "min_wrong": 6,
+          "n": 3600,
+          "taken": 230,
+          "tied": 1507,
+          "wrong": 7
+        },
+        "review": {
+          "answered": 6401,
+          "correct": 6384,
+          "coverage": 0.444513889,
+          "risk": 0.002655835,
+          "unanswered": 7999,
+          "wrong": 17,
+          "yield_correct": 0.443333333
+        },
+        "revised": 0
+      },
+      "LR79": {
+        "added_correct": 2170,
+        "added_risk": {
+          "ci": [
+            0.00044984,
+            0.00373317
+          ],
+          "estimate": 0.001839926
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 6569,
+          "coverage": {
+            "ci": [
+              -0.01736111,
+              -0.01319444
+            ],
+            "estimate": -0.015208333
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              -0.00293902,
+              -0.0010285
+            ],
+            "estimate": -0.001910922
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 542,
+            "added_wrong": 0,
+            "answered": 1800,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 563,
+            "added_wrong": 2,
+            "answered": 1693,
+            "total": 1800,
+            "wrong": 4
+          },
+          "external": {
+            "added": 543,
+            "added_wrong": 1,
+            "answered": 1662,
+            "total": 1800,
+            "wrong": 3
+          },
+          "local": {
+            "added": 525,
+            "added_wrong": 0,
+            "answered": 1646,
+            "total": 1800,
+            "wrong": 4
+          },
+          "normal": {
+            "added": 1,
+            "added_wrong": 1,
+            "answered": 2,
+            "total": 3600,
+            "wrong": 2
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 2174,
+        "extra_sources": {
+          "missing": 2174
+        },
+        "extra_wrong": 4,
+        "gain": {
+          "ci": [
+            0.14625,
+            0.15583507
+          ],
+          "estimate": 0.150972222
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6803,
+          "correct": 6790,
+          "coverage": 0.472430556,
+          "forced_macro_f1": 0.826436492,
+          "forced_matrix": [
+            [
+              3381,
+              0,
+              20,
+              18,
+              9,
+              172,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              56,
+              0,
+              1698,
+              5,
+              16,
+              25,
+              0
+            ],
+            [
+              55,
+              0,
+              3,
+              1707,
+              13,
+              22,
+              0
+            ],
+            [
+              29,
+              0,
+              15,
+              14,
+              1737,
+              5,
+              0
+            ],
+            [
+              1632,
+              0,
+              12,
+              4,
+              4,
+              148,
+              0
+            ],
+            [
+              33,
+              0,
+              2,
+              0,
+              1,
+              0,
+              1764
+            ]
+          ],
+          "risk": 0.001910922,
+          "unanswered": 7597,
+          "wrong": 13,
+          "yield_correct": 0.471527778
+        },
+        "ms40": {
+          "answered": 4629,
+          "correct": 4620,
+          "coverage": 0.321458333,
+          "forced_macro_f1": 0.696393502,
+          "forced_matrix": [
+            [
+              2824,
+              0,
+              51,
+              11,
+              10,
+              129,
+              575
+            ],
+            [
+              0,
+              1747,
+              0,
+              1,
+              0,
+              0,
+              52
+            ],
+            [
+              290,
+              0,
+              1290,
+              5,
+              128,
+              24,
+              63
+            ],
+            [
+              57,
+              0,
+              6,
+              1311,
+              82,
+              17,
+              327
+            ],
+            [
+              37,
+              0,
+              147,
+              162,
+              1358,
+              4,
+              92
+            ],
+            [
+              1333,
+              0,
+              16,
+              3,
+              5,
+              118,
+              325
+            ],
+            [
+              28,
+              0,
+              2,
+              0,
+              0,
+              0,
+              1770
+            ]
+          ],
+          "risk": 0.001944264,
+          "unanswered": 9771,
+          "wrong": 9,
+          "yield_correct": 0.320833333
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99691675,
+          "max_wrong": 11,
+          "min_wrong": 4,
+          "n": 3600,
+          "taken": 137,
+          "tied": 1696,
+          "wrong": 4
+        },
+        "review": {
+          "answered": 6803,
+          "correct": 6790,
+          "coverage": 0.472430556,
+          "risk": 0.001910922,
+          "unanswered": 7597,
+          "wrong": 13,
+          "yield_correct": 0.471527778
+        },
+        "revised": 0
+      },
+      "RF19": {
+        "added_correct": 2052,
+        "added_risk": {
+          "ci": [
+            0.00050688,
+            0.00579444
+          ],
+          "estimate": 0.002915452
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 6368,
+          "coverage": {
+            "ci": [
+              0.00736111,
+              0.01159722
+            ],
+            "estimate": 0.009444444
+          },
+          "method_wrong": 3,
+          "risk": {
+            "ci": [
+              -0.00463619,
+              -0.00171547
+            ],
+            "estimate": -0.003101737
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 528,
+            "added_wrong": 0,
+            "answered": 1774,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 532,
+            "added_wrong": 2,
+            "answered": 1591,
+            "total": 1800,
+            "wrong": 8
+          },
+          "external": {
+            "added": 501,
+            "added_wrong": 2,
+            "answered": 1541,
+            "total": 1800,
+            "wrong": 4
+          },
+          "local": {
+            "added": 495,
+            "added_wrong": 0,
+            "answered": 1536,
+            "total": 1800,
+            "wrong": 2
+          },
+          "normal": {
+            "added": 2,
+            "added_wrong": 2,
+            "answered": 3,
+            "total": 3600,
+            "wrong": 3
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 3,
+            "total": 1800,
+            "wrong": 3
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 2058,
+        "extra_sources": {
+          "missing": 2058
+        },
+        "extra_wrong": 6,
+        "gain": {
+          "ci": [
+            0.13853993,
+            0.14763889
+          ],
+          "estimate": 0.142916667
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6448,
+          "correct": 6428,
+          "coverage": 0.447777778,
+          "forced_macro_f1": 0.8083458,
+          "forced_matrix": [
+            [
+              3388,
+              0,
+              44,
+              40,
+              9,
+              119,
+              0
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              95,
+              0,
+              1640,
+              9,
+              32,
+              24,
+              0
+            ],
+            [
+              82,
+              0,
+              3,
+              1671,
+              19,
+              25,
+              0
+            ],
+            [
+              73,
+              0,
+              29,
+              32,
+              1649,
+              17,
+              0
+            ],
+            [
+              1640,
+              0,
+              23,
+              26,
+              7,
+              104,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1794
+            ]
+          ],
+          "risk": 0.003101737,
+          "unanswered": 7952,
+          "wrong": 20,
+          "yield_correct": 0.446388889
+        },
+        "ms40": {
+          "answered": 4390,
+          "correct": 4376,
+          "coverage": 0.304861111,
+          "forced_macro_f1": 0.681989103,
+          "forced_matrix": [
+            [
+              2862,
+              0,
+              31,
+              27,
+              8,
+              95,
+              577
+            ],
+            [
+              0,
+              1748,
+              0,
+              0,
+              0,
+              0,
+              52
+            ],
+            [
+              319,
+              0,
+              1232,
+              8,
+              142,
+              28,
+              71
+            ],
+            [
+              72,
+              0,
+              5,
+              1289,
+              86,
+              17,
+              331
+            ],
+            [
+              70,
+              0,
+              158,
+              171,
+              1289,
+              14,
+              98
+            ],
+            [
+              1352,
+              0,
+              17,
+              20,
+              4,
+              77,
+              330
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              1795
+            ]
+          ],
+          "risk": 0.003189066,
+          "unanswered": 10010,
+          "wrong": 14,
+          "yield_correct": 0.303888889
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99668508,
+          "max_wrong": 16,
+          "min_wrong": 10,
+          "n": 3600,
+          "taken": 282,
+          "tied": 1589,
+          "wrong": 11
+        },
+        "review": {
+          "answered": 6448,
+          "correct": 6428,
+          "coverage": 0.447777778,
+          "risk": 0.003101737,
+          "unanswered": 7952,
+          "wrong": 20,
+          "yield_correct": 0.446388889
+        },
+        "revised": 0
+      },
+      "RF79": {
+        "added_correct": 2105,
+        "added_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 6584,
+          "coverage": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 532,
+            "added_wrong": 0,
+            "answered": 1777,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 542,
+            "added_wrong": 0,
+            "answered": 1637,
+            "total": 1800,
+            "wrong": 0
+          },
+          "external": {
+            "added": 520,
+            "added_wrong": 0,
+            "answered": 1591,
+            "total": 1800,
+            "wrong": 0
+          },
+          "local": {
+            "added": 511,
+            "added_wrong": 0,
+            "answered": 1579,
+            "total": 1800,
+            "wrong": 0
+          },
+          "normal": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 3600,
+            "wrong": 0
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 2105,
+        "extra_sources": {
+          "missing": 2105
+        },
+        "extra_wrong": 0,
+        "gain": {
+          "ci": [
+            0.14159722,
+            0.15083507
+          ],
+          "estimate": 0.146180556
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6584,
+          "correct": 6584,
+          "coverage": 0.457222222,
+          "forced_macro_f1": 0.824633135,
+          "forced_matrix": [
+            [
+              3467,
+              0,
+              8,
+              11,
+              7,
+              107,
+              0
+            ],
+            [
+              0,
+              1796,
+              0,
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              85,
+              0,
+              1682,
+              4,
+              11,
+              18,
+              0
+            ],
+            [
+              89,
+              0,
+              1,
+              1696,
+              9,
+              5,
+              0
+            ],
+            [
+              39,
+              0,
+              12,
+              18,
+              1723,
+              8,
+              0
+            ],
+            [
+              1678,
+              0,
+              6,
+              2,
+              0,
+              114,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 7816,
+          "wrong": 0,
+          "yield_correct": 0.457222222
+        },
+        "ms40": {
+          "answered": 4479,
+          "correct": 4479,
+          "coverage": 0.311041667,
+          "forced_macro_f1": 0.691777609,
+          "forced_matrix": [
+            [
+              2902,
+              0,
+              7,
+              7,
+              5,
+              87,
+              592
+            ],
+            [
+              0,
+              1745,
+              0,
+              1,
+              2,
+              0,
+              52
+            ],
+            [
+              320,
+              0,
+              1273,
+              2,
+              124,
+              14,
+              67
+            ],
+            [
+              81,
+              0,
+              0,
+              1290,
+              91,
+              4,
+              334
+            ],
+            [
+              47,
+              0,
+              150,
+              173,
+              1335,
+              4,
+              91
+            ],
+            [
+              1380,
+              0,
+              7,
+              2,
+              0,
+              81,
+              330
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 9921,
+          "wrong": 0,
+          "yield_correct": 0.311041667
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889868,
+          "max_wrong": 0,
+          "min_wrong": 0,
+          "n": 3600,
+          "taken": 240,
+          "tied": 1591,
+          "wrong": 0
+        },
+        "review": {
+          "answered": 6584,
+          "correct": 6584,
+          "coverage": 0.457222222,
+          "risk": 0.0,
+          "unanswered": 7816,
+          "wrong": 0,
+          "yield_correct": 0.457222222
+        },
+        "revised": 0
+      },
+      "RF79_open": {
+        "added_correct": 2243,
+        "added_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 6584,
+          "coverage": {
+            "ci": [
+              -0.02875,
+              -0.02597222
+            ],
+            "estimate": -0.027430556
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 532,
+            "added_wrong": 0,
+            "answered": 1777,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 542,
+            "added_wrong": 0,
+            "answered": 1637,
+            "total": 1800,
+            "wrong": 0
+          },
+          "external": {
+            "added": 520,
+            "added_wrong": 0,
+            "answered": 1591,
+            "total": 1800,
+            "wrong": 0
+          },
+          "local": {
+            "added": 511,
+            "added_wrong": 0,
+            "answered": 1579,
+            "total": 1800,
+            "wrong": 0
+          },
+          "normal": {
+            "added": 138,
+            "added_wrong": 0,
+            "answered": 395,
+            "total": 3600,
+            "wrong": 0
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 2243,
+        "extra_sources": {
+          "missing": 2243
+        },
+        "extra_wrong": 0,
+        "gain": {
+          "ci": [
+            0.15097049,
+            0.16076389
+          ],
+          "estimate": 0.155763889
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6979,
+          "correct": 6979,
+          "coverage": 0.484652778,
+          "forced_macro_f1": 0.824633135,
+          "forced_matrix": [
+            [
+              3467,
+              0,
+              8,
+              11,
+              7,
+              107,
+              0
+            ],
+            [
+              0,
+              1796,
+              0,
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              85,
+              0,
+              1682,
+              4,
+              11,
+              18,
+              0
+            ],
+            [
+              89,
+              0,
+              1,
+              1696,
+              9,
+              5,
+              0
+            ],
+            [
+              39,
+              0,
+              12,
+              18,
+              1723,
+              8,
+              0
+            ],
+            [
+              1678,
+              0,
+              6,
+              2,
+              0,
+              114,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 7421,
+          "wrong": 0,
+          "yield_correct": 0.484652778
+        },
+        "ms40": {
+          "answered": 4736,
+          "correct": 4736,
+          "coverage": 0.328888889,
+          "forced_macro_f1": 0.691777609,
+          "forced_matrix": [
+            [
+              2902,
+              0,
+              7,
+              7,
+              5,
+              87,
+              592
+            ],
+            [
+              0,
+              1745,
+              0,
+              1,
+              2,
+              0,
+              52
+            ],
+            [
+              320,
+              0,
+              1273,
+              2,
+              124,
+              14,
+              67
+            ],
+            [
+              81,
+              0,
+              0,
+              1290,
+              91,
+              4,
+              334
+            ],
+            [
+              47,
+              0,
+              150,
+              173,
+              1335,
+              4,
+              91
+            ],
+            [
+              1380,
+              0,
+              7,
+              2,
+              0,
+              81,
+              330
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 9664,
+          "wrong": 0,
+          "yield_correct": 0.328888889
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889868,
+          "max_wrong": 0,
+          "min_wrong": 0,
+          "n": 3600,
+          "taken": 240,
+          "tied": 1591,
+          "wrong": 0
+        },
+        "review": {
+          "answered": 6979,
+          "correct": 6979,
+          "coverage": 0.484652778,
+          "risk": 0.0,
+          "unanswered": 7421,
+          "wrong": 0,
+          "yield_correct": 0.484652778
+        },
+        "revised": 0
+      }
+    },
+    "changed_tail": {
+      "LR19": {
+        "added_correct": 1831,
+        "added_risk": {
+          "ci": [
+            0.00053389,
+            0.00450476
+          ],
+          "estimate": 0.002179837
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 5696,
+          "coverage": {
+            "ci": [
+              0.00777604,
+              0.01326562
+            ],
+            "estimate": 0.010486111
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              -0.0036471,
+              -0.00137573
+            ],
+            "estimate": -0.002422145
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 482,
+            "added_wrong": 0,
+            "answered": 1620,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 484,
+            "added_wrong": 2,
+            "answered": 1424,
+            "total": 1800,
+            "wrong": 7
+          },
+          "external": {
+            "added": 446,
+            "added_wrong": 0,
+            "answered": 1375,
+            "total": 1800,
+            "wrong": 2
+          },
+          "local": {
+            "added": 421,
+            "added_wrong": 0,
+            "answered": 1359,
+            "total": 1800,
+            "wrong": 3
+          },
+          "normal": {
+            "added": 2,
+            "added_wrong": 2,
+            "answered": 2,
+            "total": 3600,
+            "wrong": 2
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          }
+        },
+        "different": 2,
+        "dropped": 2,
+        "extra": 1835,
+        "extra_sources": {
+          "missing": 1835
+        },
+        "extra_wrong": 4,
+        "gain": {
+          "ci": [
+            0.12277778,
+            0.13208333
+          ],
+          "estimate": 0.127430556
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.00034722
+          ],
+          "estimate": 0.000138889
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            -2.3e-06,
+            0.0
+          ],
+          "estimate": -8.38e-07
+        },
+        "ms100": {
+          "answered": 5778,
+          "correct": 5764,
+          "coverage": 0.40125,
+          "forced_macro_f1": 0.7560691,
+          "forced_matrix": [
+            [
+              3110,
+              0,
+              53,
+              40,
+              12,
+              68,
+              317
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              72,
+              0,
+              1567,
+              10,
+              99,
+              28,
+              24
+            ],
+            [
+              65,
+              0,
+              4,
+              1508,
+              11,
+              34,
+              178
+            ],
+            [
+              52,
+              0,
+              109,
+              37,
+              1571,
+              15,
+              16
+            ],
+            [
+              1491,
+              0,
+              32,
+              31,
+              13,
+              65,
+              168
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              1789
+            ]
+          ],
+          "risk": 0.002422984,
+          "unanswered": 8622,
+          "wrong": 14,
+          "yield_correct": 0.400277778
+        },
+        "ms40": {
+          "answered": 3945,
+          "correct": 3935,
+          "coverage": 0.273958333,
+          "forced_macro_f1": 0.644765617,
+          "forced_matrix": [
+            [
+              2558,
+              0,
+              83,
+              27,
+              26,
+              51,
+              855
+            ],
+            [
+              0,
+              1716,
+              0,
+              0,
+              1,
+              0,
+              83
+            ],
+            [
+              275,
+              0,
+              1197,
+              6,
+              182,
+              26,
+              114
+            ],
+            [
+              54,
+              0,
+              6,
+              1159,
+              86,
+              20,
+              475
+            ],
+            [
+              52,
+              0,
+              194,
+              155,
+              1258,
+              14,
+              127
+            ],
+            [
+              1215,
+              0,
+              34,
+              17,
+              15,
+              50,
+              469
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0,
+              1790
+            ]
+          ],
+          "risk": 0.002534854,
+          "unanswered": 10455,
+          "wrong": 10,
+          "yield_correct": 0.273263889
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99196326,
+          "max_wrong": 9,
+          "min_wrong": 5,
+          "n": 3600,
+          "taken": 558,
+          "tied": 1359,
+          "wrong": 8
+        },
+        "review": {
+          "answered": 5780,
+          "correct": 5766,
+          "coverage": 0.401388889,
+          "risk": 0.002422145,
+          "unanswered": 8620,
+          "wrong": 14,
+          "yield_correct": 0.400416667
+        },
+        "revised": 0
+      },
+      "LR79": {
+        "added_correct": 1943,
+        "added_risk": {
+          "ci": [
+            0.00049924,
+            0.00417569
+          ],
+          "estimate": 0.002054443
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 5919,
+          "coverage": {
+            "ci": [
+              -0.01597222,
+              -0.01215278
+            ],
+            "estimate": -0.014027778
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              -0.00309245,
+              -0.00097974
+            ],
+            "estimate": -0.001956628
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 482,
+            "added_wrong": 0,
+            "answered": 1620,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 513,
+            "added_wrong": 2,
+            "answered": 1534,
+            "total": 1800,
+            "wrong": 3
+          },
+          "external": {
+            "added": 488,
+            "added_wrong": 1,
+            "answered": 1494,
+            "total": 1800,
+            "wrong": 2
+          },
+          "local": {
+            "added": 463,
+            "added_wrong": 0,
+            "answered": 1481,
+            "total": 1800,
+            "wrong": 3
+          },
+          "normal": {
+            "added": 1,
+            "added_wrong": 1,
+            "answered": 3,
+            "total": 3600,
+            "wrong": 3
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 1,
+            "total": 1800,
+            "wrong": 1
+          }
+        },
+        "different": 3,
+        "dropped": 3,
+        "extra": 1947,
+        "extra_sources": {
+          "missing": 1946,
+          "uncertain": 1
+        },
+        "extra_wrong": 4,
+        "gain": {
+          "ci": [
+            0.13027604,
+            0.14013889
+          ],
+          "estimate": 0.135208333
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.00048611
+          ],
+          "estimate": 0.000208333
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            -4.8e-07,
+            0.00081659
+          ],
+          "estimate": 0.000325307
+        },
+        "ms100": {
+          "answered": 6130,
+          "correct": 6120,
+          "coverage": 0.425694444,
+          "forced_macro_f1": 0.777207857,
+          "forced_matrix": [
+            [
+              3087,
+              0,
+              19,
+              18,
+              8,
+              157,
+              311
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              50,
+              0,
+              1609,
+              5,
+              97,
+              21,
+              18
+            ],
+            [
+              52,
+              0,
+              4,
+              1536,
+              12,
+              20,
+              176
+            ],
+            [
+              27,
+              0,
+              95,
+              13,
+              1651,
+              5,
+              9
+            ],
+            [
+              1484,
+              0,
+              9,
+              4,
+              3,
+              133,
+              167
+            ],
+            [
+              33,
+              0,
+              2,
+              0,
+              1,
+              0,
+              1764
+            ]
+          ],
+          "risk": 0.001631321,
+          "unanswered": 8270,
+          "wrong": 10,
+          "yield_correct": 0.425
+        },
+        "ms40": {
+          "answered": 4186,
+          "correct": 4178,
+          "coverage": 0.290694444,
+          "forced_macro_f1": 0.661077876,
+          "forced_matrix": [
+            [
+              2569,
+              0,
+              48,
+              12,
+              10,
+              115,
+              846
+            ],
+            [
+              0,
+              1716,
+              0,
+              1,
+              0,
+              0,
+              83
+            ],
+            [
+              261,
+              0,
+              1232,
+              5,
+              181,
+              20,
+              101
+            ],
+            [
+              56,
+              0,
+              7,
+              1172,
+              82,
+              14,
+              469
+            ],
+            [
+              34,
+              1,
+              200,
+              146,
+              1296,
+              4,
+              119
+            ],
+            [
+              1210,
+              0,
+              14,
+              3,
+              5,
+              105,
+              463
+            ],
+            [
+              28,
+              0,
+              2,
+              0,
+              0,
+              0,
+              1770
+            ]
+          ],
+          "risk": 0.001911132,
+          "unanswered": 10214,
+          "wrong": 8,
+          "yield_correct": 0.290138889
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99691675,
+          "max_wrong": 8,
+          "min_wrong": 3,
+          "n": 3600,
+          "taken": 485,
+          "tied": 1535,
+          "wrong": 7
+        },
+        "review": {
+          "answered": 6133,
+          "correct": 6121,
+          "coverage": 0.425902778,
+          "risk": 0.001956628,
+          "unanswered": 8267,
+          "wrong": 12,
+          "yield_correct": 0.425069444
+        },
+        "revised": 0
+      },
+      "RF19": {
+        "added_correct": 1834,
+        "added_risk": {
+          "ci": [
+            0.00053561,
+            0.00441264
+          ],
+          "estimate": 0.002176279
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 5737,
+          "coverage": {
+            "ci": [
+              0.00652778,
+              0.010625
+            ],
+            "estimate": 0.008541667
+          },
+          "method_wrong": 2,
+          "risk": {
+            "ci": [
+              -0.00463682,
+              -0.00154559
+            ],
+            "estimate": -0.002926997
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 468,
+            "added_wrong": 0,
+            "answered": 1594,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 487,
+            "added_wrong": 2,
+            "answered": 1442,
+            "total": 1800,
+            "wrong": 7
+          },
+          "external": {
+            "added": 447,
+            "added_wrong": 1,
+            "answered": 1387,
+            "total": 1800,
+            "wrong": 3
+          },
+          "local": {
+            "added": 435,
+            "added_wrong": 0,
+            "answered": 1380,
+            "total": 1800,
+            "wrong": 2
+          },
+          "normal": {
+            "added": 1,
+            "added_wrong": 1,
+            "answered": 2,
+            "total": 3600,
+            "wrong": 2
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 3,
+            "total": 1800,
+            "wrong": 3
+          }
+        },
+        "different": 2,
+        "dropped": 2,
+        "extra": 1838,
+        "extra_sources": {
+          "missing": 1836,
+          "uncertain": 2
+        },
+        "extra_wrong": 4,
+        "gain": {
+          "ci": [
+            0.123125,
+            0.13236111
+          ],
+          "estimate": 0.127638889
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.00034722
+          ],
+          "estimate": 0.000138889
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            -1.34e-06,
+            0.00051729
+          ],
+          "estimate": 0.000171227
+        },
+        "ms100": {
+          "answered": 5806,
+          "correct": 5790,
+          "coverage": 0.403194444,
+          "forced_macro_f1": 0.759872816,
+          "forced_matrix": [
+            [
+              3090,
+              0,
+              41,
+              35,
+              8,
+              110,
+              316
+            ],
+            [
+              0,
+              1800,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              87,
+              0,
+              1569,
+              8,
+              94,
+              21,
+              21
+            ],
+            [
+              76,
+              0,
+              4,
+              1501,
+              18,
+              24,
+              177
+            ],
+            [
+              67,
+              0,
+              120,
+              27,
+              1555,
+              16,
+              15
+            ],
+            [
+              1489,
+              0,
+              22,
+              24,
+              6,
+              92,
+              167
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              1794
+            ]
+          ],
+          "risk": 0.00275577,
+          "unanswered": 8594,
+          "wrong": 16,
+          "yield_correct": 0.402083333
+        },
+        "ms40": {
+          "answered": 3970,
+          "correct": 3957,
+          "coverage": 0.275694444,
+          "forced_macro_f1": 0.647852944,
+          "forced_matrix": [
+            [
+              2601,
+              0,
+              29,
+              26,
+              7,
+              86,
+              851
+            ],
+            [
+              0,
+              1717,
+              0,
+              0,
+              0,
+              0,
+              83
+            ],
+            [
+              290,
+              0,
+              1184,
+              6,
+              182,
+              27,
+              111
+            ],
+            [
+              68,
+              0,
+              5,
+              1156,
+              81,
+              15,
+              475
+            ],
+            [
+              65,
+              0,
+              218,
+              155,
+              1221,
+              13,
+              128
+            ],
+            [
+              1226,
+              0,
+              17,
+              18,
+              3,
+              68,
+              468
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              1795
+            ]
+          ],
+          "risk": 0.003274559,
+          "unanswered": 10430,
+          "wrong": 13,
+          "yield_correct": 0.274791667
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99668508,
+          "max_wrong": 13,
+          "min_wrong": 9,
+          "n": 3600,
+          "taken": 619,
+          "tied": 1439,
+          "wrong": 10
+        },
+        "review": {
+          "answered": 5808,
+          "correct": 5791,
+          "coverage": 0.403333333,
+          "risk": 0.002926997,
+          "unanswered": 8592,
+          "wrong": 17,
+          "yield_correct": 0.402152778
+        },
+        "revised": 0
+      },
+      "RF79": {
+        "added_correct": 1887,
+        "added_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 5931,
+          "coverage": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 472,
+            "added_wrong": 0,
+            "answered": 1598,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 493,
+            "added_wrong": 0,
+            "answered": 1483,
+            "total": 1800,
+            "wrong": 0
+          },
+          "external": {
+            "added": 471,
+            "added_wrong": 0,
+            "answered": 1434,
+            "total": 1800,
+            "wrong": 0
+          },
+          "local": {
+            "added": 451,
+            "added_wrong": 0,
+            "answered": 1416,
+            "total": 1800,
+            "wrong": 0
+          },
+          "normal": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 3600,
+            "wrong": 0
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 1887,
+        "extra_sources": {
+          "missing": 1881,
+          "uncertain": 6
+        },
+        "extra_wrong": 0,
+        "gain": {
+          "ci": [
+            0.12618056,
+            0.13576389
+          ],
+          "estimate": 0.131041667
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 5931,
+          "correct": 5931,
+          "coverage": 0.411875,
+          "forced_macro_f1": 0.775394674,
+          "forced_matrix": [
+            [
+              3152,
+              0,
+              6,
+              11,
+              5,
+              99,
+              327
+            ],
+            [
+              0,
+              1796,
+              0,
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              74,
+              0,
+              1610,
+              4,
+              77,
+              16,
+              19
+            ],
+            [
+              83,
+              0,
+              2,
+              1526,
+              7,
+              5,
+              177
+            ],
+            [
+              35,
+              0,
+              100,
+              16,
+              1633,
+              8,
+              8
+            ],
+            [
+              1526,
+              0,
+              5,
+              1,
+              0,
+              100,
+              168
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 8469,
+          "wrong": 0,
+          "yield_correct": 0.411875
+        },
+        "ms40": {
+          "answered": 4044,
+          "correct": 4044,
+          "coverage": 0.280833333,
+          "forced_macro_f1": 0.655034172,
+          "forced_matrix": [
+            [
+              2603,
+              32,
+              5,
+              7,
+              3,
+              77,
+              873
+            ],
+            [
+              0,
+              1714,
+              0,
+              1,
+              2,
+              0,
+              83
+            ],
+            [
+              268,
+              19,
+              1233,
+              2,
+              161,
+              11,
+              106
+            ],
+            [
+              76,
+              1,
+              1,
+              1159,
+              82,
+              4,
+              477
+            ],
+            [
+              42,
+              5,
+              204,
+              156,
+              1272,
+              4,
+              117
+            ],
+            [
+              1241,
+              14,
+              6,
+              1,
+              1,
+              68,
+              469
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 10356,
+          "wrong": 0,
+          "yield_correct": 0.280833333
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889868,
+          "max_wrong": 0,
+          "min_wrong": 0,
+          "n": 3600,
+          "taken": 564,
+          "tied": 1434,
+          "wrong": 0
+        },
+        "review": {
+          "answered": 5931,
+          "correct": 5931,
+          "coverage": 0.411875,
+          "risk": 0.0,
+          "unanswered": 8469,
+          "wrong": 0,
+          "yield_correct": 0.411875
+        },
+        "revised": 0
+      },
+      "RF79_open": {
+        "added_correct": 2026,
+        "added_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 0,
+          "common": 5931,
+          "coverage": {
+            "ci": [
+              -0.025625,
+              -0.02256944
+            ],
+            "estimate": -0.024097222
+          },
+          "method_wrong": 0,
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 472,
+            "added_wrong": 0,
+            "answered": 1598,
+            "total": 1800,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 493,
+            "added_wrong": 0,
+            "answered": 1483,
+            "total": 1800,
+            "wrong": 0
+          },
+          "external": {
+            "added": 471,
+            "added_wrong": 0,
+            "answered": 1434,
+            "total": 1800,
+            "wrong": 0
+          },
+          "local": {
+            "added": 451,
+            "added_wrong": 0,
+            "answered": 1416,
+            "total": 1800,
+            "wrong": 0
+          },
+          "normal": {
+            "added": 139,
+            "added_wrong": 0,
+            "answered": 347,
+            "total": 3600,
+            "wrong": 0
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1800,
+            "wrong": 0
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 2026,
+        "extra_sources": {
+          "missing": 2001,
+          "uncertain": 25
+        },
+        "extra_wrong": 0,
+        "gain": {
+          "ci": [
+            0.13555556,
+            0.14576389
+          ],
+          "estimate": 0.140694444
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6278,
+          "correct": 6278,
+          "coverage": 0.435972222,
+          "forced_macro_f1": 0.775394674,
+          "forced_matrix": [
+            [
+              3152,
+              0,
+              6,
+              11,
+              5,
+              99,
+              327
+            ],
+            [
+              0,
+              1796,
+              0,
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              74,
+              0,
+              1610,
+              4,
+              77,
+              16,
+              19
+            ],
+            [
+              83,
+              0,
+              2,
+              1526,
+              7,
+              5,
+              177
+            ],
+            [
+              35,
+              0,
+              100,
+              16,
+              1633,
+              8,
+              8
+            ],
+            [
+              1526,
+              0,
+              5,
+              1,
+              0,
+              100,
+              168
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 8122,
+          "wrong": 0,
+          "yield_correct": 0.435972222
+        },
+        "ms40": {
+          "answered": 4252,
+          "correct": 4252,
+          "coverage": 0.295277778,
+          "forced_macro_f1": 0.655034172,
+          "forced_matrix": [
+            [
+              2603,
+              32,
+              5,
+              7,
+              3,
+              77,
+              873
+            ],
+            [
+              0,
+              1714,
+              0,
+              1,
+              2,
+              0,
+              83
+            ],
+            [
+              268,
+              19,
+              1233,
+              2,
+              161,
+              11,
+              106
+            ],
+            [
+              76,
+              1,
+              1,
+              1159,
+              82,
+              4,
+              477
+            ],
+            [
+              42,
+              5,
+              204,
+              156,
+              1272,
+              4,
+              117
+            ],
+            [
+              1241,
+              14,
+              6,
+              1,
+              1,
+              68,
+              469
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1799
+            ]
+          ],
+          "risk": 0.0,
+          "unanswered": 10148,
+          "wrong": 0,
+          "yield_correct": 0.295277778
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889868,
+          "max_wrong": 0,
+          "min_wrong": 0,
+          "n": 3600,
+          "taken": 564,
+          "tied": 1434,
+          "wrong": 0
+        },
+        "review": {
+          "answered": 6278,
+          "correct": 6278,
+          "coverage": 0.435972222,
+          "risk": 0.0,
+          "unanswered": 8122,
+          "wrong": 0,
+          "yield_correct": 0.435972222
+        },
+        "revised": 0
+      }
+    },
+    "route_native": {
+      "LR19": {
+        "added_correct": 1195,
+        "added_risk": {
+          "ci": [
+            0.02414049,
+            0.04761905
+          ],
+          "estimate": 0.03551251
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 13,
+          "common": 4181,
+          "coverage": {
+            "ci": [
+              -0.11451389,
+              -0.08902778
+            ],
+            "estimate": -0.101458333
+          },
+          "method_wrong": 16,
+          "risk": {
+            "ci": [
+              -0.02501778,
+              -0.01249179
+            ],
+            "estimate": -0.018427835
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 293,
+            "added_wrong": 3,
+            "answered": 1436,
+            "total": 1772,
+            "wrong": 8
+          },
+          "dual": {
+            "added": 345,
+            "added_wrong": 4,
+            "answered": 1651,
+            "total": 1844,
+            "wrong": 10
+          },
+          "external": {
+            "added": 284,
+            "added_wrong": 5,
+            "answered": 1435,
+            "total": 1812,
+            "wrong": 25
+          },
+          "local": {
+            "added": 295,
+            "added_wrong": 10,
+            "answered": 1424,
+            "total": 1804,
+            "wrong": 27
+          },
+          "normal": {
+            "added": 16,
+            "added_wrong": 16,
+            "answered": 53,
+            "total": 3573,
+            "wrong": 53
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 6,
+            "added_wrong": 6,
+            "answered": 29,
+            "total": 1809,
+            "wrong": 29
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 1239,
+        "extra_sources": {
+          "missing": 1239
+        },
+        "extra_wrong": 44,
+        "gain": {
+          "ci": [
+            0.08118056,
+            0.09062674
+          ],
+          "estimate": 0.086041667
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6028,
+          "correct": 5876,
+          "coverage": 0.418611111,
+          "forced_macro_f1": 0.735996218,
+          "forced_matrix": [
+            [
+              2852,
+              0,
+              222,
+              201,
+              115,
+              137,
+              46
+            ],
+            [
+              175,
+              1573,
+              2,
+              3,
+              19,
+              0,
+              0
+            ],
+            [
+              92,
+              0,
+              1586,
+              4,
+              110,
+              9,
+              3
+            ],
+            [
+              56,
+              0,
+              3,
+              1614,
+              104,
+              4,
+              31
+            ],
+            [
+              39,
+              0,
+              41,
+              34,
+              1727,
+              3,
+              0
+            ],
+            [
+              1424,
+              0,
+              129,
+              96,
+              58,
+              67,
+              35
+            ],
+            [
+              111,
+              1,
+              0,
+              0,
+              77,
+              0,
+              1597
+            ]
+          ],
+          "risk": 0.02521566,
+          "unanswered": 8372,
+          "wrong": 152,
+          "yield_correct": 0.408055556
+        },
+        "ms40": {
+          "answered": 4789,
+          "correct": 4681,
+          "coverage": 0.332569444,
+          "forced_macro_f1": 0.666497849,
+          "forced_matrix": [
+            [
+              2559,
+              0,
+              182,
+              160,
+              125,
+              109,
+              438
+            ],
+            [
+              174,
+              1543,
+              1,
+              3,
+              21,
+              0,
+              30
+            ],
+            [
+              203,
+              0,
+              1345,
+              5,
+              221,
+              7,
+              23
+            ],
+            [
+              57,
+              0,
+              1,
+              1362,
+              160,
+              4,
+              228
+            ],
+            [
+              45,
+              0,
+              112,
+              86,
+              1567,
+              4,
+              30
+            ],
+            [
+              1267,
+              0,
+              102,
+              79,
+              67,
+              56,
+              238
+            ],
+            [
+              105,
+              1,
+              0,
+              0,
+              73,
+              0,
+              1607
+            ]
+          ],
+          "risk": 0.022551681,
+          "unanswered": 9611,
+          "wrong": 108,
+          "yield_correct": 0.325069444
+        },
+        "point_target": false,
+        "ranked_25": {
+          "cutoff": 0.99196326,
+          "max_wrong": 114,
+          "min_wrong": 76,
+          "n": 3600,
+          "taken": 455,
+          "tied": 1435,
+          "wrong": 89
+        },
+        "review": {
+          "answered": 6028,
+          "correct": 5876,
+          "coverage": 0.418611111,
+          "risk": 0.02521566,
+          "unanswered": 8372,
+          "wrong": 152,
+          "yield_correct": 0.408055556
+        },
+        "revised": 0
+      },
+      "LR79": {
+        "added_correct": 1134,
+        "added_risk": {
+          "ci": [
+            0.15093003,
+            0.20502837
+          ],
+          "estimate": 0.177664975
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 26,
+          "common": 4340,
+          "coverage": {
+            "ci": [
+              -0.15646007,
+              -0.13326215
+            ],
+            "estimate": -0.144583333
+          },
+          "method_wrong": 27,
+          "risk": {
+            "ci": [
+              -0.17657141,
+              -0.13358239
+            ],
+            "estimate": -0.155191419
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 293,
+            "added_wrong": 5,
+            "answered": 1466,
+            "total": 1772,
+            "wrong": 29
+          },
+          "dual": {
+            "added": 342,
+            "added_wrong": 142,
+            "answered": 1602,
+            "total": 1844,
+            "wrong": 694
+          },
+          "external": {
+            "added": 322,
+            "added_wrong": 1,
+            "answered": 1649,
+            "total": 1812,
+            "wrong": 18
+          },
+          "local": {
+            "added": 334,
+            "added_wrong": 9,
+            "answered": 1621,
+            "total": 1804,
+            "wrong": 25
+          },
+          "normal": {
+            "added": 61,
+            "added_wrong": 61,
+            "answered": 198,
+            "total": 3573,
+            "wrong": 198
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 27,
+            "added_wrong": 27,
+            "answered": 113,
+            "total": 1809,
+            "wrong": 113
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 1379,
+        "extra_sources": {
+          "missing": 1379
+        },
+        "extra_wrong": 245,
+        "gain": {
+          "ci": [
+            0.09097049,
+            0.10083507
+          ],
+          "estimate": 0.095763889
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 6649,
+          "correct": 5572,
+          "coverage": 0.461736111,
+          "forced_macro_f1": 0.668963549,
+          "forced_matrix": [
+            [
+              2431,
+              0,
+              277,
+              255,
+              273,
+              289,
+              48
+            ],
+            [
+              133,
+              1583,
+              8,
+              9,
+              39,
+              0,
+              0
+            ],
+            [
+              65,
+              0,
+              1653,
+              10,
+              65,
+              8,
+              3
+            ],
+            [
+              35,
+              0,
+              9,
+              1685,
+              52,
+              2,
+              29
+            ],
+            [
+              18,
+              0,
+              401,
+              471,
+              948,
+              6,
+              0
+            ],
+            [
+              1191,
+              0,
+              177,
+              118,
+              137,
+              151,
+              35
+            ],
+            [
+              155,
+              2,
+              96,
+              4,
+              18,
+              0,
+              1511
+            ]
+          ],
+          "risk": 0.161979245,
+          "unanswered": 7751,
+          "wrong": 1077,
+          "yield_correct": 0.386944444
+        },
+        "ms40": {
+          "answered": 5270,
+          "correct": 4438,
+          "coverage": 0.365972222,
+          "forced_macro_f1": 0.612016973,
+          "forced_matrix": [
+            [
+              2224,
+              1,
+              257,
+              210,
+              239,
+              228,
+              414
+            ],
+            [
+              138,
+              1551,
+              9,
+              8,
+              36,
+              0,
+              30
+            ],
+            [
+              179,
+              0,
+              1432,
+              12,
+              150,
+              9,
+              22
+            ],
+            [
+              43,
+              0,
+              19,
+              1425,
+              108,
+              1,
+              216
+            ],
+            [
+              22,
+              0,
+              449,
+              449,
+              893,
+              4,
+              27
+            ],
+            [
+              1080,
+              0,
+              150,
+              110,
+              120,
+              128,
+              221
+            ],
+            [
+              146,
+              2,
+              88,
+              4,
+              15,
+              0,
+              1531
+            ]
+          ],
+          "risk": 0.157874763,
+          "unanswered": 9130,
+          "wrong": 832,
+          "yield_correct": 0.308194444
+        },
+        "point_target": false,
+        "ranked_25": {
+          "cutoff": 0.99691675,
+          "max_wrong": 532,
+          "min_wrong": 494,
+          "n": 3600,
+          "taken": 38,
+          "tied": 1080,
+          "wrong": 496
+        },
+        "review": {
+          "answered": 6649,
+          "correct": 5572,
+          "coverage": 0.461736111,
+          "risk": 0.161979245,
+          "unanswered": 7751,
+          "wrong": 1077,
+          "yield_correct": 0.386944444
+        },
+        "revised": 0
+      },
+      "RF19": {
+        "added_correct": 1032,
+        "added_risk": {
+          "ci": [
+            0.01373595,
+            0.03464514
+          ],
+          "estimate": 0.023651845
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 13,
+          "common": 4314,
+          "coverage": {
+            "ci": [
+              -0.05250174,
+              -0.03978993
+            ],
+            "estimate": -0.045972222
+          },
+          "method_wrong": 13,
+          "risk": {
+            "ci": [
+              -0.02202303,
+              -0.0115382
+            ],
+            "estimate": -0.016926078
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 309,
+            "added_wrong": 0,
+            "answered": 1537,
+            "total": 1772,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 190,
+            "added_wrong": 0,
+            "answered": 879,
+            "total": 1844,
+            "wrong": 13
+          },
+          "external": {
+            "added": 269,
+            "added_wrong": 6,
+            "answered": 1372,
+            "total": 1812,
+            "wrong": 18
+          },
+          "local": {
+            "added": 272,
+            "added_wrong": 2,
+            "answered": 1365,
+            "total": 1804,
+            "wrong": 17
+          },
+          "normal": {
+            "added": 12,
+            "added_wrong": 12,
+            "answered": 47,
+            "total": 3573,
+            "wrong": 47
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 5,
+            "added_wrong": 5,
+            "answered": 29,
+            "total": 1809,
+            "wrong": 29
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 1057,
+        "extra_sources": {
+          "missing": 1057
+        },
+        "extra_wrong": 25,
+        "gain": {
+          "ci": [
+            0.06826389,
+            0.07861458
+          ],
+          "estimate": 0.073402778
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 5229,
+          "correct": 5105,
+          "coverage": 0.363125,
+          "forced_macro_f1": 0.739030906,
+          "forced_matrix": [
+            [
+              2926,
+              0,
+              228,
+              207,
+              67,
+              98,
+              47
+            ],
+            [
+              0,
+              1768,
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              86,
+              0,
+              1552,
+              7,
+              150,
+              6,
+              3
+            ],
+            [
+              49,
+              0,
+              4,
+              1564,
+              161,
+              2,
+              32
+            ],
+            [
+              35,
+              0,
+              53,
+              49,
+              1703,
+              4,
+              0
+            ],
+            [
+              1443,
+              1,
+              135,
+              94,
+              39,
+              62,
+              35
+            ],
+            [
+              110,
+              0,
+              87,
+              0,
+              18,
+              0,
+              1571
+            ]
+          ],
+          "risk": 0.023713903,
+          "unanswered": 9171,
+          "wrong": 124,
+          "yield_correct": 0.354513889
+        },
+        "ms40": {
+          "answered": 4172,
+          "correct": 4073,
+          "coverage": 0.289722222,
+          "forced_macro_f1": 0.671686227,
+          "forced_matrix": [
+            [
+              2617,
+              0,
+              194,
+              173,
+              67,
+              87,
+              435
+            ],
+            [
+              0,
+              1733,
+              0,
+              0,
+              2,
+              0,
+              37
+            ],
+            [
+              201,
+              1,
+              1343,
+              12,
+              216,
+              7,
+              24
+            ],
+            [
+              53,
+              1,
+              15,
+              1339,
+              176,
+              2,
+              226
+            ],
+            [
+              37,
+              0,
+              150,
+              117,
+              1506,
+              5,
+              29
+            ],
+            [
+              1283,
+              1,
+              115,
+              80,
+              38,
+              58,
+              234
+            ],
+            [
+              104,
+              0,
+              83,
+              0,
+              16,
+              0,
+              1583
+            ]
+          ],
+          "risk": 0.023729626,
+          "unanswered": 10228,
+          "wrong": 99,
+          "yield_correct": 0.282847222
+        },
+        "point_target": false,
+        "ranked_25": {
+          "cutoff": 0.99668508,
+          "max_wrong": 91,
+          "min_wrong": 55,
+          "n": 3600,
+          "taken": 660,
+          "tied": 902,
+          "wrong": 81
+        },
+        "review": {
+          "answered": 5229,
+          "correct": 5105,
+          "coverage": 0.363125,
+          "risk": 0.023713903,
+          "unanswered": 9171,
+          "wrong": 124,
+          "yield_correct": 0.354513889
+        },
+        "revised": 0
+      },
+      "RF79": {
+        "added_correct": 931,
+        "added_risk": {
+          "ci": [
+            0.00210732,
+            0.01200088
+          ],
+          "estimate": 0.006403415
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 31,
+          "common": 4567,
+          "coverage": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "method_wrong": 31,
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 305,
+            "added_wrong": 1,
+            "answered": 1482,
+            "total": 1772,
+            "wrong": 1
+          },
+          "dual": {
+            "added": 148,
+            "added_wrong": 0,
+            "answered": 699,
+            "total": 1844,
+            "wrong": 5
+          },
+          "external": {
+            "added": 235,
+            "added_wrong": 0,
+            "answered": 1180,
+            "total": 1812,
+            "wrong": 4
+          },
+          "local": {
+            "added": 247,
+            "added_wrong": 3,
+            "answered": 1188,
+            "total": 1804,
+            "wrong": 3
+          },
+          "normal": {
+            "added": 2,
+            "added_wrong": 2,
+            "answered": 12,
+            "total": 3573,
+            "wrong": 12
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 6,
+            "total": 1809,
+            "wrong": 6
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 937,
+        "extra_sources": {
+          "missing": 937
+        },
+        "extra_wrong": 6,
+        "gain": {
+          "ci": [
+            0.06034722,
+            0.06965278
+          ],
+          "estimate": 0.065069444
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 4567,
+          "correct": 4536,
+          "coverage": 0.317152778,
+          "forced_macro_f1": 0.717124799,
+          "forced_matrix": [
+            [
+              2645,
+              78,
+              283,
+              281,
+              168,
+              71,
+              47
+            ],
+            [
+              0,
+              1687,
+              29,
+              35,
+              19,
+              0,
+              2
+            ],
+            [
+              60,
+              4,
+              1621,
+              10,
+              103,
+              3,
+              3
+            ],
+            [
+              24,
+              3,
+              9,
+              1638,
+              107,
+              0,
+              31
+            ],
+            [
+              18,
+              2,
+              47,
+              49,
+              1727,
+              1,
+              0
+            ],
+            [
+              1308,
+              34,
+              172,
+              127,
+              94,
+              39,
+              35
+            ],
+            [
+              75,
+              63,
+              111,
+              0,
+              3,
+              0,
+              1534
+            ]
+          ],
+          "risk": 0.006787826,
+          "unanswered": 9833,
+          "wrong": 31,
+          "yield_correct": 0.315
+        },
+        "ms40": {
+          "answered": 3630,
+          "correct": 3605,
+          "coverage": 0.252083333,
+          "forced_macro_f1": 0.650086437,
+          "forced_matrix": [
+            [
+              2361,
+              107,
+              254,
+              236,
+              137,
+              59,
+              419
+            ],
+            [
+              0,
+              1661,
+              28,
+              30,
+              16,
+              0,
+              37
+            ],
+            [
+              165,
+              20,
+              1426,
+              16,
+              148,
+              7,
+              22
+            ],
+            [
+              31,
+              6,
+              20,
+              1397,
+              136,
+              0,
+              222
+            ],
+            [
+              23,
+              2,
+              172,
+              119,
+              1498,
+              1,
+              29
+            ],
+            [
+              1164,
+              56,
+              140,
+              109,
+              83,
+              34,
+              223
+            ],
+            [
+              69,
+              56,
+              104,
+              0,
+              3,
+              0,
+              1554
+            ]
+          ],
+          "risk": 0.006887052,
+          "unanswered": 10770,
+          "wrong": 25,
+          "yield_correct": 0.250347222
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889258,
+          "max_wrong": 31,
+          "min_wrong": 21,
+          "n": 3600,
+          "taken": 460,
+          "tied": 1195,
+          "wrong": 27
+        },
+        "review": {
+          "answered": 4567,
+          "correct": 4536,
+          "coverage": 0.317152778,
+          "risk": 0.006787826,
+          "unanswered": 9833,
+          "wrong": 31,
+          "yield_correct": 0.315
+        },
+        "revised": 0
+      },
+      "RF79_open": {
+        "added_correct": 934,
+        "added_risk": {
+          "ci": [
+            0.00411491,
+            0.01611214
+          ],
+          "estimate": 0.009544008
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 31,
+          "common": 4567,
+          "coverage": {
+            "ci": [
+              -0.00381944,
+              -0.00173611
+            ],
+            "estimate": -0.002708333
+          },
+          "method_wrong": 31,
+          "risk": {
+            "ci": [
+              -0.00581891,
+              -0.0010636
+            ],
+            "estimate": -0.003199148
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 305,
+            "added_wrong": 1,
+            "answered": 1482,
+            "total": 1772,
+            "wrong": 1
+          },
+          "dual": {
+            "added": 148,
+            "added_wrong": 0,
+            "answered": 699,
+            "total": 1844,
+            "wrong": 5
+          },
+          "external": {
+            "added": 236,
+            "added_wrong": 1,
+            "answered": 1181,
+            "total": 1812,
+            "wrong": 5
+          },
+          "local": {
+            "added": 248,
+            "added_wrong": 4,
+            "answered": 1189,
+            "total": 1804,
+            "wrong": 4
+          },
+          "normal": {
+            "added": 5,
+            "added_wrong": 2,
+            "answered": 36,
+            "total": 3573,
+            "wrong": 12
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 1,
+            "added_wrong": 1,
+            "answered": 19,
+            "total": 1809,
+            "wrong": 19
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 943,
+        "extra_sources": {
+          "missing": 943
+        },
+        "extra_wrong": 9,
+        "gain": {
+          "ci": [
+            0.06076389,
+            0.07006944
+          ],
+          "estimate": 0.065486111
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 4606,
+          "correct": 4560,
+          "coverage": 0.319861111,
+          "forced_macro_f1": 0.717124799,
+          "forced_matrix": [
+            [
+              2645,
+              78,
+              283,
+              281,
+              168,
+              71,
+              47
+            ],
+            [
+              0,
+              1687,
+              29,
+              35,
+              19,
+              0,
+              2
+            ],
+            [
+              60,
+              4,
+              1621,
+              10,
+              103,
+              3,
+              3
+            ],
+            [
+              24,
+              3,
+              9,
+              1638,
+              107,
+              0,
+              31
+            ],
+            [
+              18,
+              2,
+              47,
+              49,
+              1727,
+              1,
+              0
+            ],
+            [
+              1308,
+              34,
+              172,
+              127,
+              94,
+              39,
+              35
+            ],
+            [
+              75,
+              63,
+              111,
+              0,
+              3,
+              0,
+              1534
+            ]
+          ],
+          "risk": 0.009986974,
+          "unanswered": 9794,
+          "wrong": 46,
+          "yield_correct": 0.316666667
+        },
+        "ms40": {
+          "answered": 3663,
+          "correct": 3626,
+          "coverage": 0.254375,
+          "forced_macro_f1": 0.650086437,
+          "forced_matrix": [
+            [
+              2361,
+              107,
+              254,
+              236,
+              137,
+              59,
+              419
+            ],
+            [
+              0,
+              1661,
+              28,
+              30,
+              16,
+              0,
+              37
+            ],
+            [
+              165,
+              20,
+              1426,
+              16,
+              148,
+              7,
+              22
+            ],
+            [
+              31,
+              6,
+              20,
+              1397,
+              136,
+              0,
+              222
+            ],
+            [
+              23,
+              2,
+              172,
+              119,
+              1498,
+              1,
+              29
+            ],
+            [
+              1164,
+              56,
+              140,
+              109,
+              83,
+              34,
+              223
+            ],
+            [
+              69,
+              56,
+              104,
+              0,
+              3,
+              0,
+              1554
+            ]
+          ],
+          "risk": 0.01010101,
+          "unanswered": 10737,
+          "wrong": 37,
+          "yield_correct": 0.251805556
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889258,
+          "max_wrong": 31,
+          "min_wrong": 21,
+          "n": 3600,
+          "taken": 460,
+          "tied": 1195,
+          "wrong": 27
+        },
+        "review": {
+          "answered": 4606,
+          "correct": 4560,
+          "coverage": 0.319861111,
+          "risk": 0.009986974,
+          "unanswered": 9794,
+          "wrong": 46,
+          "yield_correct": 0.316666667
+        },
+        "revised": 0
+      }
+    },
+    "route_tail": {
+      "LR19": {
+        "added_correct": 1067,
+        "added_risk": {
+          "ci": [
+            0.02296517,
+            0.04841587
+          ],
+          "estimate": 0.035262206
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 10,
+          "common": 3755,
+          "coverage": {
+            "ci": [
+              -0.10375174,
+              -0.08076215
+            ],
+            "estimate": -0.092152778
+          },
+          "method_wrong": 14,
+          "risk": {
+            "ci": [
+              -0.02769477,
+              -0.01442795
+            ],
+            "estimate": -0.020871595
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 256,
+            "added_wrong": 1,
+            "answered": 1279,
+            "total": 1772,
+            "wrong": 5
+          },
+          "dual": {
+            "added": 314,
+            "added_wrong": 4,
+            "answered": 1492,
+            "total": 1844,
+            "wrong": 12
+          },
+          "external": {
+            "added": 257,
+            "added_wrong": 5,
+            "answered": 1310,
+            "total": 1812,
+            "wrong": 23
+          },
+          "local": {
+            "added": 260,
+            "added_wrong": 10,
+            "answered": 1265,
+            "total": 1804,
+            "wrong": 26
+          },
+          "normal": {
+            "added": 14,
+            "added_wrong": 14,
+            "answered": 50,
+            "total": 3573,
+            "wrong": 50
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 5,
+            "added_wrong": 5,
+            "answered": 29,
+            "total": 1809,
+            "wrong": 29
+          }
+        },
+        "different": 7,
+        "dropped": 5,
+        "extra": 1106,
+        "extra_sources": {
+          "missing": 1100,
+          "uncertain": 6
+        },
+        "extra_wrong": 39,
+        "gain": {
+          "ci": [
+            0.07242882,
+            0.08083333
+          ],
+          "estimate": 0.076805556
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            6.944e-05,
+            0.00069444
+          ],
+          "estimate": 0.000347222
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.00017315,
+            0.00179184
+          ],
+          "estimate": 0.000897852
+        },
+        "ms100": {
+          "answered": 5420,
+          "correct": 5280,
+          "coverage": 0.376388889,
+          "forced_macro_f1": 0.690987866,
+          "forced_matrix": [
+            [
+              2596,
+              0,
+              193,
+              180,
+              117,
+              127,
+              360
+            ],
+            [
+              201,
+              1550,
+              2,
+              3,
+              16,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              1460,
+              4,
+              233,
+              7,
+              14
+            ],
+            [
+              61,
+              0,
+              2,
+              1468,
+              102,
+              4,
+              175
+            ],
+            [
+              38,
+              0,
+              104,
+              29,
+              1658,
+              3,
+              12
+            ],
+            [
+              1283,
+              0,
+              119,
+              92,
+              58,
+              61,
+              196
+            ],
+            [
+              111,
+              1,
+              0,
+              0,
+              77,
+              0,
+              1597
+            ]
+          ],
+          "risk": 0.025830258,
+          "unanswered": 8980,
+          "wrong": 140,
+          "yield_correct": 0.366666667
+        },
+        "ms40": {
+          "answered": 4319,
+          "correct": 4213,
+          "coverage": 0.299930556,
+          "forced_macro_f1": 0.630096197,
+          "forced_matrix": [
+            [
+              2326,
+              2,
+              158,
+              142,
+              122,
+              99,
+              724
+            ],
+            [
+              196,
+              1508,
+              1,
+              3,
+              19,
+              0,
+              45
+            ],
+            [
+              185,
+              0,
+              1246,
+              5,
+              317,
+              5,
+              46
+            ],
+            [
+              59,
+              0,
+              1,
+              1242,
+              152,
+              4,
+              354
+            ],
+            [
+              43,
+              1,
+              165,
+              78,
+              1498,
+              3,
+              56
+            ],
+            [
+              1143,
+              5,
+              92,
+              76,
+              65,
+              49,
+              379
+            ],
+            [
+              105,
+              1,
+              0,
+              0,
+              73,
+              0,
+              1607
+            ]
+          ],
+          "risk": 0.024542718,
+          "unanswered": 10081,
+          "wrong": 106,
+          "yield_correct": 0.292569444
+        },
+        "point_target": false,
+        "ranked_25": {
+          "cutoff": 0.99196326,
+          "max_wrong": 104,
+          "min_wrong": 69,
+          "n": 3600,
+          "taken": 775,
+          "tied": 1274,
+          "wrong": 90
+        },
+        "review": {
+          "answered": 5425,
+          "correct": 5280,
+          "coverage": 0.376736111,
+          "risk": 0.026728111,
+          "unanswered": 8975,
+          "wrong": 145,
+          "yield_correct": 0.366666667
+        },
+        "revised": 2
+      },
+      "LR79": {
+        "added_correct": 1008,
+        "added_risk": {
+          "ci": [
+            0.15819758,
+            0.2151323
+          ],
+          "estimate": 0.185783522
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 19,
+          "common": 3894,
+          "coverage": {
+            "ci": [
+              -0.14215278,
+              -0.12082986
+            ],
+            "estimate": -0.131111111
+          },
+          "method_wrong": 24,
+          "risk": {
+            "ci": [
+              -0.1788605,
+              -0.13614696
+            ],
+            "estimate": -0.158025877
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 256,
+            "added_wrong": 3,
+            "answered": 1303,
+            "total": 1772,
+            "wrong": 23
+          },
+          "dual": {
+            "added": 314,
+            "added_wrong": 131,
+            "answered": 1448,
+            "total": 1844,
+            "wrong": 626
+          },
+          "external": {
+            "added": 290,
+            "added_wrong": 1,
+            "answered": 1503,
+            "total": 1812,
+            "wrong": 18
+          },
+          "local": {
+            "added": 292,
+            "added_wrong": 9,
+            "answered": 1443,
+            "total": 1804,
+            "wrong": 25
+          },
+          "normal": {
+            "added": 61,
+            "added_wrong": 61,
+            "answered": 186,
+            "total": 3573,
+            "wrong": 186
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 25,
+            "added_wrong": 25,
+            "answered": 103,
+            "total": 1809,
+            "wrong": 103
+          }
+        },
+        "different": 16,
+        "dropped": 11,
+        "extra": 1238,
+        "extra_sources": {
+          "missing": 1232,
+          "sparse": 1,
+          "uncertain": 5
+        },
+        "extra_wrong": 230,
+        "gain": {
+          "ci": [
+            0.08152778,
+            0.09055556
+          ],
+          "estimate": 0.085972222
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.00034722,
+            0.00125
+          ],
+          "estimate": 0.000763889
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.00085692,
+            0.00302025
+          ],
+          "estimate": 0.001874024
+        },
+        "ms100": {
+          "answered": 5975,
+          "correct": 5007,
+          "coverage": 0.414930556,
+          "forced_macro_f1": 0.63057246,
+          "forced_matrix": [
+            [
+              2220,
+              0,
+              266,
+              233,
+              247,
+              260,
+              347
+            ],
+            [
+              155,
+              1566,
+              6,
+              9,
+              36,
+              0,
+              0
+            ],
+            [
+              61,
+              1,
+              1561,
+              10,
+              153,
+              8,
+              10
+            ],
+            [
+              45,
+              0,
+              16,
+              1536,
+              45,
+              2,
+              168
+            ],
+            [
+              20,
+              0,
+              459,
+              426,
+              926,
+              5,
+              8
+            ],
+            [
+              1100,
+              0,
+              168,
+              113,
+              120,
+              128,
+              180
+            ],
+            [
+              155,
+              2,
+              96,
+              4,
+              18,
+              0,
+              1511
+            ]
+          ],
+          "risk": 0.162008368,
+          "unanswered": 8425,
+          "wrong": 968,
+          "yield_correct": 0.347708333
+        },
+        "ms40": {
+          "answered": 4748,
+          "correct": 3997,
+          "coverage": 0.329722222,
+          "forced_macro_f1": 0.580083595,
+          "forced_matrix": [
+            [
+              2019,
+              5,
+              252,
+              192,
+              218,
+              199,
+              688
+            ],
+            [
+              156,
+              1523,
+              7,
+              8,
+              33,
+              0,
+              45
+            ],
+            [
+              163,
+              1,
+              1362,
+              12,
+              215,
+              9,
+              42
+            ],
+            [
+              48,
+              0,
+              24,
+              1296,
+              105,
+              1,
+              338
+            ],
+            [
+              23,
+              1,
+              497,
+              402,
+              868,
+              4,
+              49
+            ],
+            [
+              989,
+              5,
+              142,
+              107,
+              108,
+              107,
+              351
+            ],
+            [
+              146,
+              2,
+              88,
+              4,
+              15,
+              0,
+              1531
+            ]
+          ],
+          "risk": 0.158171862,
+          "unanswered": 9652,
+          "wrong": 751,
+          "yield_correct": 0.277569444
+        },
+        "point_target": false,
+        "ranked_25": {
+          "cutoff": 0.99691675,
+          "max_wrong": 602,
+          "min_wrong": 449,
+          "n": 3600,
+          "taken": 384,
+          "tied": 977,
+          "wrong": 507
+        },
+        "review": {
+          "answered": 5986,
+          "correct": 5005,
+          "coverage": 0.415694444,
+          "risk": 0.163882392,
+          "unanswered": 8414,
+          "wrong": 981,
+          "yield_correct": 0.347569444
+        },
+        "revised": 5
+      },
+      "RF19": {
+        "added_correct": 925,
+        "added_risk": {
+          "ci": [
+            0.01607644,
+            0.04021958
+          ],
+          "estimate": 0.027339642
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 10,
+          "common": 3879,
+          "coverage": {
+            "ci": [
+              -0.04826562,
+              -0.03673611
+            ],
+            "estimate": -0.042222222
+          },
+          "method_wrong": 10,
+          "risk": {
+            "ci": [
+              -0.02386756,
+              -0.01309318
+            ],
+            "estimate": -0.018580374
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 274,
+            "added_wrong": 0,
+            "answered": 1372,
+            "total": 1772,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 176,
+            "added_wrong": 1,
+            "answered": 800,
+            "total": 1844,
+            "wrong": 11
+          },
+          "external": {
+            "added": 245,
+            "added_wrong": 6,
+            "answered": 1251,
+            "total": 1812,
+            "wrong": 17
+          },
+          "local": {
+            "added": 240,
+            "added_wrong": 3,
+            "answered": 1213,
+            "total": 1804,
+            "wrong": 17
+          },
+          "normal": {
+            "added": 11,
+            "added_wrong": 11,
+            "answered": 44,
+            "total": 3573,
+            "wrong": 44
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 5,
+            "added_wrong": 5,
+            "answered": 26,
+            "total": 1809,
+            "wrong": 26
+          }
+        },
+        "different": 0,
+        "dropped": 0,
+        "extra": 951,
+        "extra_sources": {
+          "ambiguous": 1,
+          "missing": 938,
+          "uncertain": 12
+        },
+        "extra_wrong": 26,
+        "gain": {
+          "ci": [
+            0.06145833,
+            0.07069444
+          ],
+          "estimate": 0.066041667
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "ms100": {
+          "answered": 4706,
+          "correct": 4591,
+          "coverage": 0.326805556,
+          "forced_macro_f1": 0.698577278,
+          "forced_matrix": [
+            [
+              2662,
+              0,
+              227,
+              185,
+              60,
+              88,
+              351
+            ],
+            [
+              0,
+              1764,
+              0,
+              0,
+              2,
+              0,
+              6
+            ],
+            [
+              78,
+              1,
+              1478,
+              7,
+              222,
+              6,
+              12
+            ],
+            [
+              55,
+              0,
+              9,
+              1420,
+              152,
+              1,
+              175
+            ],
+            [
+              35,
+              0,
+              122,
+              41,
+              1630,
+              4,
+              12
+            ],
+            [
+              1308,
+              1,
+              128,
+              89,
+              34,
+              57,
+              192
+            ],
+            [
+              110,
+              0,
+              87,
+              0,
+              18,
+              0,
+              1571
+            ]
+          ],
+          "risk": 0.024436889,
+          "unanswered": 9694,
+          "wrong": 115,
+          "yield_correct": 0.318819444
+        },
+        "ms40": {
+          "answered": 3755,
+          "correct": 3666,
+          "coverage": 0.260763889,
+          "forced_macro_f1": 0.638721824,
+          "forced_matrix": [
+            [
+              2363,
+              2,
+              199,
+              155,
+              60,
+              78,
+              716
+            ],
+            [
+              0,
+              1715,
+              0,
+              0,
+              2,
+              0,
+              55
+            ],
+            [
+              179,
+              2,
+              1290,
+              12,
+              268,
+              7,
+              46
+            ],
+            [
+              56,
+              1,
+              20,
+              1219,
+              163,
+              1,
+              352
+            ],
+            [
+              36,
+              0,
+              210,
+              102,
+              1435,
+              5,
+              56
+            ],
+            [
+              1161,
+              1,
+              111,
+              77,
+              33,
+              51,
+              375
+            ],
+            [
+              104,
+              0,
+              83,
+              0,
+              16,
+              0,
+              1583
+            ]
+          ],
+          "risk": 0.023701731,
+          "unanswered": 10645,
+          "wrong": 89,
+          "yield_correct": 0.254583333
+        },
+        "point_target": false,
+        "ranked_25": {
+          "cutoff": 0.99664054,
+          "max_wrong": 115,
+          "min_wrong": 85,
+          "n": 3600,
+          "taken": 158,
+          "tied": 1264,
+          "wrong": 88
+        },
+        "review": {
+          "answered": 4706,
+          "correct": 4591,
+          "coverage": 0.326805556,
+          "risk": 0.024436889,
+          "unanswered": 9694,
+          "wrong": 115,
+          "yield_correct": 0.318819444
+        },
+        "revised": 0
+      },
+      "RF79": {
+        "added_correct": 848,
+        "added_risk": {
+          "ci": [
+            0.00117786,
+            0.01148139
+          ],
+          "estimate": 0.005861665
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 24,
+          "common": 4098,
+          "coverage": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "method_wrong": 24,
+          "risk": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 269,
+            "added_wrong": 0,
+            "answered": 1319,
+            "total": 1772,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 137,
+            "added_wrong": 0,
+            "answered": 638,
+            "total": 1844,
+            "wrong": 3
+          },
+          "external": {
+            "added": 218,
+            "added_wrong": 0,
+            "answered": 1073,
+            "total": 1812,
+            "wrong": 3
+          },
+          "local": {
+            "added": 227,
+            "added_wrong": 3,
+            "answered": 1053,
+            "total": 1804,
+            "wrong": 3
+          },
+          "normal": {
+            "added": 2,
+            "added_wrong": 2,
+            "answered": 9,
+            "total": 3573,
+            "wrong": 9
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 6,
+            "total": 1809,
+            "wrong": 6
+          }
+        },
+        "different": 2,
+        "dropped": 2,
+        "extra": 853,
+        "extra_sources": {
+          "missing": 833,
+          "sparse": 1,
+          "uncertain": 19
+        },
+        "extra_wrong": 5,
+        "gain": {
+          "ci": [
+            0.05499826,
+            0.06333333
+          ],
+          "estimate": 0.059236111
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.00034722
+          ],
+          "estimate": 0.000138889
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            -8.42e-06,
+            0.0
+          ],
+          "estimate": -2.86e-06
+        },
+        "ms100": {
+          "answered": 4096,
+          "correct": 4072,
+          "coverage": 0.284444444,
+          "forced_macro_f1": 0.674982695,
+          "forced_matrix": [
+            [
+              2387,
+              85,
+              275,
+              259,
+              150,
+              64,
+              353
+            ],
+            [
+              0,
+              1684,
+              33,
+              32,
+              17,
+              0,
+              6
+            ],
+            [
+              58,
+              4,
+              1555,
+              10,
+              165,
+              3,
+              9
+            ],
+            [
+              30,
+              9,
+              17,
+              1490,
+              97,
+              0,
+              169
+            ],
+            [
+              17,
+              2,
+              154,
+              43,
+              1617,
+              1,
+              10
+            ],
+            [
+              1188,
+              45,
+              161,
+              121,
+              82,
+              33,
+              179
+            ],
+            [
+              75,
+              63,
+              111,
+              0,
+              3,
+              0,
+              1534
+            ]
+          ],
+          "risk": 0.005859375,
+          "unanswered": 10304,
+          "wrong": 24,
+          "yield_correct": 0.282777778
+        },
+        "ms40": {
+          "answered": 3245,
+          "correct": 3226,
+          "coverage": 0.225347222,
+          "forced_macro_f1": 0.612811987,
+          "forced_matrix": [
+            [
+              2101,
+              143,
+              247,
+              213,
+              121,
+              49,
+              699
+            ],
+            [
+              0,
+              1643,
+              31,
+              28,
+              15,
+              0,
+              55
+            ],
+            [
+              139,
+              33,
+              1367,
+              14,
+              203,
+              7,
+              41
+            ],
+            [
+              34,
+              12,
+              27,
+              1273,
+              122,
+              0,
+              344
+            ],
+            [
+              22,
+              2,
+              260,
+              104,
+              1401,
+              1,
+              54
+            ],
+            [
+              1033,
+              92,
+              128,
+              103,
+              70,
+              26,
+              357
+            ],
+            [
+              69,
+              56,
+              104,
+              0,
+              3,
+              0,
+              1554
+            ]
+          ],
+          "risk": 0.005855162,
+          "unanswered": 11155,
+          "wrong": 19,
+          "yield_correct": 0.224027778
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889258,
+          "max_wrong": 24,
+          "min_wrong": 15,
+          "n": 3600,
+          "taken": 777,
+          "tied": 1059,
+          "wrong": 23
+        },
+        "review": {
+          "answered": 4098,
+          "correct": 4074,
+          "coverage": 0.284583333,
+          "risk": 0.005856515,
+          "unanswered": 10302,
+          "wrong": 24,
+          "yield_correct": 0.282916667
+        },
+        "revised": 0
+      },
+      "RF79_open": {
+        "added_correct": 852,
+        "added_risk": {
+          "ci": [
+            0.0034965,
+            0.01591161
+          ],
+          "estimate": 0.009302326
+        },
+        "candidate_minus_method": {
+          "candidate_wrong": 24,
+          "common": 4098,
+          "coverage": {
+            "ci": [
+              -0.00340278,
+              -0.00145833
+            ],
+            "estimate": -0.002361111
+          },
+          "method_wrong": 24,
+          "risk": {
+            "ci": [
+              -0.00615536,
+              -0.00097541
+            ],
+            "estimate": -0.00334
+          }
+        },
+        "classes": {
+          "cadence": {
+            "added": 269,
+            "added_wrong": 0,
+            "answered": 1319,
+            "total": 1772,
+            "wrong": 0
+          },
+          "dual": {
+            "added": 137,
+            "added_wrong": 0,
+            "answered": 638,
+            "total": 1844,
+            "wrong": 3
+          },
+          "external": {
+            "added": 219,
+            "added_wrong": 1,
+            "answered": 1074,
+            "total": 1812,
+            "wrong": 4
+          },
+          "local": {
+            "added": 228,
+            "added_wrong": 4,
+            "answered": 1054,
+            "total": 1804,
+            "wrong": 4
+          },
+          "normal": {
+            "added": 6,
+            "added_wrong": 2,
+            "answered": 29,
+            "total": 3573,
+            "wrong": 9
+          },
+          "outage": {
+            "added": 0,
+            "added_wrong": 0,
+            "answered": 0,
+            "total": 1786,
+            "wrong": 0
+          },
+          "shared": {
+            "added": 1,
+            "added_wrong": 1,
+            "answered": 18,
+            "total": 1809,
+            "wrong": 18
+          }
+        },
+        "different": 2,
+        "dropped": 2,
+        "extra": 860,
+        "extra_sources": {
+          "missing": 839,
+          "sparse": 1,
+          "uncertain": 20
+        },
+        "extra_wrong": 8,
+        "gain": {
+          "ci": [
+            0.05548611,
+            0.06388889
+          ],
+          "estimate": 0.059722222
+        },
+        "locked_minus_single_coverage": {
+          "ci": [
+            0.0,
+            0.00034722
+          ],
+          "estimate": 0.000138889
+        },
+        "locked_minus_single_risk": {
+          "ci": [
+            -1.237e-05,
+            0.0
+          ],
+          "estimate": -4.454e-06
+        },
+        "ms100": {
+          "answered": 4130,
+          "correct": 4092,
+          "coverage": 0.286805556,
+          "forced_macro_f1": 0.674982695,
+          "forced_matrix": [
+            [
+              2387,
+              85,
+              275,
+              259,
+              150,
+              64,
+              353
+            ],
+            [
+              0,
+              1684,
+              33,
+              32,
+              17,
+              0,
+              6
+            ],
+            [
+              58,
+              4,
+              1555,
+              10,
+              165,
+              3,
+              9
+            ],
+            [
+              30,
+              9,
+              17,
+              1490,
+              97,
+              0,
+              169
+            ],
+            [
+              17,
+              2,
+              154,
+              43,
+              1617,
+              1,
+              10
+            ],
+            [
+              1188,
+              45,
+              161,
+              121,
+              82,
+              33,
+              179
+            ],
+            [
+              75,
+              63,
+              111,
+              0,
+              3,
+              0,
+              1534
+            ]
+          ],
+          "risk": 0.009200969,
+          "unanswered": 10270,
+          "wrong": 38,
+          "yield_correct": 0.284166667
+        },
+        "ms40": {
+          "answered": 3272,
+          "correct": 3242,
+          "coverage": 0.227222222,
+          "forced_macro_f1": 0.612811987,
+          "forced_matrix": [
+            [
+              2101,
+              143,
+              247,
+              213,
+              121,
+              49,
+              699
+            ],
+            [
+              0,
+              1643,
+              31,
+              28,
+              15,
+              0,
+              55
+            ],
+            [
+              139,
+              33,
+              1367,
+              14,
+              203,
+              7,
+              41
+            ],
+            [
+              34,
+              12,
+              27,
+              1273,
+              122,
+              0,
+              344
+            ],
+            [
+              22,
+              2,
+              260,
+              104,
+              1401,
+              1,
+              54
+            ],
+            [
+              1033,
+              92,
+              128,
+              103,
+              70,
+              26,
+              357
+            ],
+            [
+              69,
+              56,
+              104,
+              0,
+              3,
+              0,
+              1554
+            ]
+          ],
+          "risk": 0.009168704,
+          "unanswered": 11128,
+          "wrong": 30,
+          "yield_correct": 0.225138889
+        },
+        "point_target": true,
+        "ranked_25": {
+          "cutoff": 0.99889258,
+          "max_wrong": 24,
+          "min_wrong": 15,
+          "n": 3600,
+          "taken": 777,
+          "tied": 1059,
+          "wrong": 23
+        },
+        "review": {
+          "answered": 4132,
+          "correct": 4094,
+          "coverage": 0.286944444,
+          "risk": 0.009196515,
+          "unanswered": 10268,
+          "wrong": 38,
+          "yield_correct": 0.284305556
+        },
+        "revised": 0
+      }
+    }
+  },
+  "labels": [
+    "normal",
+    "cadence",
+    "local",
+    "external",
+    "dual",
+    "shared",
+    "outage"
+  ],
+  "plan": "3ffc1d33c6623663540aa5b38c7d7f75de91d52b05b207d617540f95cbe74b8d"
+}

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VerdictTrace · Warning investigation lab</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#142e3b;--teal:#056756;--mint:#e1f4ed;--dim:#506775;--line:#d9e4e5;--rust:#914416;--pale:#fff2e3;--wash:#f0f5f5;--white:#fff}
+body{margin:0;background:var(--wash);font:16px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#0e2938;color:white;border-top:4px solid #51cfb2}
+.wrap,main,footer{max-width:1160px;width:94%;margin:auto}
+.flex,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{padding:16px 0}header strong{font-size:21px;letter-spacing:-.7px}header strong i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:10px;background:#51cfb2}
+header small,.kicker{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+header small{color:#a7f3dc}
+nav{justify-content:flex-start;gap:3px;padding:8px 0;border-bottom:1px solid var(--line)}
+button,select{min-height:42px;max-width:100%;font:600 14px/1.35 system-ui,sans-serif;letter-spacing:-.15px;border-radius:9px;border:1px solid #c5d4d8;background:#fff;color:var(--ink);padding:10px 13px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled),nav button[aria-pressed=true]{background:var(--mint);border-color:var(--teal);color:var(--teal)}
+button.main{background:var(--teal);border-color:var(--teal);color:white}
+nav button{background:none;border-color:transparent}
+:focus-visible{outline:3px solid #378de1;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.8vw,42px);letter-spacing:-1.4px;line-height:1.13;margin:6px 0 10px}
+h2{font-size:21px;letter-spacing:-.55px}h3{font-size:16px}
+p,small,.dim,summary{color:var(--dim)}p{margin-top:5px;font-size:15px}
+.lead{padding:24px 0 18px}.lead p{max-width:880px;font-size:16px}
+article{background:white;border-radius:14px;border:1px solid var(--line);padding:21px;min-width:0}
+.controls{justify-content:flex-start;gap:9px}label{font-size:13px;font-weight:600;color:var(--dim)}
+label select{margin-left:6px}#which{max-width:270px}
+.grid,.cards,.equal{display:grid;gap:14px;margin-top:14px;align-items:start}
+.grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.equal{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.cards article{padding:17px 20px}.cards article:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+.cards article:first-child p,.cards article:first-child .kicker{color:#b3e5dd}.cards strong{display:block;font-size:27px;line-height:1.25;letter-spacing:-.8px;overflow-wrap:anywhere;margin:5px 0}
+.cards p{font-size:14px}
+.pill{color:var(--teal);background:var(--mint);font-size:12px;font-weight:650;letter-spacing:.15px;padding:5px 10px;border-radius:20px}
+.notice{padding:14px 17px;background:var(--mint);color:var(--teal);border-radius:9px;margin-top:14px;font-size:15px}
+.warn{background:var(--pale);color:var(--rust)}
+.top{margin-top:14px}.tl{display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl b{font-family:ui-monospace,monospace;color:var(--teal)}
+#plot svg{display:block;width:100%;height:auto}#plot{margin-top:8px}
+.leg{display:flex;gap:22px;font-weight:600;font-size:13px;flex-wrap:wrap}.leg span:before{display:inline-block;content:"";width:22px;height:3px;background:var(--teal);margin:0 7px 3px 0}.leg span+span:before{background:#b95024}
+details{border-top:1px solid var(--line);margin-top:14px;padding:12px 0 0}summary{cursor:pointer;font-size:14px;font-weight:650}
+code,pre{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:var(--wash);padding:13px;border-radius:7px}
+.claim{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.claim code{display:block;color:var(--teal);font-size:12px;margin-top:3px}.claim small{color:var(--dim);display:block;font-size:12px}
+.scroll{overflow:auto;margin-top:13px}table{border-collapse:collapse;min-width:100%;font-size:14px;white-space:nowrap}
+td,th{padding:11px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:var(--wash);font-weight:600;color:var(--dim)}td:first-child,th:first-child{text-align:left;font-weight:600}
+.bar{background:#e6eded;height:13px;border-radius:4px;overflow:hidden;margin:7px 0 17px}.bar i{display:block;height:13px;background:var(--teal)}.bar.danger i{background:#b95024}
+footer{font-size:13px;color:var(--dim);padding:24px 0 38px}footer code{font-size:12px}
+#attempts{max-width:830px;margin:auto}#attempts .controls{margin-top:16px}#prompt{padding:16px;background:var(--wash);border-radius:8px;margin-top:12px}
+@media(max-width:780px){.grid,.equal,.cards{grid-template-columns:1fr;gap:10px}.cards article,article{padding:16px}.cards strong{font-size:23px}.flex{gap:8px}.controls label{width:100%}label select,#which{display:block;margin:5px 0 0;max-width:100%;width:100%}nav button{padding:9px;font-size:13px}nav{gap:0}.tl{gap:7px}.lead{padding:20px 0 14px}}
+@media print{nav,button,select,.controls{display:none}body,header{background:white;color:var(--ink)}article{break-inside:avoid}.grid{display:block}article{margin:10px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap flex"><strong><i></i>VerdictTrace</strong><small>Simulation lab &nbsp;/&nbsp; Offline</small></div></header>
+<main>
+<nav aria-label="Lab sections">
+<button id="goCase" aria-pressed="true">Investigate</button>
+<button id="goStudy" aria-pressed="false">Experiments</button>
+<button id="goTask" aria-pressed="false">Review exercise</button>
+</nav>
+<noscript>Enable JavaScript to explore these local results, or open the PDF report.</noscript>
+<section id="case">
+<div class="lead"><span class="kicker" id="marker"></span><h1 id="headline" aria-live="polite"></h1>
+<p id="intro"></p></div>
+<div class="controls">
+<label>Show<select id="filter"><option value="all">All 288 windows</option><option value="bypass">Hold still arrived</option><option value="blocked">Confirmed stops</option><option value="unknown">Unresolved delivery</option><option value="lost">Channel loss</option><option value="late">Late arrivals</option><option value="received">On-time arrivals</option><option value="abstain">Cause unresolved</option><option value="disagree">Vote changed</option><option value="transfer">Changed motion</option></select></label>
+<label>Record<select id="which"></select></label>
+<button id="prev" aria-label="Previous incident">Previous</button><button id="next">Next</button><button id="reset">Opening case</button>
+</div>
+<div class="cards">
+<article><div class="kicker">01 &nbsp; Gate request</div><strong id="action"></strong><p id="reason"></p></article>
+<article><div class="kicker">02 &nbsp; Delivery evidence</div><strong id="outcome"></strong><p id="arrival"></p></article>
+<article><div class="kicker">03 &nbsp; Model hypothesis</div><strong id="hypothesis"></strong><p id="confidence"></p></article>
+</div>
+<div class="grid">
+<div>
+<article><div class="flex"><h2>What happened?</h2><span class="pill">Deadline 1,100 ms</span></div>
+<div id="timeline" class="top"></div>
+<p>Each one-second trace ends at 1,000 ms. The decision follows 40 ms later. All times use this window’s clock.</p>
+<div class="notice" id="why"></div></article>
+<article class="top"><div class="flex"><h2 id="chartTitle"></h2><div class="leg"><span>Local</span><span>External</span></div></div>
+<div id="plot"></div><p id="plotNote"></p>
+<details id="tableDetails"><summary>See observed rates and arrival times</summary><div id="raw" class="scroll"></div></details>
+</article>
+<article class="top"><h2>Do four identities mean four sources?</h2>
+<div id="votes" class="scroll"></div><p id="quorum"></p>
+<p>Similar past measurements can indicate a shared source. A sudden common error may leave no earlier clue.</p>
+</article>
+</div>
+<article><div class="flex"><h2>Read-only investigator</h2><span id="recNo" class="pill"></span></div>
+<p>Choose a question to see the saved answer. Each reference points to the array index and field in records.json.</p>
+<div class="controls top"><label>Question<select id="question"><option value="report">Full report</option><option value="timeline">What happened?</option><option value="delivery">Did it arrive?</option><option value="cause">What might explain it?</option><option value="witnesses">Did observers agree?</option></select></label></div>
+<div id="claims" aria-live="polite"></div><p id="follow" class="notice"></p>
+<div class="top"><button id="reveal" class="main" aria-expanded="false">Reveal simulation labels</button></div>
+<div id="truth" class="notice warn" hidden></div>
+<details id="proof"><summary>Evidence ID and verification command</summary><pre id="evidence"></pre>
+<p>Verification runs in Python against the signed records. This page displays the saved output. For a fresh run, supply the folder and independently saved checkpoint.</p></details>
+</article>
+</div>
+</section>
+<section id="study" hidden>
+<div class="lead"><div class="kicker">200 two-minute drives &nbsp;/&nbsp; 24,000 windows</div><h1>When does the model earn trust?</h1>
+<p>We trained on 80 drives, calibrated on 40 and evaluated two groups of 40 unseen drives. The second group changes movement, noise and arrival delays together.</p></div>
+<article>
+<div class="flex"><h2>How often can it answer?</h2><label>History<select id="width"><option value="five_seconds">Five seconds</option><option value="one_second">One second</option></select></label>
+<label>Reliability threshold<select id="threshold"></select></label></div>
+<p>80% was fixed before evaluation. Other thresholds are exploratory. A missing current observation always prevents an answer. Both bars use a 0–100% scale.</p>
+<div id="metrics" class="equal" aria-live="polite"></div>
+<div class="notice warn">A narrow error rate can hide many unanswered cases. Check coverage and errors together. Windows from the same drive share information.</div>
+</article>
+<article class="top"><h2>What happens when observers share readings?</h2>
+<p>Each condition reuses the same 400 simulated clips. The diagnostic groups very similar past traces. Three consistent groups are needed for a decision.</p>
+<div id="sources" class="scroll"></div>
+<p>Wrong votes are counts out of 400 clips. With copied readings, the diagnostic avoids mistakes by declining every vote. With a new shared error, it still makes 200 wrong decisions.</p></article>
+<div class="equal">
+<article><h2>External simulated benchmark</h2><p>Recall on two urban VeReMi NextGen validation variants. These are frozen binary detectors, separate from the seven-pattern model.</p><div id="urban" class="scroll"></div>
+<p>Both variants share 29,521 broadcast keys. Receptions are repeated observations. Do not pool them as independent trials.</p></article>
+<article><h2>Can a missing record be restored?</h2><div id="recovery"></div><p id="restore" class="notice"></p><p>The signing service runs in a separate process on the same computer. A trusted checkpoint must remain available outside the evidence folder.</p></article>
+</div>
+<article class="top"><h2>Does the model work on other urban motion?</h2>
+<p id="pairDesc"></p><div class="scroll" id="paired"></div>
+<p>The model sees no difference between the stable and hidden-error readings. It left all 200 pairs unresolved. The source supplies only speed trajectories. Both sensor streams and their fault labels are simulated locally.</p></article>
+<article class="top"><h2>How much evidence did the investigator use?</h2><p id="audit"></p><p id="counts"></p><details><summary>Measured processing cost and signed checkpoint</summary><pre id="benchmark"></pre></details></article>
+</section>
+<section id="task" hidden>
+<div id="attempts">
+<div class="lead"><div class="kicker">Local exercise &nbsp;/&nbsp; Ten cases</div><h1>Can you establish delivery?</h1>
+<p>Classify each trace. A hold request alone cannot establish that a warning was stopped. A receiver timestamp after 1,100 ms is late. An unavailable log leaves delivery unresolved.</p></div>
+<article><div class="flex"><h2 id="step"></h2><span class="pill" id="points"></span></div>
+<div id="prompt"></div><div class="controls" id="options"></div>
+<div aria-live="polite" id="feedback" class="notice" hidden></div>
+<div class="controls"><button id="advance" class="main" disabled>Continue</button><button id="again">Restart exercise</button><button id="export" disabled>Save answers as CSV</button></div>
+<p>Answers stay in memory until you restart or close this page. The optional CSV contains case IDs, choices and correct outcomes. This self-check does not measure independent user performance.</p></article>
+</div>
+</section>
+</main>
+<footer>VerdictTrace &nbsp;·&nbsp; Synthetic vehicle warnings &nbsp;·&nbsp; No connected devices or vehicle commands. The model and observer votes never change the gate decision.<br>
+Run <code>python3 verdicttrace_lab.py --verify-example</code> from the extracted project to check the supplied example.</footer>
+<script id="data" type="application/json">@@LAB@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), text=(id,s)=>{$(id).textContent=s};
+const data=JSON.parse($('data').textContent), rows=data.rows, s=data.summary;
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const field=(id,x)=>{$(id).innerHTML=x};
+const pct=(n,dp=1)=>n===null?'No answers':(100*n).toFixed(dp)+'%';
+const integer=x=>Number(x).toLocaleString('en-US');
+const labels={received:'On time',blocked:'Stopped',unknown:'Unresolved',lost:'Channel loss',late:'Late'};
+const actions={QUARANTINE:'Hold',ALLOW:'Pass',NO_INPUT:'No input'};
+const eventNames={forward:'Forwarded',receive:'Receiver logged a message',gate_stop:'Gate stopped the message',channel_loss:'Channel recorded a loss'};
+const causes={local:'Local drift',external:'External drift',normal:'Stable signal',cadence:'Rate change',shared:'Shared error',dual:'Drift in both',outage:'External outage',unknown:'Unresolved'};
+const modes={separate:'Separate',copy:'Exact copies',near_copy:'Noisy copies',three:'Three copies',correlated:'Correlated',sudden_common:'Sudden shared error',late:'Two late votes'};
+const table=(head,content)=>'<table><thead><tr>'+head.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+content.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function tab(key){
+ for(const [b,id] of [['goCase','case'],['goStudy','study'],['goTask','task']]){
+  $(id).hidden=key!==id;$(b).setAttribute('aria-pressed',String(id===key));
+ }
+}
+$('goCase').onclick=()=>tab('case');$('goStudy').onclick=()=>tab('study');$('goTask').onclick=()=>tab('task');
+function trace(r){
+ let out='<div class="tl"><b>1,040 ms</b><span>Gate request · '+esc(actions[r.gate.action])+'</span></div>';
+ for(const [action,t] of r.trace.events)out+='<div class="tl"><b>'+integer(t)+' ms</b><span>'+esc(eventNames[action])+'</span></div>';
+ if(!r.trace.events.length)out+='<div class="tl"><b>—</b><span>No receiver observation available</span></div>';
+ return out;
+}
+function chart(r){
+ const a=r.views.local,b=r.views.radio,both=a.concat(b),units=r.axis==='brake'?'m/s²':'°/s';
+ text('chartTitle',r.axis==='brake'?'Braking rate · m/s²':'Turn rate · °/s');
+ const values=both.map(p=>p.rate),low=Math.floor(Math.min(0,...values)),high=Math.ceil(Math.max(1,...values));
+ const x=t=>46+424*t/1000,y=v=>16+138*(high-v)/(high-low);
+ let svg='<svg viewBox="0 0 508 188" role="img" aria-label="Observed rates during the final second. The data table below contains every sample.">';
+ for(let i=0;i<=4;i++){
+  const v=low+i*(high-low)/4,py=y(v);
+  svg+='<line x1="46" x2="470" y1="'+py+'" y2="'+py+'" stroke="#d9e4e5"/><text x="37" y="'+(py+4)+'" font-size="12" text-anchor="end" fill="#46606d">'+v.toFixed(1)+'</text>';
+  svg+='<text x="'+x(250*i)+'" y="176" text-anchor="middle" font-size="12" fill="#46606d">'+(i*250)+(i===4?' ms':'')+'</text>';
+ }
+ for(const [seq,color] of [[a,'#056756'],[b,'#b95024']]){
+  if(!seq.length)continue;
+  const points=seq.map(z=>x(z.t)+','+y(z.rate)).join(' ');
+  svg+='<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2.4"/>';
+  for(const z of seq)svg+='<circle cx="'+x(z.t)+'" cy="'+y(z.rate)+'" r="3" fill="'+color+'"/>';
+ }
+ field('plot',svg+'</svg>');
+ text('plotNote',a.length+' local and '+b.length+' external readings available by 1,040 ms. Missing streams have no plotted line.');
+ field('raw',table(['View','Time (ms)','Seen (ms)','Rate ('+units+')'],['local','radio'].flatMap(k=>r.views[k].map(p=>[k==='radio'?'External':'Local',p.t,p.seen,p.rate.toFixed(3)]))));
+}
+function report(r){
+ const q=$('question').value;
+ field('claims',r.note.claims.filter(c=>q==='report'||c.section===q).map(c=>'<div class="claim">'+esc(c.statement)+'<code>['+r.index+'].'+esc(c.path)+' = '+esc(JSON.stringify(c.value))+'</code></div>').join(''));
+ text('follow','Next question · '+r.note.open_question);
+}
+function reveal(show){
+ const r=current();
+ $('truth').hidden=!show;
+ $('reveal').setAttribute('aria-expanded',String(show));
+ text('reveal',show?'Hide simulation labels':'Reveal simulation labels');
+ text('truth',show?'Injected pattern · '+causes[r.truth.pattern]+'. Observer setup · '+modes[r.truth.source_test]+'. '+(r.model.answer==='unknown'?'The model withheld its answer.':r.model.answer===r.truth.pattern?'The model matched the label.':'The model was wrong.'):'');
+}
+function why(r){
+ if(r.gate.action==='QUARANTINE'&&r.outcome==='received')return 'The simulated gate failed to carry out its hold. The receiver observed the message within the allowed time.';
+ return {late:'The receiver saw a message after 1,100 ms. Count it as late delivery.',lost:'The channel reported a loss after forwarding. The gate gets no credit for that loss.',unknown:'The log cannot establish delivery. Leave the outcome unresolved.',received:'The receiver logged an arrival before the deadline.',blocked:'The gate log confirms a stop before the deadline.'}[r.outcome];
+}
+const special=r=>r.gate.action==='QUARANTINE'&&r.outcome==='received';
+let subset=[];
+function current(){return subset[Number($('which').value)]}
+function draw(){
+ const r=current(), m=r.model;
+ text('marker','Window '+r.index+' / '+rows.length+'   ·   '+(r.axis==='brake'?'Braking':'Turning')+'   ·   '+r.second+' s   ·   '+(r.split==='holdout'?'Held-out drive':'Changed motion'));
+ text('headline',special(r)?'The gate said hold. The warning arrived.':{received:'The warning reached the receiver.',blocked:'The gate confirmed a stop.',unknown:'Delivery is still unresolved.',lost:'The channel lost the warning.',late:'The warning arrived too late.'}[r.outcome]);
+ text('intro','Follow the receiver log, inspect the sensor readings and check each statement against its recorded field. The simulation labels stay hidden until you reveal them.');
+ text('action',actions[r.gate.action]);
+ text('reason',({no_report:'No current external report',consistent:'Passed the current checks',manual_review:'Flagged for manual review',corroborated_mismatch:'The two views contradict each other'})[r.gate.reason]);
+ text('outcome',labels[r.outcome]);
+ text('arrival',r.trace.events.length?eventNames[r.trace.events.at(-1)[0]]+' at '+integer(r.trace.events.at(-1)[1])+' ms':'No conclusive receiver log');
+ text('hypothesis',causes[m.answer]);
+ text('confidence',!m.eligible?'Current evidence is missing':m.bin_size<20?'Too few calibration examples':pct(m.confidence)+' estimated reliability in its calibration group');
+ text('recNo','Record '+r.index);
+ field('timeline',trace(r));text('why',why(r));
+ $('why').className='notice'+(special(r)||r.outcome==='unknown'?' warn':'');
+ chart(r);
+ const a=r.counts.members,b=r.counts.sources;
+ field('votes',table(['Observer','Eligible vote','Inferred group'],Object.keys(r.origins).map(k=>[k,k in a.admitted?a.admitted[k]?'Support':'Oppose':'Excluded',r.origins[k]])));
+ text('quorum','By identity · '+a.status+' ('+a.yes+' for, '+a.no+' against). By inferred group · '+b.status+' ('+b.yes+' for, '+b.no+' against). A group is an estimate.');
+ text('evidence','Event '+r.event+'\nSession '+r.session+'\nrecords.json['+r.index+']\n\npython3 verdicttrace_lab.py --ask report --event '+r.event);
+ $('tableDetails').open=false;$('proof').open=false;reveal(false);report(r);
+ $('prev').disabled=$('next').disabled=subset.length<2;
+}
+function select(f,open=false){
+ $('filter').value=f;
+ subset=rows.filter(r=>f==='all'||r.outcome===f||(f==='bypass'&&special(r))||(f==='abstain'&&r.model.answer==='unknown')||(f==='disagree'&&r.counts.members.status!==r.counts.sources.status)||(f==='transfer'&&r.split==='transfer'));
+ $('which').replaceChildren(...subset.map((r,i)=>new Option('#'+r.index+' · '+(r.axis==='brake'?'Braking':'Turning')+' · '+r.second+' s',i)));
+ $('which').value=String(open?subset.findIndex(special):0);draw();
+}
+function step(n){$('which').value=String((Number($('which').value)+n+subset.length)%subset.length);draw()}
+$('filter').onchange=()=>select($('filter').value);$('which').onchange=draw;$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('reset').onclick=()=>{$('question').value='report';select('all',true)};
+$('question').onchange=()=>report(current());$('reveal').onclick=()=>reveal($('truth').hidden);
+function bars(){
+ const w=$('width').value, t=Number($('threshold').value);
+ field('metrics',['holdout','transfer'].map(split=>{
+ const m=s.attribution[split][w],p=m.coverage_curve.find(x=>x.threshold===t);
+ const band=t===.8?'Drive bootstrap interval for error among answers · '+m.group_risk_interval.map(v=>pct(v,2)).join(' to '):'Exploratory threshold · interval omitted';
+ return '<article><h3>'+(split==='holdout'?'Held-out drives':'Changed motion and noise')+'</h3><div class="flex top"><span>Answered '+integer(p.n)+' / '+integer(m.n)+'</span><b>'+pct(p.coverage,2)+'</b></div><div class="bar"><i style="width:'+pct(p.coverage,3)+'"></i></div><div class="flex"><span>Errors among answers · '+p.errors+'</span><b>'+pct(p.risk,2)+'</b></div><div class="bar danger"><i style="width:'+pct(p.risk||0,3)+'"></i></div><p>'+band+'</p><p>Macro F1 if forced to answer every time · '+m.forced_macro_f1.toFixed(3)+'</p></article>';
+ }).join(''));
+}
+function study(){
+ $('threshold').replaceChildren(...s.attribution.holdout.five_seconds.coverage_curve.map(x=>new Option(pct(x.threshold,0),x.threshold)));
+ $('threshold').value='0.8';$('threshold').onchange=bars;$('width').onchange=bars;bars();
+ field('sources',table(['Condition','Flagged','Wrong by ID','Wrong by group','Group abstentions'],Object.keys(modes).map(k=>{
+  const g=s.similarity[k];return [modes[k],g.flagged,g.identity_wrong,g.effective_wrong,g.effective_abstain]
+ })));
+ const u=s.urban.results;
+ field('urban',table(['Model','Braking','Sudden stop'],[['current_only','Current only'],['with_history','History'],['five_seconds','Five seconds'],['both_scenarios','Both scenarios']].map(([k,name])=>[name,pct(u.urban_braking.scores[k].test.recall,2),pct(u.urban_stop.scores[k].test.recall,2)])));
+ const pm=data.pairs.metrics, pp=pm.primary;
+ text('pairDesc',data.pairs.counts.used+' simulated urban speed traces × 7 conditions. The fixed five-second model answered '+pp.n+' of '+integer(pm.n)+' cases ('+pct(pp.coverage,0)+'). It made '+pp.errors+' mistakes among its answers and withheld '+(pm.n-pp.n)+' answers.');
+ field('paired',table(['Injected condition','Correct','Wrong','Unanswered'],Object.entries(pm.selective).map(([k,v])=>[causes[k],v[k],Object.values(v).reduce((a,b)=>a+b,0)-v[k]-v.unknown,v.unknown])));
+ const v=s.recovery,n=s.investigator;
+ field('recovery',table(['Recovery check','Records'],[['Queued at outage',v.queued_without_ack],['Changes detected',v.changes_detected+' / '+v.samples],['Restored from copy',v.recovered+' / '+v.missing.recoverable],['Receipt only, unavailable',v.missing.committed_only],['False alarms on intact files',v.intact_false_alarms]]));
+ text('restore','Restart, retry, corrupted copy and rollback checks passed. A signed receipt alone cannot recreate a deleted payload.');
+ text('audit',integer(n.matched)+' of '+integer(n.citations)+' cited values matched across '+n.events+' windows. All '+n.unresolved_preserved+' unresolved deliveries were preserved. The model offered '+n.hypotheses+' hypotheses, of which '+n.hypothesis_correct+' matched the simulator label.');
+ text('counts','Delivery outcomes · '+Object.entries(s.delivered).map(([k,v])=>labels[k]+' '+v).join('  /  ')+'.');
+ text('benchmark',JSON.stringify({computation:s.profile,core_bytes:s.core_bytes,checkpoint:data.anchor},null,2));
+}
+const taskKeys=['late','unknown','received','blocked','lost','received','lost','blocked','unknown','late'];
+const tasks=taskKeys.map((k,i)=>rows.filter(r=>r.outcome===k&&!special(r))[i<5?0:1]);
+let attempts=[];
+function score(){
+ text('points',attempts.filter(x=>x.correct).length+' / '+attempts.length+' correct');
+}
+function start(){
+ const idx=attempts.length, r=tasks[idx];
+ text('step',r?'Trace '+(idx+1)+' of '+tasks.length:'Exercise complete');
+ $('advance').disabled=true;$('advance').hidden=!r;$('feedback').hidden=true;$('export').disabled=idx===0;
+ $('options').replaceChildren();score();
+ if(!r){
+  text('prompt','You classified all ten traces. Save a local copy of the results or restart for practice.');return;
+ }
+ field('prompt',trace(r));text('advance',idx===tasks.length-1?'Finish':'Continue');
+ for(const [k,name] of Object.entries(labels)){
+  const b=document.createElement('button');b.textContent=name;
+  b.onclick=()=>{
+   if(attempts.length!==idx)return;
+   const correct=k===r.outcome;
+   attempts.push({event:r.event,choice:k,observed:r.outcome,correct});
+   for(const el of $('options').children)el.disabled=true;
+   $('feedback').hidden=false;$('feedback').className='notice'+(correct?'':' warn');
+   text('feedback',(correct?'Correct. ':'Recorded outcome · '+labels[r.outcome]+'. ')+why(r));
+   $('advance').disabled=false;$('export').disabled=false;score();
+  };
+  $('options').appendChild(b);
+ }
+}
+function csv(){return 'event,choice,observed,correct\n'+attempts.map(a=>[a.event,a.choice,a.observed,Number(a.correct)].join(',')).join('\n')+'\n'}
+$('advance').onclick=start;$('again').onclick=()=>{attempts=[];start()};
+$('export').onclick=()=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));
+ link.download='VerdictTrace_Exercise.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+select('all',true);study();start();
+</script>
+</body>
+</html>

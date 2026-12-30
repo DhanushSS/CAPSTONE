@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>VerdictTrace · Checkpoint study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#132e37;font:16px/1.52 system-ui,sans-serif;--deep:#10323b;--a:#00685d;--muted:#50666b;--line:#d8e1de;--warn:#9d4119;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1100px,92%);margin:auto}header{background:var(--deep);color:white;padding:28px 0 30px}
+.brand,.heading,.row,.quick{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.brand,.tag{font-weight:700;letter-spacing:1.65px;text-transform:uppercase;font-size:12px}
+.brand strong{font-size:17px;letter-spacing:0;text-transform:none}.brand{color:#a5e4d3}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,45px);letter-spacing:-.035em;line-height:1.1;margin:19px 0 10px}h2{font-size:21px;letter-spacing:-.022em}h3{font-size:17px}header p{max-width:810px;color:#daebe7}
+p{max-width:86ch}section{background:white;border:1px solid var(--line);border-radius:16px;margin-top:18px;padding:23px}
+button,select,input{font:inherit;accent-color:var(--a)}select,button{border:1px solid #b1c5c0;color:var(--deep);border-radius:8px;background:white;padding:9px 12px;min-height:41px;cursor:pointer}select{display:block;width:100%;font-size:15px;min-width:0;margin-top:6px}label{min-width:0;display:block;font-size:14px;font-weight:650}
+button:hover{background:#e3f4ee}button{font-size:14px;font-weight:600}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67625;outline-offset:3px}
+.grid3,.grid2,.stats{display:grid;gap:20px;grid-template-columns:1fr 1.4fr .8fr}.grid2{grid-template-columns:1fr 1fr;gap:32px}
+.grid3{margin:15px 0}.small,small,td small{color:var(--muted);font-size:14px;line-height:1.55}#notice{font-size:14px;border-left:4px solid #0d7c6d;background:#edf8f3;padding:11px 14px;margin-top:12px}
+#notice.warn{border-color:#bb5620;background:#fff1e5;color:#733909}
+.quick{justify-content:flex-start;margin-top:14px;gap:8px}.quick button{padding:6px 10px;min-height:34px}
+.stats{grid-template-columns:repeat(4,1fr);gap:0;margin:20px 0 10px}
+.stats>div{padding:0 20px;border-left:1px solid var(--line)}.stats>div:first-child{padding-left:0;border-left:0}
+.stats span{display:block;font-size:14px;color:var(--muted)}.stats output{display:block;font-size:clamp(28px,4vw,38px);font-weight:700;color:var(--a);letter-spacing:-.03em;line-height:1.3}
+output.bad{color:var(--warn)}label output{color:var(--a);font-size:16px}
+input{width:100%;margin:8px 0 3px;cursor:pointer}.rule{border:0;border-top:1px solid var(--line);margin:20px 0}
+.chart{padding-top:9px}.bars{display:grid;grid-template-columns:42px 1fr 60px;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.track{height:13px;background:#e8efeb;overflow:hidden;border-radius:3px}.track i{display:block;background:#0d7e70;height:100%}.bars b{text-align:right}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0 10px;font-size:15px}th,td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}th:first-child,td:first-child{text-align:left}tr.active{background:#e4f6ef;font-weight:650}td.error{color:#93390e;font-weight:700}
+.tag{color:var(--a);margin-bottom:4px}.reading{background:#eef5f1;padding:15px 18px;border-radius:10px}.reading h3{margin-bottom:8px}
+details p,details h3{margin-top:12px}summary{font-weight:650;font-size:18px;cursor:pointer}footer{font-size:13px;color:var(--muted);padding:22px 0 36px}noscript{padding:20px;display:block}
+@media(max-width:750px){section{padding:16px}.grid3,.grid2{grid-template-columns:1fr;gap:14px}.stats{grid-template-columns:1fr 1fr;row-gap:18px}.stats>div{padding:0 9px}.stats>div:nth-child(odd){padding-left:0;border:none}.stats span,.stats small{font-size:13px}header{padding:22px 0}.brand{font-size:10px}.brand strong{font-size:16px}th,td{font-size:13px;padding:9px 6px}th:first-child,td:first-child{min-width:105px}}
+@media print{header{background:white;color:var(--deep)}header p,.brand{color:var(--deep)}body{background:white}button,input{display:none}section,.grid2,table{break-inside:avoid}section{border:0;padding:10px 0}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><strong>VerdictTrace</strong><span>Checkpoint study &nbsp; / &nbsp; 30 Dec 2026</span></div>
+<h1>Was this speed reading wrong?</h1>
+<p>Both speed channels can follow the wrong car. Compare the earlier review, which uses nearby events, with a check that tests both speeds at one instant against the target’s recorded movement.</p>
+</div></header>
+<noscript>Turn on JavaScript for the offline viewer or use the tables in the ZIP.</noscript>
+<main>
+<section>
+<div class="heading"><h2>Explore the benchmark</h2><button id="reset">Reset</button></div>
+<div class="grid3">
+<label>Drive set<select id="batch"><option value="standard">SUMO · 300 drives</option><option value="stop_start">Stop and start · 200 drives</option></select></label>
+<label>Condition<select id="case"></select></label>
+<label>Radio link<select id="link"><option value="busy">Congested</option><option value="clear">Clear</option></select></label>
+</div>
+<div class="quick"><span class="small">Try a stress test</span><button data-id="track_drift">Track drift</button><button data-id="near_coupled">Wrong car</button><button data-id="step">Offset changes</button><button data-id="coherent_both">Shared drift</button></div>
+<div id="notice" role="status"></div>
+</section>
+<section>
+<div class="heading"><h2>Checkpoint check with a fixed offset</h2><span class="small" id="context"></span></div>
+<div class="stats" aria-live="polite">
+<div><span>Correct additions</span><output id="correct"></output><small id="outof"></small></div>
+<div><span>Wrong additions</span><output id="errors"></output><small id="earlier"></small></div>
+<div><span>Overall coverage</span><output id="cover"></output><small id="unanswered"></small></div>
+<div><span>Extra wait</span><output id="wait"></output><small>Median for additions</small></div>
+</div>
+<hr class="rule">
+<div class="grid2">
+<div><h3>Correct additions</h3><p class="small">Each bar uses the same unresolved shared faults.</p><div class="chart" id="bars"></div></div>
+<div class="reading"><h3>What changed</h3><p id="cross" class="small"></p><p id="ci" class="small" style="margin-top:10px"></p></div>
+</div>
+</section>
+<section>
+<div class="tag">Same checkpoints</div><h2>Compare the evidence used</h2>
+<p class="small">Correct and wrong additions are new diagnoses after both earlier stages declined. Total errors include prior decisions. The last five rules use the simulated acquisition times and known target lane.</p>
+<div class="tablewrap" role="region" aria-label="Decision results" tabindex="0">
+<table><thead><tr><th>Decision rule</th><th>Correct</th><th>Wrong</th><th>All answers</th><th>All errors</th><th>Coverage</th></tr></thead><tbody id="methods"></tbody></table></div>
+<details><summary>What does each rule assume?</summary>
+<p>The original vote uses eight observations. The guard asks for stronger evidence. The earlier two-sided review looks up to five seconds before and after the checkpoint and needs sufficient separation between faults.</p>
+<p>All new checks use the target lane centre. The unknown-time rule allows ages from zero to three ticks. The bounded rule uses the acquisition times and allows the reference error to change every tick. Neither of these two uses longitudinal displacement.</p>
+<p>The fixed-offset rules estimate a common extra speed error from the reference positions and speeds within each five-second reporting block. The prefix uses only reports already available at the checkpoint. The whole block adds up to four seconds of waiting. The veto variant also declines when a second track directly contradicts a reference position. The last rule allows a missing radio packet, which relies on stronger assumptions about the source of a local error.</p>
+<p>These checks can only name a shared fault when the model excludes other causes. A partial record can leave more than one explanation. All conclusions concern simulations.</p>
+</details>
+</section>
+<section>
+<div class="tag">Exploratory replay · selected drive set and radio link</div>
+<h2>What if a packet arrived late?</h2>
+<p class="small">These comparisons use two specific offset distributions, independent of the condition selector above. The later review accepts a packet only when it matches the original sampling tick and arrives within one second of the standard deadline.</p>
+<div class="tablewrap" role="region" aria-label="Radio controls" tabindex="0"><table>
+<thead><tr><th>Offset distribution</th><th>100 ms</th><th>Allow late packet</th><th>Late + 3 values</th></tr></thead><tbody id="radio"></tbody></table></div>
+<p id="late" class="small"></p><p class="small" style="margin-top:8px">Entries show correct / wrong additions. The three-value rule allows only −1, 0 or +1 m/s. It can fail when a fixed offset falls between these values.</p>
+</section>
+<section>
+<div class="tag">Separate timing test · 100 earlier drives</div>
+<h2>Can the rule distinguish a short fault from a healthy gap?</h2>
+<p class="small">Each row has 1,000 paired checks. The reference bias was forced to ±1 m/s. Both primary readings were available. These trials bypass the earlier classifier and journal. The selectors above do not change them.</p>
+<div class="tablewrap" role="region" aria-label="Timing experiment" tabindex="0"><table>
+<thead><tr><th>Situation</th><th>Count type</th><th>Two sides</th><th>Bounded</th><th>Fixed offset</th></tr></thead><tbody id="timing"></tbody></table></div>
+</section>
+<section>
+<div class="tag">Follow-up · changes within a block</div>
+<h2>What if the reference error changes?</h2>
+<p class="small">If there is at most one change, at least one half extending from the checkpoint has a constant offset. We keep every speed that either half could support. A shorter side without data cannot rule out a valid speed.</p>
+<div class="tablewrap" role="region" aria-label="Reference changes" tabindex="0"><table>
+<thead><tr><th>Test</th><th>Bounded</th><th>Fixed offset</th><th>Allow one change</th></tr></thead><tbody id="step"></tbody></table></div>
+<p class="small">Entries show correct / wrong additions. The first row rechecks the 300 standard drives under congestion. The others isolate the speed stage on 100 new stop-and-start drives, with 12,000 healthy and 12,000 shared cases per row. Two changes exceed the new rule’s assumptions.</p>
+</section>
+</main>
+<footer>VerdictTrace &nbsp; / &nbsp; Simulation only · No network access required. Each drive is reused across conditions. The new simulation log includes a lane coordinate and an acquisition time. No claims of road performance.</footer>
+<script>
+'use strict';
+const DB=__DB__;
+const $=id=>document.getElementById(id),f=x=>Number(x).toLocaleString('en-US'),pct=x=>x.toFixed(2)+'%',write=(id,x)=>$(id).textContent=x;
+const cases={
+block_glitch:['Occasional five-second offsets','Each block has a 1% chance of a ±1 m/s offset in reference speed. This is the prespecified condition.'],
+all_bias:['Offset in every block','Every five-second block receives an extra +1 or −1 m/s offset.'],
+track_drift:['Previous position track drifts','The separate track used in the old motion check drifts by +2 m/s. The new fixed-offset method uses independent packet positions, so it does not rely on the drifting track.'],
+near_coupled:['Track and reference follow wrong car','Both follow the wrong vehicle during selected nearby encounters. The known lane position excludes these packets when the geometry is valid.'],
+split:['Speed and position from different cars','The packet’s position can be correct even when the speed belongs to another car. This breaks the pairing assumption.',1],
+continuous:['New offset at every tick','Offsets vary within ±1 m/s. The fixed-offset model may reject entire blocks. The bounded rule allows this variation.',1],
+step:['Offset changes at midpoint','The offset changes from +0.4 to −0.4 m/s halfway through every block. See the one-change follow-up below.',1],
+time_error:['Wrong acquisition times','The log substitutes report times for true acquisition times. Exact-time checks can fail.',1],
+ref_drift:['Reference position drifts','The reference position drifts by +2 m/s. A separate intact track can veto incompatible records.',1],
+both_drift:['Both positions drift','Both position records drift by +2 m/s. Cross-checking identical errors cannot establish reliability.',1],
+coherent:['Reference speed and position drift','The reference speed is high by 1 m/s and its positions drift at the same rate. An intact separate track can veto this case.',1],
+coherent_both:['Both positions and speed agree wrongly','Both positions drift by +1 m/s. The reference speed is also high by 1 m/s. These records can agree perfectly while describing the wrong motion.',1]
+};
+const methods={earlier:'Earlier stages only',nominal:'Original vote',guard:'Stricter guard',two_sides:'Earlier two-sided review',untimed:'Unknown sample age',bounded:'Bounded error',prefix:'Fixed offset · prefix',calibrated:'Fixed offset · full block',veto:'Full block + track veto',optional_radio:'Radio optional'};
+function row(id,vals,focus=false,errors=[]){
+ const tr=$(id).insertRow();
+ if(focus)tr.className='active';
+ vals.forEach((v,i)=>{const c=tr.insertCell();c.textContent=v;if(errors.includes(i))c.className='error'});
+}
+function show(){
+ const b=$('batch').value,k=$('case').value,l=$('link').value,data=DB[b],d=data.comparisons[k+'/'+l],m=d.methods,c=m.calibrated;
+ write('notice',cases[k][1]);$('notice').className=cases[k][2]?'warn':'';
+ write('context',f(d.n)+' checkpoints · '+f(d.eligible)+' open after journal');
+ write('correct',f(c.correct));write('outof','Of '+f(d.shared)+' shared faults');
+ write('errors',f(c.wrong));$('errors').className=c.wrong?'bad':'';
+ write('earlier',f(m.earlier.all_errors)+' prior errors');
+ write('cover',pct(c.coverage));write('unanswered',f(c.withheld)+' unanswered');
+ write('wait',d.median_wait===null?'—':d.median_wait.toFixed(1)+' s');
+ $('bars').replaceChildren();
+ for(const [id,label] of [['guard','Guard'],['two_sides','Two sides'],['bounded','Bounded'],['calibrated','Fixed offset']]){
+  const e=m[id],line=document.createElement('div');line.className='bars';line.style.gridTemplateColumns='90px 1fr 52px';
+  line.innerHTML='<span>'+label+'</span><div class="track"><i style="width:'+e.shared_pct+'%"></i></div><b>'+f(e.correct)+'</b>';$('bars').appendChild(line);
+ }
+ const cr=d.crossovers.two_sides;
+ write('cross','Compared with the earlier two-sided review, the fixed-offset rule added '+f(cr.gained)+' correct diagnoses and lost '+f(cr.lost)+'. It made '+f(c.wrong)+' wrong additions, compared with '+f(m.two_sides.wrong)+' before.');
+ write('ci',d.paired?'The net difference in correct calls was '+f(cr.net)+'. The 95% interval from 5,000 whole-drive resamples was '+f(Math.round(d.paired.two_sides.low))+' to '+f(Math.round(d.paired.two_sides.high))+'.':'The fixed-offset reference passed its internal checks at '+f(d.reference_states.ok||0)+' of '+f(d.eligible)+' open checkpoints. Passing those checks cannot establish that the input is accurate.');
+ $('methods').replaceChildren();
+ for(const [id,label] of Object.entries(methods)){
+  const e=m[id];row('methods',[label,f(e.correct),f(e.wrong),f(e.answers),f(e.all_errors),pct(e.coverage)],id==='calibrated',e.wrong?[2]:[]);
+ }
+ $('radio').replaceChildren();
+ for(const [id,label] of [['standard_offsets','Occasional ±1 m/s'],['uniform_offsets','Uniform fixed offsets']]){
+  const y=data.extra[id+'/'+l];
+  row('radio',[label,...['planned','wait_radio','grid_wait'].map(q=>f(y[q+'_correct'])+' / '+f(y[q+'_wrong']))],false,y.grid_wait_wrong?[3]:[]);
+ }
+ const y=data.extra['standard_offsets/'+l];
+ write('late','Allowing late packets recovered '+f(y.extra_calls||0)+' more correct answers under the occasional offsets. '+f(y.past_block||0)+' arrived after the reference block’s normal review deadline.');
+}
+function init(){
+ $('batch').value='standard';$('link').value='busy';$('case').value='block_glitch';show();
+}
+for(const [k,v] of Object.entries(cases))$('case').add(new Option(v[0],k));
+for(const k of ['batch','case','link'])$(k).onchange=show;
+$('reset').onclick=init;
+document.querySelectorAll('[data-id]').forEach(q=>q.onclick=()=>{$('case').value=q.dataset.id;show()});
+for(const d of DB.timing){
+ const k=d.condition;
+ const label=k==='continuous'?'Continuous fault':k==='one_tick_fault'?'100 ms fault':(Number(k.slice(4))/10).toFixed(1)+' s healthy gap';
+ row('timing',[label,d.kind==='wrong'?'Errors':'Correct',f(d.two_sides),f(d.bounded),f(d.calibrated)],k==='one_tick_fault',d.kind==='wrong'&&Number(d.two_sides)?[2]:[]);
+}
+for(const [id,label] of [['standard_step','Standard · midpoint step'],['constant','New · constant'],['random_step','New · random change'],['middle_step','New · midpoint step'],['two_changes','New · two changes']]){
+ const y=DB.changes[id];
+ row('step',[label,...['bounded','calibrated','one_change'].map(q=>f(y[q+'_correct'])+' / '+f(y[q+'_wrong']))],id==='standard_step',[...(y.calibrated_wrong?[2]:[]),...(y.one_change_wrong?[3]:[])]);
+}
+init();
+</script></body></html>

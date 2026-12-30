@@ -1,0 +1,4470 @@
+{
+  "overlap": {
+    "age_300/busy/express": {
+      "both": {
+        "n": 1273,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 3268,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 400,
+        "new_wrong": 0,
+        "previous_wrong": 37
+      }
+    },
+    "age_300/busy/pooled": {
+      "both": {
+        "n": 2403,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 6630,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 869,
+        "new_wrong": 0,
+        "previous_wrong": 282
+      }
+    },
+    "age_300/busy/signals": {
+      "both": {
+        "n": 1130,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 3362,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 469,
+        "new_wrong": 0,
+        "previous_wrong": 245
+      }
+    },
+    "age_300/clear/express": {
+      "both": {
+        "n": 1452,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 2616,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 268,
+        "new_wrong": 0,
+        "previous_wrong": 38
+      }
+    },
+    "age_300/clear/pooled": {
+      "both": {
+        "n": 2691,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 5332,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 669,
+        "new_wrong": 0,
+        "previous_wrong": 288
+      }
+    },
+    "age_300/clear/signals": {
+      "both": {
+        "n": 1239,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 2716,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 401,
+        "new_wrong": 0,
+        "previous_wrong": 250
+      }
+    },
+    "clean/busy/express": {
+      "both": {
+        "n": 1273,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 3303,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 365,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "clean/busy/pooled": {
+      "both": {
+        "n": 2408,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 6900,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 594,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "clean/busy/signals": {
+      "both": {
+        "n": 1135,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 3597,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 229,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "clean/clear/express": {
+      "both": {
+        "n": 1453,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 2652,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 231,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "clean/clear/pooled": {
+      "both": {
+        "n": 2700,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 5608,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 384,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "clean/clear/signals": {
+      "both": {
+        "n": 1247,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 2956,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 153,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "mixed/busy/express": {
+      "both": {
+        "n": 1207,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 3361,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 373,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "mixed/busy/pooled": {
+      "both": {
+        "n": 2275,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 7017,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 610,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "mixed/busy/signals": {
+      "both": {
+        "n": 1068,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 3656,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 237,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "mixed/clear/express": {
+      "both": {
+        "n": 1381,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 2706,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 249,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      }
+    },
+    "mixed/clear/pooled": {
+      "both": {
+        "n": 2559,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 5720,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 413,
+        "new_wrong": 0,
+        "previous_wrong": 1
+      }
+    },
+    "mixed/clear/signals": {
+      "both": {
+        "n": 1178,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "neither": {
+        "n": 3014,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 164,
+        "new_wrong": 0,
+        "previous_wrong": 1
+      }
+    },
+    "persistent/busy/express": {
+      "both": {
+        "n": 1229,
+        "new_wrong": 14,
+        "previous_wrong": 14
+      },
+      "neither": {
+        "n": 3332,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 380,
+        "new_wrong": 0,
+        "previous_wrong": 15
+      }
+    },
+    "persistent/busy/pooled": {
+      "both": {
+        "n": 2311,
+        "new_wrong": 20,
+        "previous_wrong": 20
+      },
+      "neither": {
+        "n": 6970,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 621,
+        "new_wrong": 0,
+        "previous_wrong": 26
+      }
+    },
+    "persistent/busy/signals": {
+      "both": {
+        "n": 1082,
+        "new_wrong": 6,
+        "previous_wrong": 6
+      },
+      "neither": {
+        "n": 3638,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 241,
+        "new_wrong": 0,
+        "previous_wrong": 11
+      }
+    },
+    "persistent/clear/express": {
+      "both": {
+        "n": 1419,
+        "new_wrong": 24,
+        "previous_wrong": 24
+      },
+      "neither": {
+        "n": 2678,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 239,
+        "new_wrong": 0,
+        "previous_wrong": 8
+      }
+    },
+    "persistent/clear/pooled": {
+      "both": {
+        "n": 2617,
+        "new_wrong": 34,
+        "previous_wrong": 34
+      },
+      "neither": {
+        "n": 5677,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 398,
+        "new_wrong": 0,
+        "previous_wrong": 13
+      }
+    },
+    "persistent/clear/signals": {
+      "both": {
+        "n": 1198,
+        "new_wrong": 10,
+        "previous_wrong": 10
+      },
+      "neither": {
+        "n": 2999,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "new_only": {
+        "n": 0,
+        "new_wrong": 0,
+        "previous_wrong": 0
+      },
+      "previous_only": {
+        "n": 159,
+        "new_wrong": 0,
+        "previous_wrong": 5
+      }
+    }
+  },
+  "tables": {
+    "age_300/busy/express": {
+      "last_three": {
+        "added": {
+          "answers": 1304,
+          "correct": 1294,
+          "error_rate": 0.007668712,
+          "errors": 10
+        },
+        "answers": 3563,
+        "correct": 3553,
+        "coverage": 0.494861111,
+        "error_rate": 0.002806624,
+        "errors": 10,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 404,
+          "correct": 394,
+          "error_rate": 0.024752475,
+          "errors": 10
+        },
+        "unanswered": 3637
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3159,
+        "correct": 3159,
+        "coverage": 0.43875,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4041
+      },
+      "previous": {
+        "added": {
+          "answers": 1610,
+          "correct": 1482,
+          "error_rate": 0.079503106,
+          "errors": 128
+        },
+        "answers": 3869,
+        "correct": 3741,
+        "coverage": 0.537361111,
+        "error_rate": 0.033083484,
+        "errors": 128,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 710,
+          "correct": 582,
+          "error_rate": 0.18028169,
+          "errors": 128
+        },
+        "unanswered": 3331
+      },
+      "proposed": {
+        "added": {
+          "answers": 1673,
+          "correct": 1636,
+          "error_rate": 0.022115959,
+          "errors": 37
+        },
+        "answers": 3932,
+        "correct": 3895,
+        "coverage": 0.546111111,
+        "error_rate": 0.009409969,
+        "errors": 37,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 773,
+          "correct": 736,
+          "error_rate": 0.047865459,
+          "errors": 37
+        },
+        "unanswered": 3268
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2259,
+        "correct": 2259,
+        "coverage": 0.31375,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4941
+      },
+      "wide": {
+        "added": {
+          "answers": 1273,
+          "correct": 1273,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3532,
+        "correct": 3532,
+        "coverage": 0.490555556,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 373,
+          "correct": 373,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3668
+      }
+    },
+    "age_300/busy/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2523,
+          "correct": 2434,
+          "error_rate": 0.035275466,
+          "errors": 89
+        },
+        "answers": 7021,
+        "correct": 6932,
+        "coverage": 0.487569444,
+        "error_rate": 0.012676257,
+        "errors": 89,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 723,
+          "correct": 634,
+          "error_rate": 0.123098202,
+          "errors": 89
+        },
+        "unanswered": 7379
+      },
+      "log_only": {
+        "added": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6298,
+        "correct": 6298,
+        "coverage": 0.437361111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8102
+      },
+      "previous": {
+        "added": {
+          "answers": 3154,
+          "correct": 2763,
+          "error_rate": 0.123969562,
+          "errors": 391
+        },
+        "answers": 7652,
+        "correct": 7261,
+        "coverage": 0.531388889,
+        "error_rate": 0.051097752,
+        "errors": 391,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1354,
+          "correct": 963,
+          "error_rate": 0.288774003,
+          "errors": 391
+        },
+        "unanswered": 6748
+      },
+      "proposed": {
+        "added": {
+          "answers": 3272,
+          "correct": 2990,
+          "error_rate": 0.086185819,
+          "errors": 282
+        },
+        "answers": 7770,
+        "correct": 7488,
+        "coverage": 0.539583333,
+        "error_rate": 0.036293436,
+        "errors": 282,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1472,
+          "correct": 1190,
+          "error_rate": 0.191576087,
+          "errors": 282
+        },
+        "unanswered": 6630
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 4498,
+        "correct": 4498,
+        "coverage": 0.312361111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 9902
+      },
+      "wide": {
+        "added": {
+          "answers": 2403,
+          "correct": 2403,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6901,
+        "correct": 6901,
+        "coverage": 0.479236111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 603,
+          "correct": 603,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 7499
+      }
+    },
+    "age_300/busy/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1219,
+          "correct": 1140,
+          "error_rate": 0.064807219,
+          "errors": 79
+        },
+        "answers": 3458,
+        "correct": 3379,
+        "coverage": 0.480277778,
+        "error_rate": 0.022845575,
+        "errors": 79,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 319,
+          "correct": 240,
+          "error_rate": 0.247648903,
+          "errors": 79
+        },
+        "unanswered": 3742
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3139,
+        "correct": 3139,
+        "coverage": 0.435972222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4061
+      },
+      "previous": {
+        "added": {
+          "answers": 1544,
+          "correct": 1281,
+          "error_rate": 0.170336788,
+          "errors": 263
+        },
+        "answers": 3783,
+        "correct": 3520,
+        "coverage": 0.525416667,
+        "error_rate": 0.069521544,
+        "errors": 263,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 644,
+          "correct": 381,
+          "error_rate": 0.408385093,
+          "errors": 263
+        },
+        "unanswered": 3417
+      },
+      "proposed": {
+        "added": {
+          "answers": 1599,
+          "correct": 1354,
+          "error_rate": 0.153220763,
+          "errors": 245
+        },
+        "answers": 3838,
+        "correct": 3593,
+        "coverage": 0.533055556,
+        "error_rate": 0.063835331,
+        "errors": 245,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 699,
+          "correct": 454,
+          "error_rate": 0.350500715,
+          "errors": 245
+        },
+        "unanswered": 3362
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2239,
+        "correct": 2239,
+        "coverage": 0.310972222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4961
+      },
+      "wide": {
+        "added": {
+          "answers": 1130,
+          "correct": 1130,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3369,
+        "correct": 3369,
+        "coverage": 0.467916667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 230,
+          "correct": 230,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3831
+      }
+    },
+    "age_300/clear/express": {
+      "last_three": {
+        "added": {
+          "answers": 1471,
+          "correct": 1458,
+          "error_rate": 0.008837525,
+          "errors": 13
+        },
+        "answers": 4335,
+        "correct": 4322,
+        "coverage": 0.602083333,
+        "error_rate": 0.002998847,
+        "errors": 13,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 571,
+          "correct": 558,
+          "error_rate": 0.022767075,
+          "errors": 13
+        },
+        "unanswered": 2865
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3764,
+        "correct": 3764,
+        "coverage": 0.522777778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3436
+      },
+      "previous": {
+        "added": {
+          "answers": 1789,
+          "correct": 1629,
+          "error_rate": 0.089435439,
+          "errors": 160
+        },
+        "answers": 4653,
+        "correct": 4493,
+        "coverage": 0.64625,
+        "error_rate": 0.034386417,
+        "errors": 160,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 889,
+          "correct": 729,
+          "error_rate": 0.179977503,
+          "errors": 160
+        },
+        "unanswered": 2547
+      },
+      "proposed": {
+        "added": {
+          "answers": 1720,
+          "correct": 1682,
+          "error_rate": 0.022093023,
+          "errors": 38
+        },
+        "answers": 4584,
+        "correct": 4546,
+        "coverage": 0.636666667,
+        "error_rate": 0.008289703,
+        "errors": 38,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 820,
+          "correct": 782,
+          "error_rate": 0.046341463,
+          "errors": 38
+        },
+        "unanswered": 2616
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2864,
+        "correct": 2864,
+        "coverage": 0.397777778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4336
+      },
+      "wide": {
+        "added": {
+          "answers": 1452,
+          "correct": 1452,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4316,
+        "correct": 4316,
+        "coverage": 0.599444444,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 552,
+          "correct": 552,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2884
+      }
+    },
+    "age_300/clear/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2827,
+          "correct": 2698,
+          "error_rate": 0.045631411,
+          "errors": 129
+        },
+        "answers": 8535,
+        "correct": 8406,
+        "coverage": 0.592708333,
+        "error_rate": 0.015114236,
+        "errors": 129,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1027,
+          "correct": 898,
+          "error_rate": 0.125608569,
+          "errors": 129
+        },
+        "unanswered": 5865
+      },
+      "log_only": {
+        "added": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 7508,
+        "correct": 7508,
+        "coverage": 0.521388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 6892
+      },
+      "previous": {
+        "added": {
+          "answers": 3498,
+          "correct": 3006,
+          "error_rate": 0.140651801,
+          "errors": 492
+        },
+        "answers": 9206,
+        "correct": 8714,
+        "coverage": 0.639305556,
+        "error_rate": 0.053443406,
+        "errors": 492,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1698,
+          "correct": 1206,
+          "error_rate": 0.28975265,
+          "errors": 492
+        },
+        "unanswered": 5194
+      },
+      "proposed": {
+        "added": {
+          "answers": 3360,
+          "correct": 3072,
+          "error_rate": 0.085714286,
+          "errors": 288
+        },
+        "answers": 9068,
+        "correct": 8780,
+        "coverage": 0.629722222,
+        "error_rate": 0.031760035,
+        "errors": 288,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1560,
+          "correct": 1272,
+          "error_rate": 0.184615385,
+          "errors": 288
+        },
+        "unanswered": 5332
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 5708,
+        "correct": 5708,
+        "coverage": 0.396388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8692
+      },
+      "wide": {
+        "added": {
+          "answers": 2691,
+          "correct": 2691,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 8399,
+        "correct": 8399,
+        "coverage": 0.583263889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 891,
+          "correct": 891,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 6001
+      }
+    },
+    "age_300/clear/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1356,
+          "correct": 1240,
+          "error_rate": 0.085545723,
+          "errors": 116
+        },
+        "answers": 4200,
+        "correct": 4084,
+        "coverage": 0.583333333,
+        "error_rate": 0.027619048,
+        "errors": 116,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 456,
+          "correct": 340,
+          "error_rate": 0.254385965,
+          "errors": 116
+        },
+        "unanswered": 3000
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3744,
+        "correct": 3744,
+        "coverage": 0.52,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3456
+      },
+      "previous": {
+        "added": {
+          "answers": 1709,
+          "correct": 1377,
+          "error_rate": 0.194265652,
+          "errors": 332
+        },
+        "answers": 4553,
+        "correct": 4221,
+        "coverage": 0.632361111,
+        "error_rate": 0.072918955,
+        "errors": 332,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 809,
+          "correct": 477,
+          "error_rate": 0.410383189,
+          "errors": 332
+        },
+        "unanswered": 2647
+      },
+      "proposed": {
+        "added": {
+          "answers": 1640,
+          "correct": 1390,
+          "error_rate": 0.152439024,
+          "errors": 250
+        },
+        "answers": 4484,
+        "correct": 4234,
+        "coverage": 0.622777778,
+        "error_rate": 0.055753791,
+        "errors": 250,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 740,
+          "correct": 490,
+          "error_rate": 0.337837838,
+          "errors": 250
+        },
+        "unanswered": 2716
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2844,
+        "correct": 2844,
+        "coverage": 0.395,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4356
+      },
+      "wide": {
+        "added": {
+          "answers": 1239,
+          "correct": 1239,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4083,
+        "correct": 4083,
+        "coverage": 0.567083333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 339,
+          "correct": 339,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3117
+      }
+    },
+    "clean/busy/express": {
+      "last_three": {
+        "added": {
+          "answers": 1294,
+          "correct": 1294,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3553,
+        "correct": 3553,
+        "coverage": 0.493472222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 394,
+          "correct": 394,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3647
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3159,
+        "correct": 3159,
+        "coverage": 0.43875,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4041
+      },
+      "previous": {
+        "added": {
+          "answers": 1483,
+          "correct": 1483,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3742,
+        "correct": 3742,
+        "coverage": 0.519722222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 583,
+          "correct": 583,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3458
+      },
+      "proposed": {
+        "added": {
+          "answers": 1638,
+          "correct": 1638,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3897,
+        "correct": 3897,
+        "coverage": 0.54125,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 738,
+          "correct": 738,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3303
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2259,
+        "correct": 2259,
+        "coverage": 0.31375,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4941
+      },
+      "wide": {
+        "added": {
+          "answers": 1273,
+          "correct": 1273,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3532,
+        "correct": 3532,
+        "coverage": 0.490555556,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 373,
+          "correct": 373,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3668
+      }
+    },
+    "clean/busy/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2440,
+          "correct": 2440,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6938,
+        "correct": 6938,
+        "coverage": 0.481805556,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 640,
+          "correct": 640,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 7462
+      },
+      "log_only": {
+        "added": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6298,
+        "correct": 6298,
+        "coverage": 0.437361111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8102
+      },
+      "previous": {
+        "added": {
+          "answers": 2762,
+          "correct": 2762,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 7260,
+        "correct": 7260,
+        "coverage": 0.504166667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 962,
+          "correct": 962,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 7140
+      },
+      "proposed": {
+        "added": {
+          "answers": 3002,
+          "correct": 3002,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 7500,
+        "correct": 7500,
+        "coverage": 0.520833333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1202,
+          "correct": 1202,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 6900
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 4498,
+        "correct": 4498,
+        "coverage": 0.312361111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 9902
+      },
+      "wide": {
+        "added": {
+          "answers": 2408,
+          "correct": 2408,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6906,
+        "correct": 6906,
+        "coverage": 0.479583333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 608,
+          "correct": 608,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 7494
+      }
+    },
+    "clean/busy/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1146,
+          "correct": 1146,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3385,
+        "correct": 3385,
+        "coverage": 0.470138889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 246,
+          "correct": 246,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3815
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3139,
+        "correct": 3139,
+        "coverage": 0.435972222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4061
+      },
+      "previous": {
+        "added": {
+          "answers": 1279,
+          "correct": 1279,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3518,
+        "correct": 3518,
+        "coverage": 0.488611111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 379,
+          "correct": 379,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3682
+      },
+      "proposed": {
+        "added": {
+          "answers": 1364,
+          "correct": 1364,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3603,
+        "correct": 3603,
+        "coverage": 0.500416667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 464,
+          "correct": 464,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3597
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2239,
+        "correct": 2239,
+        "coverage": 0.310972222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4961
+      },
+      "wide": {
+        "added": {
+          "answers": 1135,
+          "correct": 1135,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3374,
+        "correct": 3374,
+        "coverage": 0.468611111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 235,
+          "correct": 235,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3826
+      }
+    },
+    "clean/clear/express": {
+      "last_three": {
+        "added": {
+          "answers": 1458,
+          "correct": 1458,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4322,
+        "correct": 4322,
+        "coverage": 0.600277778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 558,
+          "correct": 558,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2878
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3764,
+        "correct": 3764,
+        "coverage": 0.522777778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3436
+      },
+      "previous": {
+        "added": {
+          "answers": 1630,
+          "correct": 1630,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4494,
+        "correct": 4494,
+        "coverage": 0.624166667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 730,
+          "correct": 730,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2706
+      },
+      "proposed": {
+        "added": {
+          "answers": 1684,
+          "correct": 1684,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4548,
+        "correct": 4548,
+        "coverage": 0.631666667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 784,
+          "correct": 784,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2652
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2864,
+        "correct": 2864,
+        "coverage": 0.397777778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4336
+      },
+      "wide": {
+        "added": {
+          "answers": 1453,
+          "correct": 1453,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4317,
+        "correct": 4317,
+        "coverage": 0.599583333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 553,
+          "correct": 553,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2883
+      }
+    },
+    "clean/clear/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2705,
+          "correct": 2705,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 8413,
+        "correct": 8413,
+        "coverage": 0.584236111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 905,
+          "correct": 905,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 5987
+      },
+      "log_only": {
+        "added": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 7508,
+        "correct": 7508,
+        "coverage": 0.521388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 6892
+      },
+      "previous": {
+        "added": {
+          "answers": 3008,
+          "correct": 3008,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 8716,
+        "correct": 8716,
+        "coverage": 0.605277778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1208,
+          "correct": 1208,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 5684
+      },
+      "proposed": {
+        "added": {
+          "answers": 3084,
+          "correct": 3084,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 8792,
+        "correct": 8792,
+        "coverage": 0.610555556,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1284,
+          "correct": 1284,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 5608
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 5708,
+        "correct": 5708,
+        "coverage": 0.396388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8692
+      },
+      "wide": {
+        "added": {
+          "answers": 2700,
+          "correct": 2700,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 8408,
+        "correct": 8408,
+        "coverage": 0.583888889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1800,
+          "correct": 1800,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 5992
+      }
+    },
+    "clean/clear/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1247,
+          "correct": 1247,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4091,
+        "correct": 4091,
+        "coverage": 0.568194444,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 347,
+          "correct": 347,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3109
+      },
+      "log_only": {
+        "added": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3744,
+        "correct": 3744,
+        "coverage": 0.52,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3456
+      },
+      "previous": {
+        "added": {
+          "answers": 1378,
+          "correct": 1378,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4222,
+        "correct": 4222,
+        "coverage": 0.586388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 478,
+          "correct": 478,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2978
+      },
+      "proposed": {
+        "added": {
+          "answers": 1400,
+          "correct": 1400,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4244,
+        "correct": 4244,
+        "coverage": 0.589444444,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 500,
+          "correct": 500,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2956
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2844,
+        "correct": 2844,
+        "coverage": 0.395,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4356
+      },
+      "wide": {
+        "added": {
+          "answers": 1247,
+          "correct": 1247,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4091,
+        "correct": 4091,
+        "coverage": 0.568194444,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 900,
+          "correct": 900,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 347,
+          "correct": 347,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3109
+      }
+    },
+    "mixed/busy/express": {
+      "last_three": {
+        "added": {
+          "answers": 1227,
+          "correct": 1227,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3486,
+        "correct": 3486,
+        "coverage": 0.484166667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 380,
+          "correct": 380,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3714
+      },
+      "log_only": {
+        "added": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3106,
+        "correct": 3106,
+        "coverage": 0.431388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4094
+      },
+      "previous": {
+        "added": {
+          "answers": 1078,
+          "correct": 1065,
+          "error_rate": 0.012059369,
+          "errors": 13
+        },
+        "answers": 3337,
+        "correct": 3324,
+        "coverage": 0.463472222,
+        "error_rate": 0.003895715,
+        "errors": 13,
+        "n": 7200,
+        "outage": {
+          "answers": 489,
+          "correct": 489,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 589,
+          "correct": 576,
+          "error_rate": 0.022071307,
+          "errors": 13
+        },
+        "unanswered": 3863
+      },
+      "proposed": {
+        "added": {
+          "answers": 1580,
+          "correct": 1580,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3839,
+        "correct": 3839,
+        "coverage": 0.533194444,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 733,
+          "correct": 733,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3361
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2259,
+        "correct": 2259,
+        "coverage": 0.31375,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4941
+      },
+      "wide": {
+        "added": {
+          "answers": 1207,
+          "correct": 1207,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3466,
+        "correct": 3466,
+        "coverage": 0.481388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 360,
+          "correct": 360,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3734
+      }
+    },
+    "mixed/busy/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2307,
+          "correct": 2307,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6805,
+        "correct": 6805,
+        "coverage": 0.472569444,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 617,
+          "correct": 617,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 7595
+      },
+      "log_only": {
+        "added": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6188,
+        "correct": 6188,
+        "coverage": 0.429722222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8212
+      },
+      "previous": {
+        "added": {
+          "answers": 1988,
+          "correct": 1922,
+          "error_rate": 0.033199195,
+          "errors": 66
+        },
+        "answers": 6486,
+        "correct": 6420,
+        "coverage": 0.450416667,
+        "error_rate": 0.010175763,
+        "errors": 66,
+        "n": 14400,
+        "outage": {
+          "answers": 971,
+          "correct": 971,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1017,
+          "correct": 951,
+          "error_rate": 0.064896755,
+          "errors": 66
+        },
+        "unanswered": 7914
+      },
+      "proposed": {
+        "added": {
+          "answers": 2885,
+          "correct": 2885,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 7383,
+        "correct": 7383,
+        "coverage": 0.512708333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1195,
+          "correct": 1195,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 7017
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 4498,
+        "correct": 4498,
+        "coverage": 0.312361111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 9902
+      },
+      "wide": {
+        "added": {
+          "answers": 2275,
+          "correct": 2275,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6773,
+        "correct": 6773,
+        "coverage": 0.470347222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 585,
+          "correct": 585,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 7627
+      }
+    },
+    "mixed/busy/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1080,
+          "correct": 1080,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3319,
+        "correct": 3319,
+        "coverage": 0.460972222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 237,
+          "correct": 237,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3881
+      },
+      "log_only": {
+        "added": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3082,
+        "correct": 3082,
+        "coverage": 0.428055556,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4118
+      },
+      "previous": {
+        "added": {
+          "answers": 910,
+          "correct": 857,
+          "error_rate": 0.058241758,
+          "errors": 53
+        },
+        "answers": 3149,
+        "correct": 3096,
+        "coverage": 0.437361111,
+        "error_rate": 0.01683074,
+        "errors": 53,
+        "n": 7200,
+        "outage": {
+          "answers": 482,
+          "correct": 482,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 428,
+          "correct": 375,
+          "error_rate": 0.123831776,
+          "errors": 53
+        },
+        "unanswered": 4051
+      },
+      "proposed": {
+        "added": {
+          "answers": 1305,
+          "correct": 1305,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3544,
+        "correct": 3544,
+        "coverage": 0.492222222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 462,
+          "correct": 462,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3656
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2239,
+        "correct": 2239,
+        "coverage": 0.310972222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4961
+      },
+      "wide": {
+        "added": {
+          "answers": 1068,
+          "correct": 1068,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3307,
+        "correct": 3307,
+        "coverage": 0.459305556,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 225,
+          "correct": 225,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3893
+      }
+    },
+    "mixed/clear/express": {
+      "last_three": {
+        "added": {
+          "answers": 1386,
+          "correct": 1386,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4250,
+        "correct": 4250,
+        "coverage": 0.590277778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 539,
+          "correct": 539,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2950
+      },
+      "log_only": {
+        "added": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3711,
+        "correct": 3711,
+        "coverage": 0.515416667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3489
+      },
+      "previous": {
+        "added": {
+          "answers": 1228,
+          "correct": 1212,
+          "error_rate": 0.013029316,
+          "errors": 16
+        },
+        "answers": 4092,
+        "correct": 4076,
+        "coverage": 0.568333333,
+        "error_rate": 0.003910068,
+        "errors": 16,
+        "n": 7200,
+        "outage": {
+          "answers": 489,
+          "correct": 489,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 739,
+          "correct": 723,
+          "error_rate": 0.02165088,
+          "errors": 16
+        },
+        "unanswered": 3108
+      },
+      "proposed": {
+        "added": {
+          "answers": 1630,
+          "correct": 1630,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4494,
+        "correct": 4494,
+        "coverage": 0.624166667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 783,
+          "correct": 783,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2706
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2864,
+        "correct": 2864,
+        "coverage": 0.397777778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4336
+      },
+      "wide": {
+        "added": {
+          "answers": 1381,
+          "correct": 1381,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4245,
+        "correct": 4245,
+        "coverage": 0.589583333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 534,
+          "correct": 534,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 2955
+      }
+    },
+    "mixed/clear/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2565,
+          "correct": 2565,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 8273,
+        "correct": 8273,
+        "coverage": 0.574513889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 875,
+          "correct": 875,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 6127
+      },
+      "log_only": {
+        "added": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 7398,
+        "correct": 7398,
+        "coverage": 0.51375,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 7002
+      },
+      "previous": {
+        "added": {
+          "answers": 2257,
+          "correct": 2166,
+          "error_rate": 0.040319008,
+          "errors": 91
+        },
+        "answers": 7965,
+        "correct": 7874,
+        "coverage": 0.553125,
+        "error_rate": 0.011424984,
+        "errors": 91,
+        "n": 14400,
+        "outage": {
+          "answers": 971,
+          "correct": 971,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1286,
+          "correct": 1195,
+          "error_rate": 0.070762053,
+          "errors": 91
+        },
+        "unanswered": 6435
+      },
+      "proposed": {
+        "added": {
+          "answers": 2972,
+          "correct": 2971,
+          "error_rate": 0.000336474,
+          "errors": 1
+        },
+        "answers": 8680,
+        "correct": 8679,
+        "coverage": 0.602777778,
+        "error_rate": 0.000115207,
+        "errors": 1,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1282,
+          "correct": 1281,
+          "error_rate": 0.000780031,
+          "errors": 1
+        },
+        "unanswered": 5720
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 5708,
+        "correct": 5708,
+        "coverage": 0.396388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8692
+      },
+      "wide": {
+        "added": {
+          "answers": 2559,
+          "correct": 2559,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 8267,
+        "correct": 8267,
+        "coverage": 0.574097222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 869,
+          "correct": 869,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 6133
+      }
+    },
+    "mixed/clear/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1179,
+          "correct": 1179,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4023,
+        "correct": 4023,
+        "coverage": 0.55875,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 336,
+          "correct": 336,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3177
+      },
+      "log_only": {
+        "added": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3687,
+        "correct": 3687,
+        "coverage": 0.512083333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3513
+      },
+      "previous": {
+        "added": {
+          "answers": 1029,
+          "correct": 954,
+          "error_rate": 0.072886297,
+          "errors": 75
+        },
+        "answers": 3873,
+        "correct": 3798,
+        "coverage": 0.537916667,
+        "error_rate": 0.019364833,
+        "errors": 75,
+        "n": 7200,
+        "outage": {
+          "answers": 482,
+          "correct": 482,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 547,
+          "correct": 472,
+          "error_rate": 0.137111517,
+          "errors": 75
+        },
+        "unanswered": 3327
+      },
+      "proposed": {
+        "added": {
+          "answers": 1342,
+          "correct": 1341,
+          "error_rate": 0.000745156,
+          "errors": 1
+        },
+        "answers": 4186,
+        "correct": 4185,
+        "coverage": 0.581388889,
+        "error_rate": 0.000238892,
+        "errors": 1,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 499,
+          "correct": 498,
+          "error_rate": 0.002004008,
+          "errors": 1
+        },
+        "unanswered": 3014
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2844,
+        "correct": 2844,
+        "coverage": 0.395,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4356
+      },
+      "wide": {
+        "added": {
+          "answers": 1178,
+          "correct": 1178,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 4022,
+        "correct": 4022,
+        "coverage": 0.558611111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 335,
+          "correct": 335,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "unanswered": 3178
+      }
+    },
+    "persistent/busy/express": {
+      "last_three": {
+        "added": {
+          "answers": 1251,
+          "correct": 1236,
+          "error_rate": 0.011990408,
+          "errors": 15
+        },
+        "answers": 3510,
+        "correct": 3495,
+        "coverage": 0.4875,
+        "error_rate": 0.004273504,
+        "errors": 15,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 404,
+          "correct": 389,
+          "error_rate": 0.037128713,
+          "errors": 15
+        },
+        "unanswered": 3690
+      },
+      "log_only": {
+        "added": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3106,
+        "correct": 3106,
+        "coverage": 0.431388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4094
+      },
+      "previous": {
+        "added": {
+          "answers": 1094,
+          "correct": 1068,
+          "error_rate": 0.023765996,
+          "errors": 26
+        },
+        "answers": 3353,
+        "correct": 3327,
+        "coverage": 0.465694444,
+        "error_rate": 0.00775425,
+        "errors": 26,
+        "n": 7200,
+        "outage": {
+          "answers": 489,
+          "correct": 489,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 605,
+          "correct": 579,
+          "error_rate": 0.042975207,
+          "errors": 26
+        },
+        "unanswered": 3847
+      },
+      "proposed": {
+        "added": {
+          "answers": 1609,
+          "correct": 1580,
+          "error_rate": 0.018023617,
+          "errors": 29
+        },
+        "answers": 3868,
+        "correct": 3839,
+        "coverage": 0.537222222,
+        "error_rate": 0.007497415,
+        "errors": 29,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 762,
+          "correct": 733,
+          "error_rate": 0.038057743,
+          "errors": 29
+        },
+        "unanswered": 3332
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2259,
+        "correct": 2259,
+        "coverage": 0.31375,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4941
+      },
+      "wide": {
+        "added": {
+          "answers": 1229,
+          "correct": 1215,
+          "error_rate": 0.011391375,
+          "errors": 14
+        },
+        "answers": 3488,
+        "correct": 3474,
+        "coverage": 0.484444444,
+        "error_rate": 0.004013761,
+        "errors": 14,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 382,
+          "correct": 368,
+          "error_rate": 0.036649215,
+          "errors": 14
+        },
+        "unanswered": 3712
+      }
+    },
+    "persistent/busy/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2346,
+          "correct": 2324,
+          "error_rate": 0.009377664,
+          "errors": 22
+        },
+        "answers": 6844,
+        "correct": 6822,
+        "coverage": 0.475277778,
+        "error_rate": 0.003214494,
+        "errors": 22,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 656,
+          "correct": 634,
+          "error_rate": 0.033536585,
+          "errors": 22
+        },
+        "unanswered": 7556
+      },
+      "log_only": {
+        "added": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 6188,
+        "correct": 6188,
+        "coverage": 0.429722222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8212
+      },
+      "previous": {
+        "added": {
+          "answers": 2009,
+          "correct": 1931,
+          "error_rate": 0.038825286,
+          "errors": 78
+        },
+        "answers": 6507,
+        "correct": 6429,
+        "coverage": 0.451875,
+        "error_rate": 0.011987091,
+        "errors": 78,
+        "n": 14400,
+        "outage": {
+          "answers": 971,
+          "correct": 971,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1038,
+          "correct": 960,
+          "error_rate": 0.075144509,
+          "errors": 78
+        },
+        "unanswered": 7893
+      },
+      "proposed": {
+        "added": {
+          "answers": 2932,
+          "correct": 2886,
+          "error_rate": 0.01568895,
+          "errors": 46
+        },
+        "answers": 7430,
+        "correct": 7384,
+        "coverage": 0.515972222,
+        "error_rate": 0.006191117,
+        "errors": 46,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1242,
+          "correct": 1196,
+          "error_rate": 0.037037037,
+          "errors": 46
+        },
+        "unanswered": 6970
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 4498,
+        "correct": 4498,
+        "coverage": 0.312361111,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 9902
+      },
+      "wide": {
+        "added": {
+          "answers": 2311,
+          "correct": 2291,
+          "error_rate": 0.008654262,
+          "errors": 20
+        },
+        "answers": 6809,
+        "correct": 6789,
+        "coverage": 0.472847222,
+        "error_rate": 0.002937289,
+        "errors": 20,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 621,
+          "correct": 601,
+          "error_rate": 0.032206119,
+          "errors": 20
+        },
+        "unanswered": 7591
+      }
+    },
+    "persistent/busy/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1095,
+          "correct": 1088,
+          "error_rate": 0.006392694,
+          "errors": 7
+        },
+        "answers": 3334,
+        "correct": 3327,
+        "coverage": 0.463055556,
+        "error_rate": 0.00209958,
+        "errors": 7,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 252,
+          "correct": 245,
+          "error_rate": 0.027777778,
+          "errors": 7
+        },
+        "unanswered": 3866
+      },
+      "log_only": {
+        "added": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3082,
+        "correct": 3082,
+        "coverage": 0.428055556,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4118
+      },
+      "previous": {
+        "added": {
+          "answers": 915,
+          "correct": 863,
+          "error_rate": 0.056830601,
+          "errors": 52
+        },
+        "answers": 3154,
+        "correct": 3102,
+        "coverage": 0.438055556,
+        "error_rate": 0.016487001,
+        "errors": 52,
+        "n": 7200,
+        "outage": {
+          "answers": 482,
+          "correct": 482,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 433,
+          "correct": 381,
+          "error_rate": 0.120092379,
+          "errors": 52
+        },
+        "unanswered": 4046
+      },
+      "proposed": {
+        "added": {
+          "answers": 1323,
+          "correct": 1306,
+          "error_rate": 0.012849584,
+          "errors": 17
+        },
+        "answers": 3562,
+        "correct": 3545,
+        "coverage": 0.494722222,
+        "error_rate": 0.0047726,
+        "errors": 17,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 480,
+          "correct": 463,
+          "error_rate": 0.035416667,
+          "errors": 17
+        },
+        "unanswered": 3638
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2239,
+        "correct": 2239,
+        "coverage": 0.310972222,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4961
+      },
+      "wide": {
+        "added": {
+          "answers": 1082,
+          "correct": 1076,
+          "error_rate": 0.005545287,
+          "errors": 6
+        },
+        "answers": 3321,
+        "correct": 3315,
+        "coverage": 0.46125,
+        "error_rate": 0.001806685,
+        "errors": 6,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 239,
+          "correct": 233,
+          "error_rate": 0.025104603,
+          "errors": 6
+        },
+        "unanswered": 3879
+      }
+    },
+    "persistent/clear/express": {
+      "last_three": {
+        "added": {
+          "answers": 1424,
+          "correct": 1400,
+          "error_rate": 0.016853933,
+          "errors": 24
+        },
+        "answers": 4288,
+        "correct": 4264,
+        "coverage": 0.595555556,
+        "error_rate": 0.005597015,
+        "errors": 24,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 577,
+          "correct": 553,
+          "error_rate": 0.041594454,
+          "errors": 24
+        },
+        "unanswered": 2912
+      },
+      "log_only": {
+        "added": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3711,
+        "correct": 3711,
+        "coverage": 0.515416667,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3489
+      },
+      "previous": {
+        "added": {
+          "answers": 1249,
+          "correct": 1215,
+          "error_rate": 0.027221777,
+          "errors": 34
+        },
+        "answers": 4113,
+        "correct": 4079,
+        "coverage": 0.57125,
+        "error_rate": 0.008266472,
+        "errors": 34,
+        "n": 7200,
+        "outage": {
+          "answers": 489,
+          "correct": 489,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 760,
+          "correct": 726,
+          "error_rate": 0.044736842,
+          "errors": 34
+        },
+        "unanswered": 3087
+      },
+      "proposed": {
+        "added": {
+          "answers": 1658,
+          "correct": 1626,
+          "error_rate": 0.019300362,
+          "errors": 32
+        },
+        "answers": 4522,
+        "correct": 4490,
+        "coverage": 0.628055556,
+        "error_rate": 0.007076515,
+        "errors": 32,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 811,
+          "correct": 779,
+          "error_rate": 0.03945746,
+          "errors": 32
+        },
+        "unanswered": 2678
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2864,
+        "correct": 2864,
+        "coverage": 0.397777778,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4336
+      },
+      "wide": {
+        "added": {
+          "answers": 1419,
+          "correct": 1395,
+          "error_rate": 0.016913319,
+          "errors": 24
+        },
+        "answers": 4283,
+        "correct": 4259,
+        "coverage": 0.594861111,
+        "error_rate": 0.005603549,
+        "errors": 24,
+        "n": 7200,
+        "outage": {
+          "answers": 847,
+          "correct": 847,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 572,
+          "correct": 548,
+          "error_rate": 0.041958042,
+          "errors": 24
+        },
+        "unanswered": 2917
+      }
+    },
+    "persistent/clear/pooled": {
+      "last_three": {
+        "added": {
+          "answers": 2623,
+          "correct": 2589,
+          "error_rate": 0.012962257,
+          "errors": 34
+        },
+        "answers": 8331,
+        "correct": 8297,
+        "coverage": 0.578541667,
+        "error_rate": 0.004081143,
+        "errors": 34,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 933,
+          "correct": 899,
+          "error_rate": 0.036441586,
+          "errors": 34
+        },
+        "unanswered": 6069
+      },
+      "log_only": {
+        "added": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 7398,
+        "correct": 7398,
+        "coverage": 0.51375,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 7002
+      },
+      "previous": {
+        "added": {
+          "answers": 2282,
+          "correct": 2176,
+          "error_rate": 0.046450482,
+          "errors": 106
+        },
+        "answers": 7990,
+        "correct": 7884,
+        "coverage": 0.554861111,
+        "error_rate": 0.013266583,
+        "errors": 106,
+        "n": 14400,
+        "outage": {
+          "answers": 971,
+          "correct": 971,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1311,
+          "correct": 1205,
+          "error_rate": 0.08085431,
+          "errors": 106
+        },
+        "unanswered": 6410
+      },
+      "proposed": {
+        "added": {
+          "answers": 3015,
+          "correct": 2968,
+          "error_rate": 0.015588723,
+          "errors": 47
+        },
+        "answers": 8723,
+        "correct": 8676,
+        "coverage": 0.605763889,
+        "error_rate": 0.005388055,
+        "errors": 47,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 1325,
+          "correct": 1278,
+          "error_rate": 0.035471698,
+          "errors": 47
+        },
+        "unanswered": 5677
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 5708,
+        "correct": 5708,
+        "coverage": 0.396388889,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 14400,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 8692
+      },
+      "wide": {
+        "added": {
+          "answers": 2617,
+          "correct": 2583,
+          "error_rate": 0.012991976,
+          "errors": 34
+        },
+        "answers": 8325,
+        "correct": 8291,
+        "coverage": 0.578125,
+        "error_rate": 0.004084084,
+        "errors": 34,
+        "n": 14400,
+        "outage": {
+          "answers": 1690,
+          "correct": 1690,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 927,
+          "correct": 893,
+          "error_rate": 0.036677454,
+          "errors": 34
+        },
+        "unanswered": 6075
+      }
+    },
+    "persistent/clear/signals": {
+      "last_three": {
+        "added": {
+          "answers": 1199,
+          "correct": 1189,
+          "error_rate": 0.008340284,
+          "errors": 10
+        },
+        "answers": 4043,
+        "correct": 4033,
+        "coverage": 0.561527778,
+        "error_rate": 0.002473411,
+        "errors": 10,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 356,
+          "correct": 346,
+          "error_rate": 0.028089888,
+          "errors": 10
+        },
+        "unanswered": 3157
+      },
+      "log_only": {
+        "added": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "answers": 3687,
+        "correct": 3687,
+        "coverage": 0.512083333,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 3513
+      },
+      "previous": {
+        "added": {
+          "answers": 1033,
+          "correct": 961,
+          "error_rate": 0.069699903,
+          "errors": 72
+        },
+        "answers": 3877,
+        "correct": 3805,
+        "coverage": 0.538472222,
+        "error_rate": 0.01857106,
+        "errors": 72,
+        "n": 7200,
+        "outage": {
+          "answers": 482,
+          "correct": 482,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 551,
+          "correct": 479,
+          "error_rate": 0.130671506,
+          "errors": 72
+        },
+        "unanswered": 3323
+      },
+      "proposed": {
+        "added": {
+          "answers": 1357,
+          "correct": 1342,
+          "error_rate": 0.011053795,
+          "errors": 15
+        },
+        "answers": 4201,
+        "correct": 4186,
+        "coverage": 0.583472222,
+        "error_rate": 0.003570578,
+        "errors": 15,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 514,
+          "correct": 499,
+          "error_rate": 0.029182879,
+          "errors": 15
+        },
+        "unanswered": 2999
+      },
+      "review": {
+        "added": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "answers": 2844,
+        "correct": 2844,
+        "coverage": 0.395,
+        "error_rate": 0.0,
+        "errors": 0,
+        "n": 7200,
+        "outage": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 0,
+          "correct": 0,
+          "error_rate": null,
+          "errors": 0
+        },
+        "unanswered": 4356
+      },
+      "wide": {
+        "added": {
+          "answers": 1198,
+          "correct": 1188,
+          "error_rate": 0.008347245,
+          "errors": 10
+        },
+        "answers": 4042,
+        "correct": 4032,
+        "coverage": 0.561388889,
+        "error_rate": 0.002474023,
+        "errors": 10,
+        "n": 7200,
+        "outage": {
+          "answers": 843,
+          "correct": 843,
+          "error_rate": 0.0,
+          "errors": 0
+        },
+        "shared": {
+          "answers": 355,
+          "correct": 345,
+          "error_rate": 0.028169014,
+          "errors": 10
+        },
+        "unanswered": 3158
+      }
+    }
+  }
+}

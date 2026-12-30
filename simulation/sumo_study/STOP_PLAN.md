@@ -1,0 +1,5 @@
+# Full-stop follow-up
+
+The primary experiment was designed first. Trace inspection showed that vehicle A spent no samples below 0.1 m/s with the original offsets on either road. A separate SUMO dry run (seed 116) confirmed that changing only the signal offsets to zero yields full stops. This is an exploratory extension selected after inspecting motion. Preserve the primary experiment and do not pool the extra trials.
+
+Run the same 120 signal-corridor traffic seeds with all 13 traffic light offsets set to zero. Keep the same actors, sampling clocks, noise, injected causes, arrival schedules, reference timing, classifiers and decision thresholds. Verify these pairings in code. Report the number of samples below 0.1 m/s and separately evaluate both delivery profiles. Use the identical analysis, including 2,000 paired bootstrap draws over whole traffic seeds for the difference in final coverage versus the original signals setting. Report whether hidden errors remain unresolved when both vehicles are at similar speeds. No new traffic seeds or independent sample size are implied.

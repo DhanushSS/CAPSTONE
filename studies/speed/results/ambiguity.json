@@ -1,0 +1,30 @@
+{
+  "new": {
+    "busy": {
+      "additional": 805,
+      "discrete": 113,
+      "no_witness": 727,
+      "withheld": 1645
+    },
+    "clear": {
+      "additional": 909,
+      "discrete": 119,
+      "no_witness": 806,
+      "withheld": 1834
+    }
+  },
+  "old": {
+    "busy": {
+      "additional": 694,
+      "discrete": 156,
+      "no_witness": 778,
+      "withheld": 1628
+    },
+    "clear": {
+      "additional": 769,
+      "discrete": 170,
+      "no_witness": 860,
+      "withheld": 1799
+    }
+  }
+}

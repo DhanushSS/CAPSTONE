@@ -16,6 +16,12 @@ What if two channels agree because both copied the wrong vehicle’s speed? We c
 
 Download the [checkpoint viewer](studies/checkpoint/VerdictTrace_Checkpoint_Lab.html) and open it offline to compare the experiments. The [motion study](studies/motion/PAPER.md) and [speed study](studies/speed/STUDY.md) explain how the earlier rules were developed. All results concern simulated observations.
 
+### Reproduce the results
+
+[Code and data guide](studies/README.md) · [Simulated drive archives](studies/records) · [Simulation lab](simulation/README.md) · [SUMO telemetry](simulation/sumo_study/results) · [Identity study](simulation/START_IDENTITY.md)
+
+Run `python3 -B studies/restore.py` from the repository root before running the three study verifiers. It restores the recorded inputs and checks each one against its original checksum. The reports and offline viewers open directly.
+
 ## Original 6.1.1 baseline
 
 [Preserved branch](https://github.com/DhanushSS/CAPSTONE/tree/6.1.1) · [Four-page overview](simulation/docs/VerdictTrace_6.1.1_Overview.pdf) · [What we built and what remains](simulation/RELEASE_6.1.1.md) · [Architecture and code tour](simulation/README.md#how-the-simulation-works) · [Research review](simulation/docs/research/VerdictTrace_Research_Review.pdf)

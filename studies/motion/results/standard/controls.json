@@ -1,0 +1,200 @@
+{
+  "beyond/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3341,
+    "planned_wrong": 132,
+    "union_correct": 3898,
+    "union_wrong": 132
+  },
+  "beyond/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3638,
+    "planned_wrong": 126,
+    "union_correct": 3920,
+    "union_wrong": 126
+  },
+  "block_glitch/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3338,
+    "planned_wrong": 0,
+    "union_correct": 3898,
+    "union_wrong": 0
+  },
+  "block_glitch/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3635,
+    "planned_wrong": 0,
+    "union_correct": 3920,
+    "union_wrong": 0
+  },
+  "continuous/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3176,
+    "planned_wrong": 0,
+    "union_correct": 4056,
+    "union_wrong": 0
+  },
+  "continuous/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3563,
+    "planned_wrong": 0,
+    "union_correct": 4116,
+    "union_wrong": 0
+  },
+  "exit_minus/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3348,
+    "planned_wrong": 0,
+    "union_correct": 3898,
+    "union_wrong": 0
+  },
+  "exit_minus/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3645,
+    "planned_wrong": 0,
+    "union_correct": 3920,
+    "union_wrong": 0
+  },
+  "exit_plus/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3348,
+    "planned_wrong": 0,
+    "union_correct": 3898,
+    "union_wrong": 0
+  },
+  "exit_plus/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3645,
+    "planned_wrong": 0,
+    "union_correct": 3920,
+    "union_wrong": 0
+  },
+  "near_coupled/busy": {
+    "eligible": 20770,
+    "motion_correct": 3406,
+    "motion_wrong": 1195,
+    "planned_correct": 3073,
+    "planned_wrong": 888,
+    "union_correct": 3633,
+    "union_wrong": 1208
+  },
+  "near_coupled/clear": {
+    "eligible": 17827,
+    "motion_correct": 3406,
+    "motion_wrong": 1016,
+    "planned_correct": 3348,
+    "planned_wrong": 856,
+    "union_correct": 3656,
+    "union_wrong": 1032
+  },
+  "near_glitch/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3061,
+    "planned_wrong": 0,
+    "union_correct": 3888,
+    "union_wrong": 0
+  },
+  "near_glitch/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3331,
+    "planned_wrong": 0,
+    "union_correct": 3910,
+    "union_wrong": 0
+  },
+  "overstated/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3062,
+    "planned_wrong": 61,
+    "union_correct": 3888,
+    "union_wrong": 61
+  },
+  "overstated/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3332,
+    "planned_wrong": 66,
+    "union_correct": 3910,
+    "union_wrong": 66
+  },
+  "reference_ok/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3348,
+    "planned_wrong": 0,
+    "union_correct": 3898,
+    "union_wrong": 0
+  },
+  "reference_ok/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3645,
+    "planned_wrong": 0,
+    "union_correct": 3920,
+    "union_wrong": 0
+  },
+  "split/busy": {
+    "eligible": 20770,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3062,
+    "planned_wrong": 328,
+    "union_correct": 3888,
+    "union_wrong": 328
+  },
+  "split/clear": {
+    "eligible": 17827,
+    "motion_correct": 3667,
+    "motion_wrong": 0,
+    "planned_correct": 3332,
+    "planned_wrong": 316,
+    "union_correct": 3910,
+    "union_wrong": 316
+  },
+  "track_drift/busy": {
+    "eligible": 20770,
+    "motion_correct": 4043,
+    "motion_wrong": 14747,
+    "planned_correct": 3651,
+    "planned_wrong": 126,
+    "union_correct": 4385,
+    "union_wrong": 14747
+  },
+  "track_drift/clear": {
+    "eligible": 17827,
+    "motion_correct": 4043,
+    "motion_wrong": 12833,
+    "planned_correct": 3988,
+    "planned_wrong": 119,
+    "union_correct": 4421,
+    "union_wrong": 12833
+  }
+}

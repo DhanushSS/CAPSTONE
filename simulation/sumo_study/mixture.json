@@ -1,0 +1,204 @@
+{
+  "clear": {
+    "good": 2430,
+    "wrong": 7317,
+    "crossover": 0.003343363423604146,
+    "crossover_ci": [
+      0.0031883993998133384,
+      0.003496363299095218
+    ],
+    "grid": [
+      {
+        "switch": 0,
+        "risk": 0.0,
+        "expected_added": 2430.0,
+        "expected_errors": 0.0,
+        "risk_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "switch": 0.001,
+        "risk": 0.003005067586298666,
+        "expected_added": 2434.887,
+        "expected_errors": 7.317,
+        "risk_ci": [
+          0.002873505,
+          0.003151149
+        ]
+      },
+      {
+        "switch": 0.0025,
+        "risk": 0.007490119123296757,
+        "expected_added": 2442.2175,
+        "expected_errors": 18.2925,
+        "risk_ci": [
+          0.00716361,
+          0.00785251
+        ]
+      },
+      {
+        "switch": 0.005,
+        "risk": 0.014905670755183984,
+        "expected_added": 2454.435,
+        "expected_errors": 36.585,
+        "risk_ci": [
+          0.014260548,
+          0.015621198
+        ]
+      },
+      {
+        "switch": 0.01,
+        "risk": 0.029517481755800025,
+        "expected_added": 2478.87,
+        "expected_errors": 73.17,
+        "risk_ci": [
+          0.028258095,
+          0.03091242
+        ]
+      },
+      {
+        "switch": 0.02,
+        "risk": 0.05789361247596667,
+        "expected_added": 2527.7400000000002,
+        "expected_errors": 146.34,
+        "risk_ci": [
+          0.055492763,
+          0.060545889
+        ]
+      },
+      {
+        "switch": 0.05,
+        "risk": 0.13679959616355378,
+        "expected_added": 2674.35,
+        "expected_errors": 365.85,
+        "risk_ci": [
+          0.131583545,
+          0.142519931
+        ]
+      },
+      {
+        "switch": 0.1,
+        "risk": 0.2506938020351527,
+        "expected_added": 2918.7,
+        "expected_errors": 731.7,
+        "risk_ci": [
+          0.242354327,
+          0.25974359
+        ]
+      },
+      {
+        "switch": 1.0,
+        "risk": 1.0,
+        "expected_added": 7317.0,
+        "expected_errors": 7317.0,
+        "risk_ci": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "busy": {
+    "good": 1930,
+    "wrong": 5853,
+    "crossover": 0.0033197047698825376,
+    "crossover_ci": [
+      0.003151775045454977,
+      0.003487729221419234
+    ],
+    "grid": [
+      {
+        "switch": 0,
+        "risk": 0.0,
+        "expected_added": 1930.0,
+        "expected_errors": 0.0,
+        "risk_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "switch": 0.001,
+        "risk": 0.00302649071343585,
+        "expected_added": 1933.923,
+        "expected_errors": 5.853,
+        "risk_ci": [
+          0.002880623,
+          0.003187767
+        ]
+      },
+      {
+        "switch": 0.0025,
+        "risk": 0.007543274268194138,
+        "expected_added": 1939.8075000000001,
+        "expected_errors": 14.6325,
+        "risk_ci": [
+          0.007181278,
+          0.007943323
+        ]
+      },
+      {
+        "switch": 0.005,
+        "risk": 0.015010655950020902,
+        "expected_added": 1949.615,
+        "expected_errors": 29.265,
+        "risk_ci": [
+          0.014295468,
+          0.015800424
+        ]
+      },
+      {
+        "switch": 0.01,
+        "risk": 0.029722277235264546,
+        "expected_added": 1969.23,
+        "expected_errors": 58.53,
+        "risk_ci": [
+          0.028326306,
+          0.031261513
+        ]
+      },
+      {
+        "switch": 0.02,
+        "risk": 0.058283460960138624,
+        "expected_added": 2008.4599999999998,
+        "expected_errors": 117.06,
+        "risk_ci": [
+          0.055622953,
+          0.061208496
+        ]
+      },
+      {
+        "switch": 0.05,
+        "risk": 0.13764315782047365,
+        "expected_added": 2126.15,
+        "expected_errors": 292.65000000000003,
+        "risk_ci": [
+          0.131867326,
+          0.143942197
+        ]
+      },
+      {
+        "switch": 0.1,
+        "risk": 0.2520346208500194,
+        "expected_added": 2322.3,
+        "expected_errors": 585.3000000000001,
+        "risk_ci": [
+          0.242810207,
+          0.261978273
+        ]
+      },
+      {
+        "switch": 1.0,
+        "risk": 1.0,
+        "expected_added": 5853.0,
+        "expected_errors": 5853.0,
+        "risk_ci": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  }
+}

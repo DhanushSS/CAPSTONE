@@ -1,0 +1,20 @@
+{
+  "block_glitch/busy": {
+    "eligible": 20708,
+    "motion_correct": 3642,
+    "motion_wrong": 0,
+    "planned_correct": 3274,
+    "planned_wrong": 0,
+    "union_correct": 3845,
+    "union_wrong": 0
+  },
+  "block_glitch/clear": {
+    "eligible": 17760,
+    "motion_correct": 3642,
+    "motion_wrong": 0,
+    "planned_correct": 3603,
+    "planned_wrong": 0,
+    "union_correct": 3873,
+    "union_wrong": 0
+  }
+}

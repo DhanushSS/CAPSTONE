@@ -1,0 +1,505 @@
+{
+  "groups": {
+    "changed": {
+      "100": {
+        "answers": 6621,
+        "coverage": 0.45979167,
+        "coverage_gain": 0.14770833,
+        "error_ci": [
+          0.0,
+          0.0
+        ],
+        "extra": 2127,
+        "gain_ci": [
+          0.14229167,
+          0.15270833
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 564,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 530,
+            "wrong": 0
+          },
+          "external": {
+            "n": 520,
+            "wrong": 0
+          },
+          "local": {
+            "n": 513,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 0,
+            "wrong": 0
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 0,
+            "wrong": 0
+          }
+        },
+        "new_error": 0.0,
+        "new_wrong": 0,
+        "overall_error": 0.0,
+        "total": 14400,
+        "unanswered": 7779,
+        "wrong": 0
+      },
+      "40": {
+        "answers": 4494,
+        "coverage": 0.31208333,
+        "coverage_gain": 0.0,
+        "error_ci": null,
+        "extra": 0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 0,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 0,
+            "wrong": 0
+          },
+          "external": {
+            "n": 0,
+            "wrong": 0
+          },
+          "local": {
+            "n": 0,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 0,
+            "wrong": 0
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 0,
+            "wrong": 0
+          }
+        },
+        "new_error": null,
+        "new_wrong": 0,
+        "overall_error": 0.0,
+        "total": 14400,
+        "unanswered": 9906,
+        "wrong": 0
+      },
+      "50": {
+        "answers": 6621,
+        "coverage": 0.45979167,
+        "coverage_gain": 0.14770833,
+        "error_ci": [
+          0.0,
+          0.0
+        ],
+        "extra": 2127,
+        "gain_ci": [
+          0.14229167,
+          0.15270833
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 564,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 530,
+            "wrong": 0
+          },
+          "external": {
+            "n": 520,
+            "wrong": 0
+          },
+          "local": {
+            "n": 513,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 0,
+            "wrong": 0
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 0,
+            "wrong": 0
+          }
+        },
+        "new_error": 0.0,
+        "new_wrong": 0,
+        "overall_error": 0.0,
+        "total": 14400,
+        "unanswered": 7779,
+        "wrong": 0
+      },
+      "60": {
+        "answers": 6621,
+        "coverage": 0.45979167,
+        "coverage_gain": 0.14770833,
+        "error_ci": [
+          0.0,
+          0.0
+        ],
+        "extra": 2127,
+        "gain_ci": [
+          0.14229167,
+          0.15270833
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 564,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 530,
+            "wrong": 0
+          },
+          "external": {
+            "n": 520,
+            "wrong": 0
+          },
+          "local": {
+            "n": 513,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 0,
+            "wrong": 0
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 0,
+            "wrong": 0
+          }
+        },
+        "new_error": 0.0,
+        "new_wrong": 0,
+        "overall_error": 0.0,
+        "total": 14400,
+        "unanswered": 7779,
+        "wrong": 0
+      },
+      "80": {
+        "answers": 6621,
+        "coverage": 0.45979167,
+        "coverage_gain": 0.14770833,
+        "error_ci": [
+          0.0,
+          0.0
+        ],
+        "extra": 2127,
+        "gain_ci": [
+          0.14229167,
+          0.15270833
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 564,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 530,
+            "wrong": 0
+          },
+          "external": {
+            "n": 520,
+            "wrong": 0
+          },
+          "local": {
+            "n": 513,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 0,
+            "wrong": 0
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 0,
+            "wrong": 0
+          }
+        },
+        "new_error": 0.0,
+        "new_wrong": 0,
+        "overall_error": 0.0,
+        "total": 14400,
+        "unanswered": 7779,
+        "wrong": 0
+      },
+      "criterion": true
+    },
+    "route": {
+      "100": {
+        "answers": 4549,
+        "coverage": 0.31590278,
+        "coverage_gain": 0.06583333,
+        "error_ci": [
+          0.00221963,
+          0.01293103
+        ],
+        "extra": 948,
+        "gain_ci": [
+          0.06152778,
+          0.07027951
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 335,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 134,
+            "wrong": 1
+          },
+          "external": {
+            "n": 239,
+            "wrong": 0
+          },
+          "local": {
+            "n": 234,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 3,
+            "wrong": 3
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 3,
+            "wrong": 3
+          }
+        },
+        "new_error": 0.00738397,
+        "new_wrong": 7,
+        "overall_error": 0.007694,
+        "total": 14400,
+        "unanswered": 9851,
+        "wrong": 35
+      },
+      "40": {
+        "answers": 3601,
+        "coverage": 0.25006944,
+        "coverage_gain": 0.0,
+        "error_ci": null,
+        "extra": 0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 0,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 0,
+            "wrong": 0
+          },
+          "external": {
+            "n": 0,
+            "wrong": 0
+          },
+          "local": {
+            "n": 0,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 0,
+            "wrong": 0
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 0,
+            "wrong": 0
+          }
+        },
+        "new_error": null,
+        "new_wrong": 0,
+        "overall_error": 0.00777562,
+        "total": 14400,
+        "unanswered": 10799,
+        "wrong": 28
+      },
+      "50": {
+        "answers": 4443,
+        "coverage": 0.30854167,
+        "coverage_gain": 0.05847222,
+        "error_ci": [
+          0.00230674,
+          0.01297208
+        ],
+        "extra": 842,
+        "gain_ci": [
+          0.05437326,
+          0.06291667
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 295,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 114,
+            "wrong": 1
+          },
+          "external": {
+            "n": 210,
+            "wrong": 0
+          },
+          "local": {
+            "n": 218,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 2,
+            "wrong": 2
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 3,
+            "wrong": 3
+          }
+        },
+        "new_error": 0.00712589,
+        "new_wrong": 6,
+        "overall_error": 0.00765249,
+        "total": 14400,
+        "unanswered": 9957,
+        "wrong": 34
+      },
+      "60": {
+        "answers": 4544,
+        "coverage": 0.31555556,
+        "coverage_gain": 0.06548611,
+        "error_ci": [
+          0.00223457,
+          0.01301554
+        ],
+        "extra": 943,
+        "gain_ci": [
+          0.06118056,
+          0.07000174
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 333,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 134,
+            "wrong": 1
+          },
+          "external": {
+            "n": 237,
+            "wrong": 0
+          },
+          "local": {
+            "n": 233,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 3,
+            "wrong": 3
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 3,
+            "wrong": 3
+          }
+        },
+        "new_error": 0.00742312,
+        "new_wrong": 7,
+        "overall_error": 0.00770246,
+        "total": 14400,
+        "unanswered": 9856,
+        "wrong": 35
+      },
+      "80": {
+        "answers": 4549,
+        "coverage": 0.31590278,
+        "coverage_gain": 0.06583333,
+        "error_ci": [
+          0.00221963,
+          0.01293103
+        ],
+        "extra": 948,
+        "gain_ci": [
+          0.06152778,
+          0.07027951
+        ],
+        "new_by_pattern": {
+          "cadence": {
+            "n": 335,
+            "wrong": 0
+          },
+          "dual": {
+            "n": 134,
+            "wrong": 1
+          },
+          "external": {
+            "n": 239,
+            "wrong": 0
+          },
+          "local": {
+            "n": 234,
+            "wrong": 0
+          },
+          "normal": {
+            "n": 3,
+            "wrong": 3
+          },
+          "outage": {
+            "n": 0,
+            "wrong": 0
+          },
+          "shared": {
+            "n": 3,
+            "wrong": 3
+          }
+        },
+        "new_error": 0.00738397,
+        "new_wrong": 7,
+        "overall_error": 0.007694,
+        "total": 14400,
+        "unanswered": 9851,
+        "wrong": 35
+      },
+      "criterion": true
+    }
+  },
+  "protocol": "58872b3f93ea5c9f8d919fcd6d7c7192e656846b9b45ecc62cf6cf3466d1a2e6"
+}

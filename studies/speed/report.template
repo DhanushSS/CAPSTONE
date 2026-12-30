@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>VerdictTrace · What a persistent error can hide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#182d34;font-family:system-ui,Arial,sans-serif;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums}
+main,header{max-width:1100px;padding:0 32px;margin:auto}header,footer,.row{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+header{min-height:74px;font-size:14px}header strong{font-size:20px;letter-spacing:-.8px}header strong:before{content:"";display:inline-block;width:14px;height:14px;border:5px solid #027765;border-right-color:#edac59;border-radius:50%;margin-right:10px;vertical-align:-4px}
+.eyebrow,.number,th{font-size:11px;line-height:1.45;font-weight:750;text-transform:uppercase;letter-spacing:1.3px}.eyebrow,.number{color:#006c62}
+.lead{background:#102f35;color:#fff;padding:34px 38px 32px;border-radius:18px}.lead .eyebrow{color:#89e6cb}.lead p{max-width:820px;color:#d1e6e6;margin:14px 0 26px}.lead h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.04em}
+.lead h1{font-family:Georgia,serif;font-size:clamp(35px,4.3vw,55px);font-weight:400;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.stat{border-top:1px solid #58757b;padding-top:12px;font-size:14px;color:#d8e6e6}.stat b{display:block;font-weight:510;font-size:clamp(30px,3.5vw,44px);letter-spacing:-1px;color:#fff;line-height:1.3}.stat:first-child b{color:#98efd4}.stat:nth-child(2) b{color:#ffcf87}
+section{padding:32px 0;border-bottom:1px solid #cad6cf}h2{font-size:clamp(24px,3vw,32px);margin:7px 0 12px}h3{font-size:20px;letter-spacing:-.6px;margin:0 0 8px}
+p{margin:8px 0 14px;max-width:880px}.note{font-size:14px;color:#465f65}.selects{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px;align-items:end;margin:21px 0 12px}label{display:block;font-weight:650;font-size:13px;min-width:0}select,input{font:inherit;color:inherit;width:100%;margin-top:6px;accent-color:#06695e}select{padding:12px 8px;border:1px solid #aabcb9;border-radius:6px;background:white;min-width:0;font-size:15px;font-weight:500}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #007c71;outline-offset:3px}
+.explain{padding:11px 15px;border-left:3px solid #087567;background:#e0eee7;font-size:15px;border-radius:0 6px 6px 0}.warn{background:#fff0d9;border-color:#a34310}.tablebox{border:1px solid #d1dad6;background:white;border-radius:10px;margin:15px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}th{font-size:11px;color:#43616a;letter-spacing:.6px}td,th{padding:12px 13px;border-bottom:1px solid #e1e7e5}tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}.active{background:#e3f3ed;color:#024e40}.error{color:#a33c20;font-weight:740}.bold{font-weight:690}
+.twos{display:grid;grid-template-columns:1fr 1fr;gap:24px}.panel{background:#fff;border:1px solid #d4ddd9;border-radius:12px;padding:22px;min-width:0}
+.bar{height:20px;border-radius:4px;overflow:hidden;background:#e6ece9;display:flex;margin:14px 0}.bar i{display:block;background:#08685f}.bar i+ i{background:#57ac9e}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#08685f}.dot.light{background:#57ac9e}.dot.pale{background:#e6ece9}
+ul{padding-left:20px;margin-bottom:0}li{margin:6px 0}.line{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid #e1e9e6;padding:7px 0;font-size:15px}.line b{white-space:nowrap}details{padding:13px 0}summary{font-weight:700;cursor:pointer;color:#035d58}summary+div{padding-top:10px}footer{padding:20px 0 36px;color:#4e696b;font-size:13px}
+#costOut{font-size:23px;line-height:1.2;color:#04645c}#interpret{font-size:16px;font-weight:650}.pad{margin-top:24px}.nowrap{white-space:nowrap}
+@media(max-width:760px){main,header{padding:0 18px}.twos{grid-template-columns:1fr;gap:12px}.selects{grid-template-columns:1fr 1fr}.selects label:last-child{grid-column:1/-1}.lead{padding:26px}.stat{font-size:13px}.panel{padding:17px}td,th{padding:11px 10px}.responsive th:nth-child(5),.responsive td:nth-child(5),.responsive th:nth-child(6),.responsive td:nth-child(6){display:none}}
+@media(max-width:540px){header{padding:14px 18px;gap:4px;align-items:flex-start;flex-direction:column}header span{font-size:12px}.lead{padding:22px 18px}.stats{grid-template-columns:1fr;gap:8px}.stat{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;padding-top:8px}.stat b{font-size:26px}.lead p{margin-bottom:17px}.lead h1{font-size:34px}.selects{gap:9px}select{font-size:14px}td,th{padding:10px 6px}th{font-size:10px;letter-spacing:0}td{font-size:14px}section{padding:25px 0}.line{font-size:14px}#exampleTable td{white-space:nowrap}.tablebox{margin:12px 0}}
+@media print{body{background:white;font-size:12px}header,main{padding:0}.lead{background:white;color:#142e37;padding:8px 0}.lead .eyebrow,.lead p,.lead .stat,.lead .stat b{color:#142e37}.lead h1{font-size:34px}.lead p{margin-bottom:12px}section{padding:14px 0}h2{font-size:22px}.panel,.tablebox,.lead{break-inside:avoid}input{display:none}}
+</style></head>
+<body><header><strong>VerdictTrace</strong><span>30 December 2026 &nbsp; / &nbsp; Simulation study</span></header>
+<main>
+<div class="lead"><div class="eyebrow">Primary result &nbsp; · &nbsp; 300 new drives &nbsp; · &nbsp; Congested link</div>
+<h1>When three readings repeat one mistake</h1>
+<p>A reference speed that stays wrong for five seconds can make two healthy channels look faulty. Requiring stronger evidence stopped all new false diagnoses in this test. It also left many genuine faults unresolved.</p>
+<div class="stats"><div class="stat"><b>110 → 0</b>New false diagnoses</div><div class="stat"><b>1,645</b>Correct answers withheld</div><div class="stat"><b>918</b>With a second explanation</div></div></div>
+<noscript>Enable JavaScript to explore the local data. The accompanying report and CSV tables work without it.</noscript>
+<section><div class="number">01 &nbsp; / &nbsp; Compare the rules</div><h2>What changed in each test?</h2>
+<p>“Shared” means both primary channels report the other vehicle’s speed. The original rule requires three votes pointing the same way. The new rule also requires one of those votes to identify the intended vehicle and clear a larger speed margin.</p>
+<div class="selects"><label>Drive set<select id="batch"><option value="new">300 new drives</option><option value="old">300 archived</option></select></label><label>Radio link<select id="link"><option value="busy">Congested</option><option value="clear">Clear</option></select></label><label>Observation condition<select id="case"></select></label></div>
+<div id="explanation" class="explain"></div>
+<div class="tablebox"><table class="responsive"><thead><tr><th>Method</th><th>Correct<br>added</th><th>Wrong<br>added</th><th>Coverage</th><th>All<br>answers</th><th>All<br>errors</th></tr></thead><tbody id="score"></tbody></table></div>
+<p id="interpret" aria-live="polite"></p><p class="note" id="carry"></p>
+<div class="twos pad"><div class="panel"><h3>How costly is a wrong call?</h3>
+<p class="note">Give one point for a correct new answer and zero for withholding. Set the penalty for one wrong answer. This is an illustration.</p>
+<label for="cost" class="row">Penalty per mistake <output id="costOut">10</output></label><input type="range" id="cost" min="0" max="50" value="10" step="1">
+<div id="utility"></div><p class="note" id="breakEven"></p></div>
+<div class="panel"><h3>How to read the numbers</h3>
+<p>The correct and wrong columns count only new speed decisions after the base classifier and sender journal both abstain. Coverage includes all earlier answers.</p>
+<p><b>Original</b> uses a strict 0.32 m/s margin. <b>Wide</b> requires both channels to exceed 1.32 m/s on three votes.</p><p><b>Guarded</b> retains three original votes. On one position-certified vote it needs at least one channel beyond 1.32 m/s at every plausible time.</p></div></div>
+<details><summary>How the bound works and when it fails</summary><div>
+<p>A primary reading can differ from the correct speed by 0.12 m/s. The reference can differ by 0.20 m/s plus an assumed extra 1.00 m/s. If both measure the intended car at the correct time, their gap cannot exceed 1.32 m/s. Equality is insufficient. An observed gap can rule out this explanation only if the correct time remains possible and the identity check is valid.</p>
+<p>Positions must be paired with speeds. An independent track must follow the intended car. Both cars must stay on fixed tracks separated by at least 3.6 m. The method tests four possible measurement ages. A missing position keeps a time possible. Without justified assumptions the wrapper preserves the earlier decision.</p>
+<p>On new congested-link drives the guard still made 338 incorrect additions with a common tracking error, 337 when records were split and 110 when the error reached 1.5 m/s. Inspect these scenarios in the selector above.</p></div></details></section>
+<section><div class="number">02 &nbsp; / &nbsp; Error lasting five seconds</div><h2>Why withholding can be justified</h2>
+<p id="scope"></p><div class="twos"><div class="panel"><h3 id="wtitle"></h3><div class="bar" aria-hidden="true"><i id="p1"></i><i id="p2"></i></div><div id="wList"></div><p class="note">The second explanation gives the target a constant speed and a biased reference. The lighter green segment allows bias values between the simulated offsets. Both primary channels can then be healthy. Each reconstruction covers only one eight-tick window.</p></div>
+<div class="panel"><h3>Paired changes over 300 drives</h3><p class="note">Estimates with 95% descriptive intervals, from 5,000 resamples of whole drives.</p><div id="ci"></div><p id="affected" class="note"></p></div></div>
+<details><summary>Inspect an example from the new congested-link test</summary><div>
+<label>Alternative reference bias<select id="example"><option value="discrete">Exact 1 m/s error</option><option value="additional">Intermediate error within the bound</option></select></label>
+<p id="world"></p><div class="tablebox"><table id="exampleTable"><thead><tr><th>Tick</th><th>Local</th><th>Radio</th><th>Reference</th><th>Age</th></tr></thead><tbody id="samples"></tbody></table></div>
+<p class="note">Measured speeds appear in m/s, rounded to three decimals. Age is the feasible alternative sampling delay. All positions, exact speeds and the trajectory used in this reconstruction are included in the experiment files.</p></div></details>
+</section>
+<section><div class="number">03 &nbsp; / &nbsp; Reproducibility</div><h2>Two implementations, one specification</h2>
+<p>Gemini received only a written specification in a temporary web chat. It saw no project files, labels or case records. Its separately written rule gave the same answers on 11 selected examples and every eligible replay call. Matching code can still share a mistaken assumption.</p>
+<div class="tablebox"><table><thead><tr><th>Drives</th><th>Paired rows</th><th>Rule calls</th><th>Differences</th></tr></thead><tbody><tr><td>Archived</td><td>576,000</td><td>306,872</td><td>0</td></tr><tr><td>New</td><td>792,000</td><td>423,148</td><td>0</td></tr><tr class="active"><td>Total</td><td>1,368,000</td><td>730,020</td><td>0</td></tr></tbody></table></div>
+<p class="note">There are 72,000 underlying checkpoints across 600 simulated drives. The two links and alternative conditions reuse motion. This checks implementation agreement only. We generated the input, baseline decisions, fault labels and results on one host. No human peer review, external vehicle data or hardware trials are included.</p>
+</section><footer><span>VerdictTrace &nbsp; / &nbsp; Local experiment</span><span>Offline report &nbsp; · &nbsp; GitHub 6.1.1 unchanged</span></footer>
+</main>
+<script>
+const [study,ambiguity,examples]=__DATA__;
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), pct=(n,d)=>(100*n/d).toFixed(2)+'%';
+const scenarios={
+block_glitch:['Five-second speed error','Each five-second block has a 1% chance of a constant +1 or −1 m/s error.'],
+reference_ok:['Correct vehicle, usual noise','The reference tracks the intended vehicle with ordinary measurement noise.'],
+blocks:['Random vehicle switches','The wrong vehicle supplies the reference in a random 1% of five-second blocks.'],
+near_target:['Close vehicle switches','The reference switches vehicles when the block starts with a longitudinal gap of at most 6 m.'],
+isolated_glitch:['Isolated speed errors','Independent 1% probability of an extra +1 or −1 m/s at each time slot.'],
+near_glitch:['Close switches with speed errors','Close vehicle switches occur alongside an independent 1% chance of a five-second speed error.'],
+continuous:['Noise at every slot','The additional reference error is drawn uniformly from −1 to +1 m/s at every slot.'],
+near_coupled:['Track follows the wrong vehicle','The reference and the position track both switch to the other vehicle.',1],
+split:['Speed and position come from different cars','A reference speed from the other vehicle carries the intended car’s position.',1],
+overstated:['Smaller actual separation','The observation model uses 2.8 m of lateral separation while the rule assumes 3.6 m.',1],
+beyond:['Error exceeds the bound','The reference error in selected five-second blocks increases to ±1.5 m/s.',1]};
+const methods=[['journal','Journal only'],['nominal','Original'],['wide','Wide'],['guarded','Guarded']];
+const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
+function refreshCases(){
+ const c=el('case'),prev=c.value,s=study[el('batch').value];
+ c.replaceChildren(...Object.entries(scenarios).filter(([k])=>s.conditions[k+'/busy']).map(([k,v])=>new Option(v[0],k)));
+ c.value=s.conditions[prev+'/busy']?prev:'block_glitch';refresh()
+}
+function refresh(){
+ const b=el('batch').value,l=el('link').value,k=el('case').value,s=study[b],c=s.conditions[k+'/'+l],err=c.prior_errors+c.journal_errors,prev=c.prior_answers+c.journal_additions;
+ const [name,desc,risk]=scenarios[k];el('explanation').className=risk?'explain warn':'explain';el('explanation').textContent=(risk?'Broken assumption. ':'')+desc;
+ let table='',scores='',penalty=Number(el('cost').value);el('costOut').value=penalty;
+ for(const [key,label] of methods){
+ const yes=c[key+'_correct']||0,no=c[key+'_wrong']||0,answers=prev+yes+no;
+ table+='<tr class="'+(key==='guarded'?'active':'')+'"><td>'+label+'</td><td>'+fmt(yes)+'</td><td class="'+(no?'error':'')+'">'+fmt(no)+'</td><td>'+pct(answers,c.n)+'</td><td>'+fmt(answers)+'</td><td>'+fmt(err+no)+'</td></tr>';
+ scores+=line(label,fmt(yes-penalty*no))}
+ el('score').innerHTML=table;el('utility').innerHTML=scores;
+ const errorCount=n=>fmt(n)+(n===1?" error":" errors");
+ const wrong=c.nominal_wrong-c.guarded_wrong,lost=c.nominal_correct-c.guarded_correct,extra=c.guarded_correct-c.wide_correct;
+ el('interpret').textContent='Compared with the original, the guard avoided '+fmt(wrong)+' wrong answers and withheld '+fmt(lost)+' correct ones. It kept '+fmt(extra)+' more correct answers than the wide rule.';
+ el('breakEven').textContent=wrong?'The guard beats the original above a penalty of '+(lost/wrong).toFixed(2)+' points per mistake.':(lost?'The original retains more correct answers at every penalty shown.':'Both methods have the same score.');
+ el('carry').textContent=fmt(c.n)+' checkpoints per method. The first two stages already answered '+fmt(prev)+' and made '+errorCount(err)+'. The guarded method answered '+fmt(prev+c.guarded_correct+c.guarded_wrong)+' in total with '+errorCount(err+c.guarded_wrong)+'.';
+ const a=ambiguity[b][l],w=a.discrete+a.additional,ci=s.block_contrasts[l],t=s.stats;
+ el('scope').textContent='This section always shows the five-second ±1 m/s test for the selected '+(b==='old'?'archived':'new')+' drives and '+(l==='busy'?'congested':'clear')+' link. The alternative explanations were sought after the main analysis.';
+ el('wtitle').textContent=fmt(w)+' of '+fmt(a.withheld)+' fit a second explanation';
+ el('p1').style.width=pct(a.discrete,a.withheld);el('p2').style.width=pct(a.additional,a.withheld);
+ el('wList').innerHTML=line('<i class="dot"></i>Exact simulated bias values',fmt(a.discrete))+line('<i class="dot light"></i>Other bias within ±1 m/s',fmt(a.additional))+line('<i class="dot pale"></i>No alternative found',fmt(a.no_witness));
+ el('ci').innerHTML=[['errors_avoided','Wrong answers avoided'],['correct_withheld','Correct answers withheld'],['correct_recovered_vs_wide','Correct gains over wide']].map(([key,label])=>line(label,fmt(ci[key].estimate)+' ['+ci[key].interval.map(n=>fmt(Math.round(n))).join('–')+']')).join('');
+ el('affected').textContent=fmt(t.glitch_blocks)+' of 7,200 blocks received a speed error across '+fmt(t.affected_drives)+' drives. The intervals describe variation in these simulated drives.'
+}
+function showExample(){
+ const obj=examples['new/busy/'+el('example').value],a=obj.alternative, [seed,sec]=obj.key.split('/');
+ el('world').textContent='Drive '+seed+', second '+sec+'. The simulator assigned a shared fault. A target travelling at '+(a.speed/1e6).toFixed(6)+' m/s with a reference bias of '+(a.bias/1e6).toFixed(6)+' m/s also fits these readings and their paired positions.';
+ const speed=v=>v===null?'—':(v/1e6).toFixed(3);
+ el('samples').innerHTML=obj.observations.map((r,i)=>'<tr><td>'+i+'</td><td>'+speed(r.local)+'</td><td>'+speed(r.radio)+'</td><td>'+speed(r.reference)+'</td><td>'+(a.lags[i]===null?'—':100*a.lags[i]+' ms')+'</td></tr>').join('')
+}
+el('batch').onchange=refreshCases;el('link').onchange=el('case').onchange=el('cost').oninput=refresh;el('example').onchange=showExample;refreshCases();showExample();
+</script></body></html>

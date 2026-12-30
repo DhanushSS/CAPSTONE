@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VerdictTrace | Which vehicle?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112e3e;background:#f4f7f6;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#0b293b;color:white;border-top:6px solid #50d7ad;padding:25px 0 32px}header>div,main,footer{width:min(94%,1080px);margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.035em;line-height:1.16;margin:30px 0 12px}h2{font-size:22px;letter-spacing:-.02em}
+nav,.line{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav strong{font-size:20px}nav span,label,.key{font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#006653}nav span{color:#a5eed7}header p{max-width:820px;color:#cee2ed}
+.cards,.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.cards>div,section{background:white;border:1px solid #d6e4e1;border-radius:14px;padding:20px}.cards b{display:block;font-size:28px}.cards>div:first-child{background:#dbf6ed}.cards small,.muted,footer{color:#506876;font-size:14px}
+section{padding:clamp(14px,3vw,28px);margin:19px 0}.filters{grid-template-columns:1.2fr 1.3fr .8fr 1fr}
+select,button{font:600 14px system-ui;color:#153749;background:#f8fbfc;border:1px solid #bdcfce;padding:10px;border-radius:7px;cursor:pointer}select{display:block;width:100%;margin-top:6px}button:focus-visible,select:focus-visible,.scroll:focus-visible{outline:3px solid #009aba}select:disabled{opacity:.65}
+.finding,.warning{padding:16px;background:#e4f6f0;border-left:4px solid #08735a;border-radius:0 8px 8px 0;margin:16px 0}.warning{background:#fff0df;border-color:#be5428}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}td,th{padding:11px 9px;border-bottom:1px solid #d6e4e1}th{background:#122f42;color:white;font-size:12px}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tr:nth-child(even){background:#f6f9f9}tr.best{background:#dcf5eb;color:#005841}.err{color:#a43c13;font-weight:700}.muted{margin-top:10px}h3{font-size:17px;margin:16px 0 6px}footer{padding:4px 0 32px}
+.bar{display:inline-block;width:70px;background:#ccdce3;height:8px;border-radius:8px;margin:0 10px 1px 0}.bar i{height:8px;background:#387c9c;display:block;border-radius:8px}.best .bar i{background:#078160}
+#lab{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:16px}input{width:100%;accent-color:#08765e}.meter{padding:18px;background:#ecf5f5;border-radius:10px}.meter b{display:block;font-size:23px;margin:4px 0}
+@media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.cards{gap:8px}.cards>div{padding:13px}.cards b{font-size:22px}}
+@media(max-width:590px){.cards,.filters,#lab{grid-template-columns:1fr}.cards>div{padding:12px 16px}.cards b{font-size:20px}.key{font-size:11px}header>div,main,footer{width:93%}h2{font-size:20px}.filters{gap:10px}section{padding:14px}.muted{font-size:13px}}
+@media print{body{font-size:12px}.cards>div,section{break-inside:avoid}table{font-size:11px}td,th{padding:6px}section{padding:10px}button,.bar{display:none}}
+</style></head><body>
+<header><div><nav><strong>VerdictTrace</strong><span>Simulation only · 30 December 2026</span></nav><h1>Which vehicle supplied the reading?</h1><p>When two vehicles pass each other, a speed reading can look plausible for both. We tested whether measurements could rule out the other vehicle before assigning a cause.</p></div></header>
+<main><div class="cards">
+<div><span class="key">New SUMO drives</span><b>1,500</b><small>180,000 distinct checkpoints</small></div>
+<div><span class="key">Wrong additions</span><b>216 → 0</b><small>Fresh close passes, congested link</small></div>
+<div><span class="key">Trade-off</span><b>4 correct withheld</b><small>Three earlier errors remained</small></div>
+</div>
+<section><div class="line"><h2>Explore the three experiments</h2><button id="reset">Reset to latest test</button></div>
+<div class="filters">
+<label>Experiment<select id="stage"><option value="fresh_results">300 · Fresh lane test</option><option value="parallel_results">200 · Close passes</option><option value="results">1,000 · Single lane</option></select></label>
+<label>Condition<select id="condition"></select></label>
+<label>Radio link<select id="link"><option value="busy">Congested</option><option value="clear">Clear</option></select></label>
+<label>Sample<select id="subset"><option value="all">All checks</option><option value="selected">Close blocks only</option></select></label></div>
+<p id="description" class="muted"></p><div class="finding" id="finding" aria-live="polite"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Benchmarks by method"><table><thead><tr><th>Method</th><th>Coverage</th><th>Answered</th><th>Withheld</th><th>All errors</th><th>New claims</th><th>New errors</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">New claims fill unresolved cases from the base review. Coverage includes wrong answers. On a phone, scroll the table sideways. Conditions and links repeat the same checkpoints within an experiment.</p>
+<div class="warning" id="caution"></div>
+</section>
+<section><h2>How the stricter check works</h2><p class="muted">Illustrative calculation. The target’s possible lateral coordinates range from −0.4 to +0.4 m. The reference has an error allowance of 1.5 m. Only two vehicles are possible, on fixed paths at least 3.6 m apart.</p>
+<div id="lab"><div><label for="pos">Reported lateral offset <output id="val"></output></label><input type="range" id="pos" min="0" max="40" value="13" step="1"><p class="muted">Move the reading farther away. At equality the rule must withhold the identity claim.</p></div><div class="meter" aria-live="polite"><span class="key">Largest possible separation</span><b id="largest"></b><p id="explain"></p></div></div>
+<p class="muted">The full rule also requires three speed comparisons that agree in direction. At least one supporting observation must exclude the other vehicle. Missing observations never count as proof.</p></section>
+<section><h2>When this conclusion fails</h2><h3>A shared tracking mistake</h3><p>When the position track followed the same wrong vehicle, the stricter rule made 1,081 incorrect additions on the fresh busy-link test. Keeping both records independent is essential.</p>
+<h3>Incorrect geometry or a mismatched packet</h3><p>Supplying 3.6 m as the minimum separation when the simulated observation gap was 2.8 m led to 249 mistakes. Pairing one vehicle’s speed with another’s position led to 1,078.</p>
+<h3>What the data support</h3><p>The rule can withhold a false accusation under explicit assumptions. In the 3,605 forced-swap checks it added 498 outage claims and no speed claims on the congested link. It did not identify a swapped reading’s true owner.</p>
+</section></main><footer>Offline research results · The 1,000-drive main study, 200-drive follow-up and 300-drive test use disjoint seeds. The interval rule applies only to the final fixed-lane experiment. These measurements provide no field safety guarantee.</footer>
+<script>
+const data=%%COUNTS%%;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),pc=(x,n)=>(Math.floor((20000*x+n)/(2*n))/100).toFixed(2)+'%';
+const labels={near_target:['Forced close swaps','Every five-second block starting within 6 m along the road uses the wrong reference vehicle.'],reference_ok:['Correct identity','No identity errors. Sample timing and log gaps still vary.'],blocks:['Random block swaps','Each five-second interval has a 1% chance of a wrong association.'],near_coupled:['Shared tracking error','During forced close swaps the supposedly separate track also follows the wrong car.'],overstated:['Incorrect lane separation','The model assumes a 3.6 m minimum. Lateral observations instead use 2.8 m.'],split:['Speed and position split','A packet carries speed from the wrong car paired with the intended position.'],persistent:['Persistent identity error','Five-second switches occur with 1% probability, half the readings are one tick old and a fifth of the sender journal is missing.'],mixed:['Isolated wrong readings','Swaps occur independently in 1% of slots alongside timing uncertainty and journal gaps.'],variable:['Ages up to 300 ms','Block switches, journal gaps and equally likely ages of 0, 100, 200 and 300 ms.'],clean:['Clean reference and log','Reference identity and timing are correct, with ordinary observation noise and link delays.'],stale:['300 ms old speed','The reference is three ticks old. Its vehicle identity is correct.'],coupled:['Shared tracking error','During block switches the separate track follows the same wrong vehicle.']};
+const names={review:'Base review',journal:'Journal alone',prior:'Earlier speed rule',time4:'Four ages',near4:'Proximity with four ages',aligned:'Longitudinal match',two_axes:'Two-coordinate check',one:'One-vote exclusion',three:'Three-vote exclusion'};
+function update(){
+ let stage=$('stage').value,cond=$('condition').value,link=$('link').value,sub=$('subset').value;
+ const t=data[stage][[cond,link,sub].join('/')],current=stage==='results'?'aligned':stage==='parallel_results'?'two_axes':'one',previous=stage==='fresh_results'?'two_axes':'prior';
+ const a=t[previous],b=t[current],diff=(b.answers-b.errors)-(a.answers-a.errors);
+ $('description').textContent=labels[cond][1]+(sub==='selected'?' Only blocks with close starting positions are shown.':'');
+ $('finding').textContent='Across '+fmt(b.n)+' checks, the '+names[previous].toLowerCase()+' produced '+fmt(a.wrong)+' new errors. The '+names[current].toLowerCase()+' produced '+fmt(b.wrong)+'. '+(diff===0?'Both produced the same number of correct answers.':'The second method gave '+fmt(Math.abs(diff))+(diff<0?' fewer':' more')+' correct answers.');
+ $('rows').innerHTML=Object.entries(names).filter(([k])=>k in t).map(([k,name])=>{const v=t[k],rate=pc(v.answers,v.n);
+ return '<tr class="'+(k===current?'best':'')+'"><td>'+name+'</td><td><span class="bar"><i style="width:'+rate+'"></i></span>'+rate+'</td><td>'+fmt(v.answers)+'</td><td>'+fmt(v.n-v.answers)+'</td><td>'+fmt(v.errors)+'</td><td>'+fmt(v.added)+'</td><td class="'+(v.wrong?'err':'')+'">'+fmt(v.wrong)+'</td></tr>'}).join('');
+ $('caution').textContent='Of '+fmt(b.added)+' new claims, '+fmt(b.shared)+' used speed and '+fmt(b.added-b.shared)+' used the journal. '+fmt(b.errors-b.wrong)+' base errors remained. Zero observed errors in one condition cannot guarantee the same outcome elsewhere.';
+}
+function stageChange(){const st=$('stage').value;
+ $('subset').disabled=st==='results';$('subset').value='all';$('condition').replaceChildren();
+ for(const [k,[label]] of Object.entries(labels))if(data[st][k+'/busy/all'])$('condition').add(new Option(label,k));
+ $('condition').value=st==='results'?'persistent':'near_target';update()}
+function demo(){const x=Number($('pos').value),limit=x+19;$('val').textContent=(x/10).toFixed(1)+' m';$('largest').textContent=(limit/10).toFixed(1)+' m';$('explain').textContent=limit<36?'Below 3.6 m. The other lane is excluded under these assumptions.':'At least 3.6 m. The reading could belong to the other lane.'}
+$('stage').onchange=stageChange;for(const k of ['condition','link','subset'])$(k).onchange=update;
+$('reset').onclick=()=>{$('stage').value='fresh_results';$('link').value='busy';stageChange()};$('pos').oninput=demo;stageChange();demo();
+</script></body></html>

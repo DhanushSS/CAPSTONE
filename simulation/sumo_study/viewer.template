@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>VerdictTrace | SUMO evidence lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#132f3e;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e3d;color:white;border-top:5px solid #18b394;padding:32px 0 31px}main,.wrap{width:min(1120px,93%);margin:auto}main{padding-bottom:50px}
+small,.label{display:block;text-transform:uppercase;letter-spacing:1.15px;font:600 12px/1.5 ui-monospace,monospace;color:#026657}header small{color:#8de6cb}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-1.5px;line-height:1.13;margin:12px 0}header p{color:#c7dbe3;max-width:850px}h2{font-size:23px;margin:4px 0 8px;line-height:1.22;letter-spacing:-.6px}
+p{margin:7px 0 12px;color:#415969;max-width:940px}article,section,.switch{padding:22px 23px;background:white;border:1px solid #d6e3e1;border-radius:12px;margin-top:16px;min-width:0}
+.switch, .line,.barhead{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}.switch{justify-content:start}
+label{display:grid;gap:5px;color:#264653;font-size:14px;font-weight:650}select{color:#163445;font:600 15px system-ui;padding:9px 12px;background:white;border:1px solid #adc6c1;border-radius:7px;max-width:100%}
+#live{margin-left:auto;color:#435b6c;font-size:14px}
+.grid,.twos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.twos{grid-template-columns:1fr 1fr}
+article b,.big{font-size:35px;font-weight:720;letter-spacing:-.8px;display:block}article p{font-size:14px;margin:0}
+.table{overflow:auto;margin:17px 0}table{border-collapse:collapse;min-width:100%;white-space:nowrap;text-align:right}
+th,td{border-bottom:1px solid #dce5e7;padding:10px 12px;font-size:14px}th{background:#123548;color:white;font-size:13px}
+th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}tbody tr:nth-child(even){background:#f4f7f8}tr.focus{background:#d9f4ea!important}tr.bad{background:#fff0e1!important}
+.note{padding:14px 16px;background:#fbeede;color:#774220;border-radius:8px;font-size:15px}.note.good{background:#def2ec;color:#0b604d}
+.track{height:12px;background:#e2ebed;border-radius:3px;overflow:hidden;margin:7px 0 17px}.fill{height:100%;background:#127c69;border-radius:3px}.barhead{font-size:14px;font-weight:600}.barhead span{color:#3f5c6c}
+input{accent-color:#007966;width:100%;height:30px;cursor:pointer}.side{font-size:13px;color:#48616e;margin-top:16px}.casegrid{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0;gap:10px}.casegrid div{background:#eef4f5;padding:12px;border-radius:6px}.casegrid b{font-size:17px}
+:focus-visible{outline:3px solid #287bc9;outline-offset:2px}
+@media(max-width:760px){.twos,.grid{grid-template-columns:1fr;gap:0}.casegrid{grid-template-columns:1fr 1fr}.switch label,.line label{width:100%;min-width:0}select{min-width:0}#live{margin-left:0}section,.switch,article{padding:16px;margin-top:11px}article b{font-size:30px}.label{font-size:11px}.big{font-size:30px}}
+@media print{header{background:white;color:#123}header p,header small{color:#123}section,article{break-inside:avoid}.table{overflow:visible}td,th{font-size:10px;padding:5px}th{background:#eef3f4;color:#123}}
+</style></head><body>
+<header><div class="wrap"><small>VerdictTrace &nbsp; / &nbsp; SUMO + SimPy &nbsp; / &nbsp; 30 Dec 2026</small><h1>What can explain a missing warning?</h1>
+<p>Replay a fixed classifier on simulated traffic. Compare delayed readings, complete sender records and a separate speed measurement. The original vehicle decision stays unchanged.</p></div></header>
+<main>
+<div class="switch"><label>Road and signal timing<select id="road"><option value="signals">Signal corridor</option><option value="express">Express road</option><option value="stops">Full stops · follow-up</option></select></label><label>Delivery<select id="link"><option value="busy">Congested</option><option value="clear">Clear</option></select></label><span id="live" aria-live="polite"></span></div>
+<div class="grid" id="cards"></div>
+<section><small>01 / Compare the evidence</small><h2>How many checkpoints received an explanation?</h2><p>Coverage divides the number answered by 14,400 scheduled checkpoints. Error uses answered cases only. The two extra sources are available to a retrospective analyst under ideal assumptions.</p>
+<div id="bars"></div><div id="summary" class="note"></div><div id="scores" class="table" tabindex="0"></div><p id="risk"></p>
+<p class="side">The study target was at least five percentage points more coverage from late primary data, with added error at or below 1%. Neither extra source counts toward this target. Intervals use 2,000 complete-drive resamples. A dash marks an undefined rate.</p></section>
+<section><div class="line"><div><small>02 / Seven causes</small><h2>Which cases remain unresolved?</h2></div><label>Method<select id="method"></select></label></div>
+<div class="table" id="classes" tabindex="0"></div><p id="traffic"></p><div class="note good" id="pattern"></div></section>
+<div class="twos"><section><small>03 / Wrong vehicle sensitivity</small><h2>What if a reference points to vehicle B?</h2><p>Both original roads together, using the selected delivery setting. This calculation excludes the sender log and the full-stop follow-up.</p>
+<label>Assumed wrong-vehicle rate <span id="rate"></span><input aria-label="Wrong vehicle rate in percent" type="range" id="switch" min="0" max="5" step=".01" value="1"></label><small>Expected error among new reference answers</small><output class="big" id="relative"></output><div id="sensitivity" class="note"></div>
+<p class="side">An exploratory mixture of two recorded conditions. Rates represent assumptions, not observed vehicle matching performance. The ratio divides expected wrong additions by all expected additions.</p></section>
+<section><small>04 / Inspect a checkpoint</small><h2>What did the evidence show?</h2><p>Fixed illustrations from the congested signal corridor. Their selection is independent of the controls above.</p><label>Example<select id="case"><option value="81">False outage</option><option value="16">Wrong vehicle</option><option value="36">Shared source</option><option value="86">Preserved early answer</option></select></label><p class="side" id="caseid"></p><div id="facts" class="casegrid" style="grid-template-columns:1fr 1fr"></div><p id="explanation"></p></section></div>
+<section><small>05 / Interpretation</small><h2>What this simulation establishes</h2>
+<p>The 240 primary traffic seeds each contribute 120 one-second checkpoints. The two delivery conditions repeat those drives. The stop test reuses the original 120 signal seeds with all lights synchronized. Do not add the conditions as independent samples.</p><p>SUMO supplies speed and acceleration. SimPy schedules packets. VerdictTrace defines faults, bounds, source identities and evidence availability. This test covers longitudinal motion. It does not establish field accuracy, measured radio latency, human benefit or independent replication by another team.</p></section></main>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US'),pc=z=>z==null?'—':(100*z).toFixed(2)+'%',pp=z=>(100*z).toFixed(2),ci=x=>x.map(pp).join('–');
+const names={first:'40 ms classifier',single:'Single 100 ms pass',review:'100 ms review',receiver_gap:'Review + receiver silence',source_log:'Review + sender log',reference:'Review + independent speed',combined:'Review + both sources',same_source:'Speed from same source',wrong_actor:'Speed from wrong vehicle'};
+const labels={normal:'Normal',cadence:'Reduced sampling',local:'Local drift',external:'Radio drift',dual:'Dual drift',shared:'Shared source error',outage:'Radio outage',unknown:'Unresolved'};
+function table(head,rows){return '<table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([cls,...row])=>'<tr class="'+cls+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function row(c,n,z){return [c,n,num(z.answers),num(z.correct),num(z.wrong),num(z.withheld),pc(z.coverage),pc(z.error)]}
+function card(n,a,b){return '<article><small>'+n+'</small><b>'+a+'</b><p>'+b+'</p></article>'}
+$('method').innerHTML=Object.keys(names).map(k=>'<option value="'+k+'">'+names[k]+'</option>').join('');
+$('method').value='combined';
+function change(){const q=$('road').value+'_'+$('link').value,g=data.groups[q],m=g.methods,f=m.first,r=m.review,c=m.combined,z=data.network[q],t=m[$('method').value];
+$('live').textContent='120 drives · 14,400 checkpoints'+($('road').value==='stops'?' · paired follow-up':'');
+$('cards').innerHTML=card('Late readings alone','+'+num(r.answers-f.answers),pp(r.change.coverage_gain)+' percentage points above 40 ms')+card('Both extra sources',pc(c.coverage),num(c.answers)+' answers, '+num(c.wrong)+' wrong')+card('False outage calls',num(m.receiver_gap.change.wrong),'From three missing radio packets alone');
+$('bars').innerHTML=['first','review','source_log','combined'].map(k=>'<div class="barhead">'+names[k]+'<span>'+pc(m[k].coverage)+'</span></div><div class="track"><div class="fill" style="width:'+pc(m[k].coverage)+';background:'+(k==='combined'?'#007568':'#3a6981')+'"></div></div>').join('');
+$('summary').textContent='The review gained '+pp(r.change.coverage_gain)+' percentage points (95% interval '+ci(r.change.gain_ci)+'). It missed the five-point target. The two review strategies differed on '+g.comparison.different+' checkpoints.';
+const head=['Method','Answered','Correct','Wrong','Withheld','Coverage','Error'];
+$('scores').innerHTML=table(head,Object.keys(names).map(k=>row(k==='combined'?'focus':k==='wrong_actor'?'bad':'',names[k],m[k])));
+$('risk').textContent='The complete sender log and independent speed measurement added '+num(c.change.added)+' explanations above review ('+ci(c.change.gain_ci)+' percentage points, 95% interval). The wrong-vehicle control added '+num(m.wrong_actor.change.wrong)+' mistakes.';
+$('classes').innerHTML=table(['True cause',...head.slice(1)],Object.keys(t.classes).map(k=>row(k==='shared'?'focus':'',labels[k],t.classes[k])));
+$('traffic').textContent='Across all 10 Hz samples, '+num(z.sent)+' radio packets were sent, '+num(z.lost)+' were lost and '+num(z.beyond100)+' arrived after 100 ms. The 95th percentile for delivered packets was '+z.p95_ms+' ms.';
+$('pattern').textContent='In the two-source review, '+num(c.classes.normal.withheld)+' normal cases remained unresolved. The speed test requires two current readings and a separate measurement tied to the intended vehicle. The log must certify non-transmission.';
+mix()}
+function mix(){const a=data.mixture[$('link').value],p=Number($('switch').value)/100,err=a.wrong*p,den=err+(1-p)*a.good;
+$('rate').textContent=pc(p);$('relative').textContent=pc(err/den);
+$('sensitivity').textContent='The modeled error reaches 1% at a wrong-vehicle rate of '+(100*a.crossover).toFixed(3)+'%. This uses '+num(a.good)+' correct additions with the right vehicle and '+num(a.wrong)+' wrong additions with vehicle B.';}
+function example(){const k=$('case').value,r=data.cases[k];
+$('caseid').textContent='Seed '+r.seed+' · second '+k+' · truth '+labels[r.truth];
+$('facts').innerHTML=[['First answer',r.first],['Single late pass',r.single],['Review + both',r.combined],k==='81'?['Receiver gap',r.receiver_gap]:['Wrong vehicle',r.wrong_actor]].map(([t,a])=>'<div><small>'+t+'</small><b>'+labels[a]+'</b></div>').join('');
+$('explanation').textContent=({'81':'A packet sent at 80.8 s was lost. No packet was scheduled at 80.9 s. The 81.0 s packet arrived 203 ms later. The sender log rules out a source outage.','16':'Both primary speeds were near 8.6 m/s. Vehicle B supplied 13.095 m/s. A reference linked to B would falsely suggest a shared error.','36':'The readings of 8.762 and 8.683 m/s both fell more than 0.32 m/s below the separate reading of 9.094 m/s. The reference exposed the shared source error.','86':'The first pass identified reduced sampling. A later pass alone had too few calibration examples to answer. Preserving the first answer retained a correct explanation.'})[k]}
+for(const k of ['road','link','method'])$(k).onchange=change;
+$('case').onchange=example;$('switch').oninput=mix;change();example();
+</script></body></html>

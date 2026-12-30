@@ -1,0 +1,5 @@
+# Original study manifests record raw file hashes, including CSV line endings.
+** -text
+*.zip binary
+*.pdf binary
+*.gz binary

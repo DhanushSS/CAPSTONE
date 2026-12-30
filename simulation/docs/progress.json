@@ -1,0 +1,115 @@
+{
+  "as_of": "29 December 2026",
+  "scope": "Completed simulation build · local research assessment",
+  "visibility": "Local package. GitHub 6.1.1 was left unchanged.",
+  "items": [
+    {
+      "name": "First working demo",
+      "limit": 25,
+      "before": 25,
+      "now": 25,
+      "done": "Readers, baselines, matched decision replay, independent receiver evidence and integrity checks.",
+      "open": "Initial engineering milestone complete.",
+      "evidence": [
+        "docs/benchmark.md",
+        "reference/summary.json",
+        "results/benchmark.json"
+      ]
+    },
+    {
+      "name": "Attribution and calibration",
+      "limit": 15,
+      "before": 8,
+      "now": 15,
+      "done": "Seven patterns, gradual drift, withheld sessions, reliability calibration, abstention, error curves and a changed motion generator.",
+      "open": "Implementation complete. The model remains advisory because its error changes with the data.",
+      "evidence": [
+        "verdicttrace/lab/attribution.py",
+        "simulation_reference/windows.csv",
+        "simulation_reference/summary.json"
+      ]
+    },
+    {
+      "name": "Fleet corroboration",
+      "limit": 12,
+      "before": 9,
+      "now": 11,
+      "done": "Signed votes, timing, known sources, a pre-event similarity test and a control with a sudden common error.",
+      "open": "One point remains. Trace similarity cannot independently establish that sensors are separate.",
+      "evidence": [
+        "verdicttrace/lab/origins.py",
+        "observer_reference/summary.json",
+        "simulation_reference/summary.json"
+      ]
+    },
+    {
+      "name": "Independent evidence storage",
+      "limit": 12,
+      "before": 4,
+      "now": 12,
+      "done": "Separate witness process, durable queue, persistent signing key, signed receipts, restart, replay, repair and rollback tests.",
+      "open": "Complete for one local computer. Separate physical storage failure domains remain outside the simulation.",
+      "evidence": [
+        "verdicttrace/lab/vault.py",
+        "verdicttrace/lab/vault_worker.py",
+        "verdicttrace/lab/resilience.py"
+      ]
+    },
+    {
+      "name": "Broader policy tests",
+      "limit": 10,
+      "before": 8,
+      "now": 10,
+      "done": "Matched policy trials, repeated seeds, missing data, long drives and 288 end-to-end receiver checks.",
+      "open": "The planned comparisons are complete. None justify automated control.",
+      "evidence": [
+        "docs/final-protocol.md",
+        "history_reference/summary.json",
+        "verdicttrace/lab/drives.py",
+        "verdicttrace/lab/incidents.py"
+      ]
+    },
+    {
+      "name": "Investigator and dashboard",
+      "limit": 8,
+      "before": 3,
+      "now": 7,
+      "done": "Offline viewer, read-only questions, evidence references, exercise with export and scripted navigation checks.",
+      "open": "One point remains for a measured study with independent users.",
+      "evidence": [
+        "simulation_reference/lab.html",
+        "simulation_reference/reports.json",
+        "tests/lab-ui.cjs"
+      ]
+    },
+    {
+      "name": "Held-out tests and profiling",
+      "limit": 13,
+      "before": 5,
+      "now": 12,
+      "done": "Independent sessions, changed motion, two urban evaluations, 200 external speed traces under seven injected conditions and resource measurements.",
+      "open": "One point remains for an independent simulator that provides both matched sensor streams and reference labels. Here only the underlying speed trajectories are external.",
+      "evidence": [
+        "results/urban_holdout.json",
+        "external_check.py",
+        "simulation_reference/summary.json",
+        "urban_pairs.py",
+        "results/urban_pairs.json"
+      ]
+    },
+    {
+      "name": "Reproducibility",
+      "limit": 5,
+      "before": 3,
+      "now": 4,
+      "done": "One-command checks, pinned inputs, fresh replay, clean extraction, handover documentation and a second Python interpreter.",
+      "open": "One point remains for a rerun on a second computer.",
+      "evidence": [
+        "verdicttrace_lab.py",
+        "README.md",
+        "requirements-signed.txt",
+        "tests/test_final_lab.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "block_glitch/busy": {
+    "all_three": {
+      "all_errors": 175,
+      "answered": 18960,
+      "correct": 18785,
+      "n": 36000,
+      "speed_claims": 3630,
+      "wrong_added": 172
+    },
+    "one_of_three": {
+      "all_errors": 176,
+      "answered": 19113,
+      "correct": 18937,
+      "n": 36000,
+      "speed_claims": 3783,
+      "wrong_added": 173
+    },
+    "single": {
+      "all_errors": 203,
+      "answered": 19790,
+      "correct": 19587,
+      "n": 36000,
+      "speed_claims": 4460,
+      "wrong_added": 200
+    }
+  },
+  "block_glitch/clear": {
+    "all_three": {
+      "all_errors": 175,
+      "answered": 22338,
+      "correct": 22163,
+      "n": 36000,
+      "speed_claims": 4027,
+      "wrong_added": 173
+    },
+    "one_of_three": {
+      "all_errors": 177,
+      "answered": 22467,
+      "correct": 22290,
+      "n": 36000,
+      "speed_claims": 4156,
+      "wrong_added": 175
+    },
+    "single": {
+      "all_errors": 178,
+      "answered": 22802,
+      "correct": 22624,
+      "n": 36000,
+      "speed_claims": 4491,
+      "wrong_added": 176
+    }
+  },
+  "blocks/busy": {
+    "all_three": {
+      "all_errors": 3,
+      "answered": 18749,
+      "correct": 18746,
+      "n": 36000,
+      "speed_claims": 3419,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 3,
+      "answered": 18899,
+      "correct": 18896,
+      "n": 36000,
+      "speed_claims": 3569,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 3,
+      "answered": 19542,
+      "correct": 19539,
+      "n": 36000,
+      "speed_claims": 4212,
+      "wrong_added": 0
+    }
+  },
+  "blocks/clear": {
+    "all_three": {
+      "all_errors": 2,
+      "answered": 22123,
+      "correct": 22121,
+      "n": 36000,
+      "speed_claims": 3812,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 2,
+      "answered": 22248,
+      "correct": 22246,
+      "n": 36000,
+      "speed_claims": 3937,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 2,
+      "answered": 22578,
+      "correct": 22576,
+      "n": 36000,
+      "speed_claims": 4267,
+      "wrong_added": 0
+    }
+  },
+  "isolated_glitch/busy": {
+    "all_three": {
+      "all_errors": 3,
+      "answered": 18796,
+      "correct": 18793,
+      "n": 36000,
+      "speed_claims": 3466,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 3,
+      "answered": 18943,
+      "correct": 18940,
+      "n": 36000,
+      "speed_claims": 3613,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 533,
+      "answered": 20135,
+      "correct": 19602,
+      "n": 36000,
+      "speed_claims": 4805,
+      "wrong_added": 530
+    }
+  },
+  "isolated_glitch/clear": {
+    "all_three": {
+      "all_errors": 2,
+      "answered": 22175,
+      "correct": 22173,
+      "n": 36000,
+      "speed_claims": 3864,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 2,
+      "answered": 22297,
+      "correct": 22295,
+      "n": 36000,
+      "speed_claims": 3986,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 519,
+      "answered": 23158,
+      "correct": 22639,
+      "n": 36000,
+      "speed_claims": 4847,
+      "wrong_added": 517
+    }
+  },
+  "near_coupled/busy": {
+    "all_three": {
+      "all_errors": 1036,
+      "answered": 19538,
+      "correct": 18502,
+      "n": 36000,
+      "speed_claims": 4208,
+      "wrong_added": 1033
+    },
+    "one_of_three": {
+      "all_errors": 1084,
+      "answered": 19722,
+      "correct": 18638,
+      "n": 36000,
+      "speed_claims": 4392,
+      "wrong_added": 1081
+    },
+    "single": {
+      "all_errors": 1378,
+      "answered": 20577,
+      "correct": 19199,
+      "n": 36000,
+      "speed_claims": 5247,
+      "wrong_added": 1375
+    }
+  },
+  "near_coupled/clear": {
+    "all_three": {
+      "all_errors": 1038,
+      "answered": 22869,
+      "correct": 21831,
+      "n": 36000,
+      "speed_claims": 4558,
+      "wrong_added": 1036
+    },
+    "one_of_three": {
+      "all_errors": 1070,
+      "answered": 23016,
+      "correct": 21946,
+      "n": 36000,
+      "speed_claims": 4705,
+      "wrong_added": 1068
+    },
+    "single": {
+      "all_errors": 1210,
+      "answered": 23439,
+      "correct": 22229,
+      "n": 36000,
+      "speed_claims": 5128,
+      "wrong_added": 1208
+    }
+  },
+  "near_target/busy": {
+    "all_three": {
+      "all_errors": 3,
+      "answered": 18505,
+      "correct": 18502,
+      "n": 36000,
+      "speed_claims": 3175,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 3,
+      "answered": 18641,
+      "correct": 18638,
+      "n": 36000,
+      "speed_claims": 3311,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 3,
+      "answered": 19202,
+      "correct": 19199,
+      "n": 36000,
+      "speed_claims": 3872,
+      "wrong_added": 0
+    }
+  },
+  "near_target/clear": {
+    "all_three": {
+      "all_errors": 2,
+      "answered": 21833,
+      "correct": 21831,
+      "n": 36000,
+      "speed_claims": 3522,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 2,
+      "answered": 21948,
+      "correct": 21946,
+      "n": 36000,
+      "speed_claims": 3637,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 2,
+      "answered": 22231,
+      "correct": 22229,
+      "n": 36000,
+      "speed_claims": 3920,
+      "wrong_added": 0
+    }
+  },
+  "overstated/busy": {
+    "all_three": {
+      "all_errors": 27,
+      "answered": 18529,
+      "correct": 18502,
+      "n": 36000,
+      "speed_claims": 3199,
+      "wrong_added": 24
+    },
+    "one_of_three": {
+      "all_errors": 252,
+      "answered": 18890,
+      "correct": 18638,
+      "n": 36000,
+      "speed_claims": 3560,
+      "wrong_added": 249
+    },
+    "single": {
+      "all_errors": 415,
+      "answered": 19614,
+      "correct": 19199,
+      "n": 36000,
+      "speed_claims": 4284,
+      "wrong_added": 412
+    }
+  },
+  "overstated/clear": {
+    "all_three": {
+      "all_errors": 31,
+      "answered": 21862,
+      "correct": 21831,
+      "n": 36000,
+      "speed_claims": 3551,
+      "wrong_added": 29
+    },
+    "one_of_three": {
+      "all_errors": 262,
+      "answered": 22208,
+      "correct": 21946,
+      "n": 36000,
+      "speed_claims": 3897,
+      "wrong_added": 260
+    },
+    "single": {
+      "all_errors": 385,
+      "answered": 22614,
+      "correct": 22229,
+      "n": 36000,
+      "speed_claims": 4303,
+      "wrong_added": 383
+    }
+  },
+  "reference_ok/busy": {
+    "all_three": {
+      "all_errors": 3,
+      "answered": 18800,
+      "correct": 18797,
+      "n": 36000,
+      "speed_claims": 3470,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 3,
+      "answered": 18950,
+      "correct": 18947,
+      "n": 36000,
+      "speed_claims": 3620,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 3,
+      "answered": 19599,
+      "correct": 19596,
+      "n": 36000,
+      "speed_claims": 4269,
+      "wrong_added": 0
+    }
+  },
+  "reference_ok/clear": {
+    "all_three": {
+      "all_errors": 2,
+      "answered": 22179,
+      "correct": 22177,
+      "n": 36000,
+      "speed_claims": 3868,
+      "wrong_added": 0
+    },
+    "one_of_three": {
+      "all_errors": 2,
+      "answered": 22304,
+      "correct": 22302,
+      "n": 36000,
+      "speed_claims": 3993,
+      "wrong_added": 0
+    },
+    "single": {
+      "all_errors": 2,
+      "answered": 22635,
+      "correct": 22633,
+      "n": 36000,
+      "speed_claims": 4324,
+      "wrong_added": 0
+    }
+  },
+  "split/busy": {
+    "all_three": {
+      "all_errors": 1033,
+      "answered": 19535,
+      "correct": 18502,
+      "n": 36000,
+      "speed_claims": 4205,
+      "wrong_added": 1030
+    },
+    "one_of_three": {
+      "all_errors": 1081,
+      "answered": 19719,
+      "correct": 18638,
+      "n": 36000,
+      "speed_claims": 4389,
+      "wrong_added": 1078
+    },
+    "single": {
+      "all_errors": 1379,
+      "answered": 20578,
+      "correct": 19199,
+      "n": 36000,
+      "speed_claims": 5248,
+      "wrong_added": 1376
+    }
+  },
+  "split/clear": {
+    "all_three": {
+      "all_errors": 1038,
+      "answered": 22869,
+      "correct": 21831,
+      "n": 36000,
+      "speed_claims": 4558,
+      "wrong_added": 1036
+    },
+    "one_of_three": {
+      "all_errors": 1070,
+      "answered": 23016,
+      "correct": 21946,
+      "n": 36000,
+      "speed_claims": 4705,
+      "wrong_added": 1068
+    },
+    "single": {
+      "all_errors": 1211,
+      "answered": 23440,
+      "correct": 22229,
+      "n": 36000,
+      "speed_claims": 5129,
+      "wrong_added": 1209
+    }
+  }
+}

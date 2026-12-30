@@ -1,0 +1,157 @@
+Python 3.12.16 • cryptography 50.0.0
+
+Running python3 -m unittest discover -s tests
+.........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 169 tests in 8.904s
+
+OK
+
+Running python3 project_status.py
+Completed simulation build · local research assessment • 29 December 2026
+Estimated engineering progress 96% • previous 65%
+First working demo                 25 / 25     100%
+Attribution and calibration        15 / 15     100%
+Fleet corroboration                11 / 12      92%
+Independent evidence storage       12 / 12     100%
+Broader policy tests               10 / 10     100%
+Investigator and dashboard          7 /  8      88%
+Held-out tests and profiling       12 / 13      92%
+Reproducibility                     4 /  5      80%
+Local package. GitHub 6.1.1 was left unchanged.
+Manual planning estimate only. File checks do not award points or verify signatures.
+./docs/status.html
+
+Running python3 verdicttrace_lab.py --verify-example
+200 simulation drives  |  288 evidence windows
+holdout     2411/4800 answered (50.23%)  |  20 errors (0.83% of answers)
+transfer    1565/4800 answered (32.60%)  |  124 errors (7.92% of answers)
+2604/2604 matching citations  |  98 unknown deliveries
+1 requested hold(s) still arrived. The model and votes are advisory.
+PASS • signatures, regenerated drives, model, controls, citations, table and offline page
+Urban aggregate checked against pinned bytes. Raw data evaluation is separate.
+
+Running node tests/lab-ui.cjs
+Offline lab OK • 288 windows, 2,604 references, 12 threshold views and 10 exercise prompts
+
+Running node tests/status-ui.cjs
+8 progress areas and 32 observer views verified.
+
+Running node tests/history-ui.cjs
+13 timing filters, 925 changed requests and 213 matched twin pairs passed.
+
+Running node tests/simulation-ui.cjs
+Queue navigation checked for 1113 marked cases.
+All 12720 policy views and 1440 paired comparisons passed.
+
+Running node tests/ui-check.cjs reference/replay.html
+Replay logic OK for 288 policy selections plus reveal and reset
+
+Running python3 rehearse.py
+Frozen records | 96 verified
+Witness signature | verified
+Fresh replay | 96 events and all exported data matched
+v2x_only     | valid stops  0 | malicious stops 20 | unresolved 8
+time_only    | valid stops 10 | malicious stops 20 | unresolved 8
+event_match  | valid stops  0 | malicious stops 20 | unresolved 8
+This checks reproducibility on fixed synthetic inputs only.
+
+Running python3 simulate.py --verify-example
+Both receipts, source records, policy replays and summaries verified.
+Receipt signatures checked.
+
+Original  |  1,680 simulated warning trials
+Policy        Valid held     Misleading held    Fault held    Review markers
+radio         98/960         122/600            80/120        0
+clock         236/960        185/600            80/120        0
+track         183/960        184/600            80/120        0
+
+Follow-up  |  1,920 simulated warning trials
+Policy        Valid held     Misleading held    Fault held    Review markers
+radio         192/1080       208/720            80/120        0
+track         259/1080       263/720            80/120        0
+wide          80/1080        160/720            80/120        0
+cautious      0/1080         77/720             77/120        1,113
+Held counts require receiver evidence. Unknown outcomes remain unresolved.
+Signed witness decisions 1260/1680. Wrong among decisive 90.
+
+Running python3 gap_study.py --verify-example
+Signed study, historical replay, group digests, counts, CSV and display verified.
+
+Seed 612031 • 23,400 simulated cases
+Policy       Valid stops   Misleading   Faults   Unknown   Review
+current               78          237       78     5,200   21,009
+last               2,997        3,105    1,020     5,200   10,962
+100                  156          475      143     5,200   20,435
+200                  220          617      175     5,200   20,084
+300                  270          749      175     5,200   19,821
+
+Seed 612032 • 23,400 simulated cases
+Policy       Valid stops   Misleading   Faults   Unknown   Review
+current               74          232       77     5,200   21,024
+last               2,993        3,061      998     5,200   11,061
+100                  151          465      137     5,200   20,463
+200                  218          612      169     5,200   20,088
+300                  264          734      169     5,200   19,829
+
+Seed 612033 • 23,400 simulated cases
+Policy       Valid stops   Misleading   Faults   Unknown   Review
+current               73          229       77     5,200   21,024
+last               2,893        3,115    1,031     5,200   11,010
+100                  150          466      137     5,200   20,461
+200                  215          613      165     5,200   20,097
+300                  269          749      165     5,200   19,801
+Adoption criteria unmet or incomplete. Original gate unchanged.
+
+Running python3 observer_study.py --verify-example
+Signed study, original inputs, claims, results and CSV verified.
+1,146 cases, 9,168 condition comparisons, 33,234 signed claims
+
+Seed 731041
+Condition          Pairs resolved    Wrong    No answer    Genuine / misleading stops
+independent         113/120           1          6         0 / 79
+one_missing         101/120           0         20         0 / 77
+two_missing           0/120           0        240         0 / 0
+two_late              0/120           0        240         0 / 0
+severe_noise         73/120          13         37         5 / 65
+shared                0/120           0        240         0 / 0
+three_copies          0/120           0        240         0 / 0
+hidden                0/120         120          0         6 / 6
+
+Seed 731042
+Condition          Pairs resolved    Wrong    No answer    Genuine / misleading stops
+independent         113/120           1          6         1 / 80
+one_missing         100/120           1         23         1 / 74
+two_missing           0/120           0        240         0 / 0
+two_late              0/120           0        240         0 / 0
+severe_noise         71/120          13         37         3 / 64
+shared                0/120           0        240         0 / 0
+three_copies          0/120           0        240         0 / 0
+hidden                0/120         120          0         3 / 3
+
+Seed 731043
+Condition          Pairs resolved    Wrong    No answer    Genuine / misleading stops
+independent         112/120           1          7         0 / 78
+one_missing          89/120           0         32         0 / 65
+two_missing           0/120           0        240         0 / 0
+two_late              0/120           0        240         0 / 0
+severe_noise         62/120          14         48         4 / 59
+shared                0/120           0        240         0 / 0
+three_copies          0/120           0        240         0 / 0
+hidden                0/120         120          0         4 / 4
+
+Seed 612031 • historical pairs
+Condition          Pairs resolved    Wrong    No answer    Genuine / misleading stops
+independent         200/213           2         11         2 / 139
+one_missing         159/213           2         56         2 / 125
+two_missing           0/213           0        426         0 / 0
+two_late              0/213           0        426         0 / 0
+severe_noise        143/213          22         53         6 / 114
+shared                0/213           0        426         0 / 0
+three_copies          0/213           0        426         0 / 0
+hidden                0/213         213          0         3 / 3
+
+Each pair requires both labels correct. Stops are hypothetical. The original gate is unchanged.
+Study checks {'three_seeds': True, 'more_misleading_stops': True, 'no_extra_genuine_requests': False, 'no_wrong_hidden': False}
+Pinned aggregate verified. Raw external archives were outside this check.
+All requested offline checks passed.

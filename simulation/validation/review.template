@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>VerdictTrace · Independent review</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f3;color:#122f40;margin:0;font:16px/1.55 system-ui,sans-serif}header{background:#122f40;color:white;border-top:5px solid #49caa8;padding:18px 5%;font-weight:700}header span{color:#88e4cb;margin-left:12px;font-size:14px}
+main{width:min(92%,760px);margin:5vh auto}article{background:#fff;padding:clamp(18px,4vw,35px);border:1px solid #d5e0e3;border-radius:16px}h1{font-size:clamp(25px,4.4vw,35px);letter-spacing:-1px;line-height:1.18;margin:8px 0 16px}h2{font-size:17px}h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#066956;margin:0}p{color:#465c67}
+button{padding:13px 16px;min-height:46px;border:1px solid #c6d4d6;color:#133240;background:white;cursor:pointer;font-size:15px;font-weight:600;border-radius:9px;text-align:left}button:hover,button[aria-pressed=true]{background:#d9f3ec;border-color:#026b59}button.primary{color:white;background:#076653;border-color:#076653}button:disabled{opacity:.47;cursor:default}button:focus-visible{outline:3px solid #d06839;outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f6;border-left:4px solid #22866c;padding:16px;font:15px/1.65 ui-monospace,monospace}#answers{display:grid;gap:7px;margin:18px 0}.bar{height:5px;background:#def0ef;margin-bottom:22px}.bar i{height:5px;display:block;background:#00725e}small{color:#4a606e;display:block;margin:16px 0}.inline{display:flex;flex-wrap:wrap;gap:10px}summary{cursor:pointer;font-weight:600}input{width:18px;height:18px}label{display:block;margin:16px 0}</style>
+<header>VerdictTrace <span>Independent review</span></header>
+<main><noscript>Enable JavaScript to complete this offline exercise.</noscript>
+<article id="welcome">
+<h3>Simulation only · 10 short traces</h3><h1>Did the message arrive?</h1>
+<p>Read each short log and select the outcome supported by the evidence. This voluntary exercise compares two ways of presenting a simulated trace. It should take about three minutes. Please take it once, without consulting other material.</p>
+<p>Each record contains a gate request. A request alone cannot prove delivery or a stop. The receiver deadline is 1,100 milliseconds. Use the reference below whenever you need it.</p>
+<p>Your choices, time per trace, display format and a random session identifier stay in this tab. No names, account details or device identifiers are collected. The only way to share results is to download the file and give it to the organizer. You may stop at any time by closing the tab.</p>
+<label><input type="checkbox" id="consent"> I understand the task and choose to participate.</label>
+<button id="begin" class="primary" disabled>Begin review</button></article>
+<article id="review" hidden><div class="bar"><i id="meter"></i></div><h3 id="counter"></h3>
+<h1>Which outcome does the log support?</h1><pre id="record" aria-live="polite"></pre>
+<div id="answers"></div><button id="advance" class="primary" disabled>Save and continue</button></article>
+<article id="done" hidden><h3>Review complete</h3><h1>Thank you for reviewing ten traces.</h1><p>Your answers are ready. If you choose to share them, save the JSON file and return it to the organizer. Nothing has been sent.</p>
+<button id="save" class="primary">Save my responses</button></article>
+<article style="margin-top:16px"><details open><summary>Outcome reference</summary>
+<p><b>On time</b> — receive at or before 1,100 ms.<br><b>Late</b> — receive after 1,100 ms.<br><b>Stopped</b> — gate_stop confirms that the gate stopped the message.<br><b>Lost</b> — channel_loss after forwarding.<br><b>Unknown</b> — no conclusive event or unavailable receiver log.</p>
+<small>ALLOW requests a pass. QUARANTINE requests a hold. NO_INPUT means no current message. Forwarding alone leaves delivery unresolved.</small></details></article></main>
+<script>
+"use strict";
+const cases=@@CASES@@;
+const $=id=>document.getElementById(id),labels={received:'On time',late:'Late',blocked:'Stopped',lost:'Lost',unknown:'Unknown'};
+const response={protocol:"vt-review-1",id:"",arm:0,answers:[]};
+let choice=null,started=0;
+$('consent').onchange=()=>{$('begin').disabled=!$('consent').checked};
+$('begin').onclick=()=>{
+ if(!$('consent').checked||response.id)return;
+ const bytes=crypto.getRandomValues(new Uint8Array(12));
+ response.id=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ response.arm=bytes[0]%2;
+ $('welcome').hidden=true;$('review').hidden=false;show()
+};
+function show(){
+ const i=response.answers.length;
+ if(i===cases.length){$('review').hidden=true;$('done').hidden=false;return}
+ const r=cases[i],fmt=(i+response.arm)%2?'guided':'raw';
+ $('meter').style.width=(10*(i+1))+'%';
+ $('counter').textContent='Trace '+(i+1)+' of 10';
+ $('record').textContent=r[fmt];
+ choice=null;$('advance').disabled=true;$('advance').textContent=i===9?'Finish review':'Save and continue';
+ $('answers').replaceChildren();
+ for(const [key,label] of Object.entries(labels)){
+  const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>{choice=key;for(const t of $('answers').children)t.setAttribute('aria-pressed',String(t===b));$('advance').disabled=false};
+  $('answers').appendChild(b)
+ }
+ started=performance.now()
+}
+$('advance').onclick=()=>{
+ if(!choice||response.answers.length>=10)return;
+ const i=response.answers.length;
+ response.answers.push({case:cases[i].id,format:(i+response.arm)%2?'guided':'raw',choice,ms:Math.round(performance.now()-started)});
+ choice=null;show()
+};
+$('save').onclick=()=>{
+ if(response.answers.length!==10)return;
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(response)],{type:'application/json'}));
+ link.download='VT-review-'+response.id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+</script></html>

@@ -1,0 +1,1745 @@
+{
+  "clean/recovered": {
+    "observed": [
+      {
+        "local": 382897,
+        "log": "Y",
+        "packet_x": 1470191753,
+        "radio": 402773,
+        "reference": 16327925,
+        "track_x": 1470021668
+      },
+      {
+        "local": 368245,
+        "log": "Y",
+        "packet_x": 1471877980,
+        "radio": 221817,
+        "reference": 16137911,
+        "track_x": null
+      },
+      {
+        "local": 255217,
+        "log": "Y",
+        "packet_x": 1473159034,
+        "radio": null,
+        "reference": 16230049,
+        "track_x": 1472649058
+      },
+      {
+        "local": 231842,
+        "log": "Y",
+        "packet_x": 1475462863,
+        "radio": 324846,
+        "reference": 16349248,
+        "track_x": 1475392126
+      },
+      {
+        "local": 269787,
+        "log": "Y",
+        "packet_x": 1477232982,
+        "radio": 129081,
+        "reference": 16218240,
+        "track_x": 1477897497
+      },
+      {
+        "local": 281635,
+        "log": "Y",
+        "packet_x": 1480432494,
+        "radio": 126500,
+        "reference": 16207427,
+        "track_x": 1478439778
+      },
+      {
+        "local": 208989,
+        "log": "Y",
+        "packet_x": 1479121933,
+        "radio": 210833,
+        "reference": 16022545,
+        "track_x": null
+      },
+      {
+        "local": 277236,
+        "log": "Y",
+        "packet_x": 1481338761,
+        "radio": 240002,
+        "reference": 16137237,
+        "track_x": 1481262484
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "clean",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 117,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "clean/withheld": {
+    "observed": [
+      {
+        "local": 8424761,
+        "log": "Y",
+        "packet_x": 593426835,
+        "radio": null,
+        "reference": 9698611,
+        "track_x": 594695125
+      },
+      {
+        "local": 8238645,
+        "log": "Y",
+        "packet_x": 596938649,
+        "radio": 8153252,
+        "reference": 9775315,
+        "track_x": 594379145
+      },
+      {
+        "local": 7946480,
+        "log": "Y",
+        "packet_x": 596088483,
+        "radio": 8007515,
+        "reference": 9709462,
+        "track_x": 596655919
+      },
+      {
+        "local": 7624169,
+        "log": "Y",
+        "packet_x": 598958121,
+        "radio": 7581885,
+        "reference": 9667066,
+        "track_x": 598116671
+      },
+      {
+        "local": 7353515,
+        "log": "Y",
+        "packet_x": 598674776,
+        "radio": null,
+        "reference": 9677272,
+        "track_x": 598601967
+      },
+      {
+        "local": 7282016,
+        "log": "Y",
+        "packet_x": 598507400,
+        "radio": 7284953,
+        "reference": 9669756,
+        "track_x": 599720503
+      },
+      {
+        "local": 6864452,
+        "log": "Y",
+        "packet_x": 600362342,
+        "radio": 6847781,
+        "reference": 9847462,
+        "track_x": null
+      },
+      {
+        "local": 6750648,
+        "log": "Y",
+        "packet_x": 601101350,
+        "radio": 6763254,
+        "reference": 9766068,
+        "track_x": 600295740
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "clean",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 11,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "coupled/avoided": {
+    "observed": [
+      {
+        "local": 15785987,
+        "log": "Y",
+        "packet_x": 1076088033,
+        "radio": 15778829,
+        "reference": 136813,
+        "track_x": 1074791659
+      },
+      {
+        "local": 15835731,
+        "log": "Y",
+        "packet_x": 1074271829,
+        "radio": 15833861,
+        "reference": -19062,
+        "track_x": 1075418743
+      },
+      {
+        "local": 15716919,
+        "log": "Y",
+        "packet_x": 1075879179,
+        "radio": 15749905,
+        "reference": -40541,
+        "track_x": 1075738611
+      },
+      {
+        "local": 15665602,
+        "log": "Y",
+        "packet_x": 1076379908,
+        "radio": null,
+        "reference": -45804,
+        "track_x": 1076270565
+      },
+      {
+        "local": 15805997,
+        "log": "Y",
+        "packet_x": 1076926677,
+        "radio": 15824228,
+        "reference": 91604,
+        "track_x": 1076995707
+      },
+      {
+        "local": 15774284,
+        "log": "Y",
+        "packet_x": 1074561464,
+        "radio": 15839984,
+        "reference": 48272,
+        "track_x": 1076360476
+      },
+      {
+        "local": 15760122,
+        "log": "Y",
+        "packet_x": 1076264724,
+        "radio": 15641876,
+        "reference": -13033,
+        "track_x": 1075175015
+      },
+      {
+        "local": 15780649,
+        "log": "Y",
+        "packet_x": 1074781985,
+        "radio": 15722988,
+        "reference": -127104,
+        "track_x": 1076530087
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "coupled",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 119,
+      "seed": 620027,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "normal"
+    }
+  },
+  "coupled/error": {
+    "observed": [
+      {
+        "local": 77518,
+        "log": "Y",
+        "packet_x": 507488239,
+        "radio": 29014,
+        "reference": 7109386,
+        "track_x": 506381976
+      },
+      {
+        "local": 100037,
+        "log": "Y",
+        "packet_x": 508246649,
+        "radio": 24541,
+        "reference": 6844264,
+        "track_x": 507723941
+      },
+      {
+        "local": -79223,
+        "log": "Y",
+        "packet_x": null,
+        "radio": -115344,
+        "reference": null,
+        "track_x": 508757261
+      },
+      {
+        "local": 48248,
+        "log": "Y",
+        "packet_x": 509004559,
+        "radio": -47565,
+        "reference": 6403864,
+        "track_x": 508840048
+      },
+      {
+        "local": -6836,
+        "log": "?",
+        "packet_x": 508873819,
+        "radio": -113130,
+        "reference": 5987573,
+        "track_x": 507740847
+      },
+      {
+        "local": -55363,
+        "log": "Y",
+        "packet_x": 508410846,
+        "radio": 39473,
+        "reference": 5933152,
+        "track_x": 510340664
+      },
+      {
+        "local": 69222,
+        "log": "Y",
+        "packet_x": null,
+        "radio": -65606,
+        "reference": null,
+        "track_x": 510146811
+      },
+      {
+        "local": -30683,
+        "log": "Y",
+        "packet_x": 510047498,
+        "radio": -57450,
+        "reference": 5381886,
+        "track_x": 510772692
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "coupled",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "shared",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 16,
+      "seed": 620005,
+      "spacing": "middle",
+      "time4": "shared",
+      "truth": "dual"
+    }
+  },
+  "coupled/recovered": {
+    "observed": [
+      {
+        "local": 382897,
+        "log": "Y",
+        "packet_x": 1470191753,
+        "radio": 402773,
+        "reference": 16327925,
+        "track_x": 1470021668
+      },
+      {
+        "local": 368245,
+        "log": "Y",
+        "packet_x": 1470260353,
+        "radio": 221817,
+        "reference": 16176148,
+        "track_x": null
+      },
+      {
+        "local": 255217,
+        "log": "Y",
+        "packet_x": 1471538382,
+        "radio": null,
+        "reference": 16199797,
+        "track_x": 1472649058
+      },
+      {
+        "local": 231842,
+        "log": "?",
+        "packet_x": 1473844808,
+        "radio": 324846,
+        "reference": 16375219,
+        "track_x": 1475392126
+      },
+      {
+        "local": 269787,
+        "log": "Y",
+        "packet_x": 1475616689,
+        "radio": 129081,
+        "reference": 16235860,
+        "track_x": 1477897497
+      },
+      {
+        "local": 281635,
+        "log": "Y",
+        "packet_x": 1478811403,
+        "radio": 126500,
+        "reference": 16159449,
+        "track_x": 1478439778
+      },
+      {
+        "local": 208989,
+        "log": "Y",
+        "packet_x": 1479121933,
+        "radio": 210833,
+        "reference": 16022545,
+        "track_x": null
+      },
+      {
+        "local": 277236,
+        "log": "Y",
+        "packet_x": 1481338761,
+        "radio": 240002,
+        "reference": 16137237,
+        "track_x": 1481262484
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "coupled",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 117,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "coupled/withheld": {
+    "observed": [
+      {
+        "local": 8424761,
+        "log": "Y",
+        "packet_x": 592449922,
+        "radio": null,
+        "reference": 9686348,
+        "track_x": 594695125
+      },
+      {
+        "local": 8238645,
+        "log": "Y",
+        "packet_x": 595963794,
+        "radio": 8153252,
+        "reference": 9795899,
+        "track_x": 594379145
+      },
+      {
+        "local": 7946480,
+        "log": "?",
+        "packet_x": 595113756,
+        "radio": 8007515,
+        "reference": 9710740,
+        "track_x": 596655919
+      },
+      {
+        "local": 7624169,
+        "log": "Y",
+        "packet_x": 598958121,
+        "radio": 7581885,
+        "reference": 9667066,
+        "track_x": 598116671
+      },
+      {
+        "local": 7353515,
+        "log": "Y",
+        "packet_x": 598674776,
+        "radio": null,
+        "reference": 9677272,
+        "track_x": 598601967
+      },
+      {
+        "local": 7282016,
+        "log": "Y",
+        "packet_x": 597534661,
+        "radio": 7284953,
+        "reference": 9660191,
+        "track_x": 599720503
+      },
+      {
+        "local": 6864452,
+        "log": "Y",
+        "packet_x": 600362342,
+        "radio": 6847781,
+        "reference": 9847462,
+        "track_x": null
+      },
+      {
+        "local": 6750648,
+        "log": "Y",
+        "packet_x": 600130928,
+        "radio": 6763254,
+        "reference": 9843880,
+        "track_x": 600295740
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "coupled",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 11,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "mixed/recovered": {
+    "observed": [
+      {
+        "local": 382897,
+        "log": "Y",
+        "packet_x": 1066391655,
+        "radio": 402773,
+        "reference": 444271,
+        "track_x": 1470021668
+      },
+      {
+        "local": 368245,
+        "log": "Y",
+        "packet_x": 1470260353,
+        "radio": 221817,
+        "reference": 16176148,
+        "track_x": null
+      },
+      {
+        "local": 255217,
+        "log": "Y",
+        "packet_x": 1471538382,
+        "radio": null,
+        "reference": 16199797,
+        "track_x": 1472649058
+      },
+      {
+        "local": 231842,
+        "log": "?",
+        "packet_x": 1473844808,
+        "radio": 324846,
+        "reference": 16375219,
+        "track_x": 1475392126
+      },
+      {
+        "local": 269787,
+        "log": "Y",
+        "packet_x": 1475616689,
+        "radio": 129081,
+        "reference": 16235860,
+        "track_x": 1477897497
+      },
+      {
+        "local": 281635,
+        "log": "Y",
+        "packet_x": 1478811403,
+        "radio": 126500,
+        "reference": 16159449,
+        "track_x": 1478439778
+      },
+      {
+        "local": 208989,
+        "log": "Y",
+        "packet_x": 1479121933,
+        "radio": 210833,
+        "reference": 16022545,
+        "track_x": null
+      },
+      {
+        "local": 277236,
+        "log": "Y",
+        "packet_x": 1481338761,
+        "radio": 240002,
+        "reference": 16137237,
+        "track_x": 1481262484
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "mixed",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 117,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "mixed/withheld": {
+    "observed": [
+      {
+        "local": 8424761,
+        "log": "Y",
+        "packet_x": 592449922,
+        "radio": null,
+        "reference": 9686348,
+        "track_x": 594695125
+      },
+      {
+        "local": 8238645,
+        "log": "Y",
+        "packet_x": 595963794,
+        "radio": 8153252,
+        "reference": 9795899,
+        "track_x": 594379145
+      },
+      {
+        "local": 7946480,
+        "log": "?",
+        "packet_x": 595113756,
+        "radio": 8007515,
+        "reference": 9710740,
+        "track_x": 596655919
+      },
+      {
+        "local": 7624169,
+        "log": "Y",
+        "packet_x": 598958121,
+        "radio": 7581885,
+        "reference": 9667066,
+        "track_x": 598116671
+      },
+      {
+        "local": 7353515,
+        "log": "Y",
+        "packet_x": 598674776,
+        "radio": null,
+        "reference": 9677272,
+        "track_x": 598601967
+      },
+      {
+        "local": 7282016,
+        "log": "Y",
+        "packet_x": 597534661,
+        "radio": 7284953,
+        "reference": 9660191,
+        "track_x": 599720503
+      },
+      {
+        "local": 6864452,
+        "log": "Y",
+        "packet_x": 600362342,
+        "radio": 6847781,
+        "reference": 9847462,
+        "track_x": null
+      },
+      {
+        "local": 6750648,
+        "log": "Y",
+        "packet_x": 600130928,
+        "radio": 6763254,
+        "reference": 9843880,
+        "track_x": 600295740
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "mixed",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 11,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "persistent/avoided": {
+    "observed": [
+      {
+        "local": 77518,
+        "log": "Y",
+        "packet_x": 507488239,
+        "radio": 29014,
+        "reference": 7109386,
+        "track_x": 535126805
+      },
+      {
+        "local": 100037,
+        "log": "Y",
+        "packet_x": 508246649,
+        "radio": 24541,
+        "reference": 6844264,
+        "track_x": 535795253
+      },
+      {
+        "local": -79223,
+        "log": "Y",
+        "packet_x": null,
+        "radio": -115344,
+        "reference": null,
+        "track_x": 536176648
+      },
+      {
+        "local": 48248,
+        "log": "Y",
+        "packet_x": 509004559,
+        "radio": -47565,
+        "reference": 6403864,
+        "track_x": 535636488
+      },
+      {
+        "local": -6836,
+        "log": "?",
+        "packet_x": 508873819,
+        "radio": -113130,
+        "reference": 5987573,
+        "track_x": 533931712
+      },
+      {
+        "local": -55363,
+        "log": "Y",
+        "packet_x": 508410846,
+        "radio": 39473,
+        "reference": 5933152,
+        "track_x": 535955403
+      },
+      {
+        "local": 69222,
+        "log": "Y",
+        "packet_x": null,
+        "radio": -65606,
+        "reference": null,
+        "track_x": 535204154
+      },
+      {
+        "local": -30683,
+        "log": "Y",
+        "packet_x": 510047498,
+        "radio": -57450,
+        "reference": 5381886,
+        "track_x": 535297654
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "persistent",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 16,
+      "seed": 620005,
+      "spacing": "middle",
+      "time4": "shared",
+      "truth": "dual"
+    }
+  },
+  "persistent/recovered": {
+    "observed": [
+      {
+        "local": 382897,
+        "log": "Y",
+        "packet_x": 1470191753,
+        "radio": 402773,
+        "reference": 16327925,
+        "track_x": 1470021668
+      },
+      {
+        "local": 368245,
+        "log": "Y",
+        "packet_x": 1470260353,
+        "radio": 221817,
+        "reference": 16176148,
+        "track_x": null
+      },
+      {
+        "local": 255217,
+        "log": "Y",
+        "packet_x": 1471538382,
+        "radio": null,
+        "reference": 16199797,
+        "track_x": 1472649058
+      },
+      {
+        "local": 231842,
+        "log": "?",
+        "packet_x": 1473844808,
+        "radio": 324846,
+        "reference": 16375219,
+        "track_x": 1475392126
+      },
+      {
+        "local": 269787,
+        "log": "Y",
+        "packet_x": 1475616689,
+        "radio": 129081,
+        "reference": 16235860,
+        "track_x": 1477897497
+      },
+      {
+        "local": 281635,
+        "log": "Y",
+        "packet_x": 1478811403,
+        "radio": 126500,
+        "reference": 16159449,
+        "track_x": 1478439778
+      },
+      {
+        "local": 208989,
+        "log": "Y",
+        "packet_x": 1479121933,
+        "radio": 210833,
+        "reference": 16022545,
+        "track_x": null
+      },
+      {
+        "local": 277236,
+        "log": "Y",
+        "packet_x": 1481338761,
+        "radio": 240002,
+        "reference": 16137237,
+        "track_x": 1481262484
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "persistent",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 117,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "persistent/withheld": {
+    "observed": [
+      {
+        "local": 8424761,
+        "log": "Y",
+        "packet_x": 592449922,
+        "radio": null,
+        "reference": 9686348,
+        "track_x": 594695125
+      },
+      {
+        "local": 8238645,
+        "log": "Y",
+        "packet_x": 595963794,
+        "radio": 8153252,
+        "reference": 9795899,
+        "track_x": 594379145
+      },
+      {
+        "local": 7946480,
+        "log": "?",
+        "packet_x": 595113756,
+        "radio": 8007515,
+        "reference": 9710740,
+        "track_x": 596655919
+      },
+      {
+        "local": 7624169,
+        "log": "Y",
+        "packet_x": 598958121,
+        "radio": 7581885,
+        "reference": 9667066,
+        "track_x": 598116671
+      },
+      {
+        "local": 7353515,
+        "log": "Y",
+        "packet_x": 598674776,
+        "radio": null,
+        "reference": 9677272,
+        "track_x": 598601967
+      },
+      {
+        "local": 7282016,
+        "log": "Y",
+        "packet_x": 597534661,
+        "radio": 7284953,
+        "reference": 9660191,
+        "track_x": 599720503
+      },
+      {
+        "local": 6864452,
+        "log": "Y",
+        "packet_x": 600362342,
+        "radio": 6847781,
+        "reference": 9847462,
+        "track_x": null
+      },
+      {
+        "local": 6750648,
+        "log": "Y",
+        "packet_x": 600130928,
+        "radio": 6763254,
+        "reference": 9843880,
+        "track_x": 600295740
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "persistent",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 11,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "split/avoided": {
+    "observed": [
+      {
+        "local": 15785987,
+        "log": "Y",
+        "packet_x": 1489442462,
+        "radio": 15778829,
+        "reference": 136813,
+        "track_x": 1489722504
+      },
+      {
+        "local": 15835731,
+        "log": "Y",
+        "packet_x": 1489202674,
+        "radio": 15833861,
+        "reference": -19062,
+        "track_x": 1491921690
+      },
+      {
+        "local": 15716919,
+        "log": "Y",
+        "packet_x": 1493953056,
+        "radio": 15749905,
+        "reference": -40541,
+        "track_x": 1493812488
+      },
+      {
+        "local": 15665602,
+        "log": "Y",
+        "packet_x": 1494453785,
+        "radio": null,
+        "reference": -45804,
+        "track_x": 1495918864
+      },
+      {
+        "local": 15805997,
+        "log": "Y",
+        "packet_x": 1498146519,
+        "radio": 15824228,
+        "reference": 91604,
+        "track_x": 1498215549
+      },
+      {
+        "local": 15774284,
+        "log": "Y",
+        "packet_x": 1497356728,
+        "radio": 15839984,
+        "reference": 48272,
+        "track_x": 1499155740
+      },
+      {
+        "local": 15760122,
+        "log": "Y",
+        "packet_x": 1499059988,
+        "radio": 15641876,
+        "reference": -13033,
+        "track_x": 1499544415
+      },
+      {
+        "local": 15780649,
+        "log": "Y",
+        "packet_x": 1499151385,
+        "radio": 15722988,
+        "reference": -127104,
+        "track_x": 1502466595
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "split",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 119,
+      "seed": 620027,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "normal"
+    }
+  },
+  "split/error": {
+    "observed": [
+      {
+        "local": 77518,
+        "log": "Y",
+        "packet_x": 536233068,
+        "radio": 29014,
+        "reference": 7109386,
+        "track_x": 535126805
+      },
+      {
+        "local": 100037,
+        "log": "Y",
+        "packet_x": 536317961,
+        "radio": 24541,
+        "reference": 6844264,
+        "track_x": 535795253
+      },
+      {
+        "local": -79223,
+        "log": "Y",
+        "packet_x": null,
+        "radio": -115344,
+        "reference": null,
+        "track_x": 536176648
+      },
+      {
+        "local": 48248,
+        "log": "Y",
+        "packet_x": 535800999,
+        "radio": -47565,
+        "reference": 6403864,
+        "track_x": 535636488
+      },
+      {
+        "local": -6836,
+        "log": "?",
+        "packet_x": 535064684,
+        "radio": -113130,
+        "reference": 5987573,
+        "track_x": 533931712
+      },
+      {
+        "local": -55363,
+        "log": "Y",
+        "packet_x": 534025585,
+        "radio": 39473,
+        "reference": 5933152,
+        "track_x": 535955403
+      },
+      {
+        "local": 69222,
+        "log": "Y",
+        "packet_x": null,
+        "radio": -65606,
+        "reference": null,
+        "track_x": 535204154
+      },
+      {
+        "local": -30683,
+        "log": "Y",
+        "packet_x": 534572460,
+        "radio": -57450,
+        "reference": 5381886,
+        "track_x": 535297654
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "split",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "shared",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 16,
+      "seed": 620005,
+      "spacing": "middle",
+      "time4": "shared",
+      "truth": "dual"
+    }
+  },
+  "split/recovered": {
+    "observed": [
+      {
+        "local": 382897,
+        "log": "Y",
+        "packet_x": 1470191753,
+        "radio": 402773,
+        "reference": 16327925,
+        "track_x": 1470021668
+      },
+      {
+        "local": 368245,
+        "log": "Y",
+        "packet_x": 1470260353,
+        "radio": 221817,
+        "reference": 16176148,
+        "track_x": null
+      },
+      {
+        "local": 255217,
+        "log": "Y",
+        "packet_x": 1471538382,
+        "radio": null,
+        "reference": 16199797,
+        "track_x": 1472649058
+      },
+      {
+        "local": 231842,
+        "log": "?",
+        "packet_x": 1473844808,
+        "radio": 324846,
+        "reference": 16375219,
+        "track_x": 1475392126
+      },
+      {
+        "local": 269787,
+        "log": "Y",
+        "packet_x": 1475616689,
+        "radio": 129081,
+        "reference": 16235860,
+        "track_x": 1477897497
+      },
+      {
+        "local": 281635,
+        "log": "Y",
+        "packet_x": 1478811403,
+        "radio": 126500,
+        "reference": 16159449,
+        "track_x": 1478439778
+      },
+      {
+        "local": 208989,
+        "log": "Y",
+        "packet_x": 1479121933,
+        "radio": 210833,
+        "reference": 16022545,
+        "track_x": null
+      },
+      {
+        "local": 277236,
+        "log": "Y",
+        "packet_x": 1481338761,
+        "radio": 240002,
+        "reference": 16137237,
+        "track_x": 1481262484
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "split",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 117,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "split/withheld": {
+    "observed": [
+      {
+        "local": 8424761,
+        "log": "Y",
+        "packet_x": 592449922,
+        "radio": null,
+        "reference": 9686348,
+        "track_x": 594695125
+      },
+      {
+        "local": 8238645,
+        "log": "Y",
+        "packet_x": 595963794,
+        "radio": 8153252,
+        "reference": 9795899,
+        "track_x": 594379145
+      },
+      {
+        "local": 7946480,
+        "log": "?",
+        "packet_x": 595113756,
+        "radio": 8007515,
+        "reference": 9710740,
+        "track_x": 596655919
+      },
+      {
+        "local": 7624169,
+        "log": "Y",
+        "packet_x": 598958121,
+        "radio": 7581885,
+        "reference": 9667066,
+        "track_x": 598116671
+      },
+      {
+        "local": 7353515,
+        "log": "Y",
+        "packet_x": 598674776,
+        "radio": null,
+        "reference": 9677272,
+        "track_x": 598601967
+      },
+      {
+        "local": 7282016,
+        "log": "Y",
+        "packet_x": 597534661,
+        "radio": 7284953,
+        "reference": 9660191,
+        "track_x": 599720503
+      },
+      {
+        "local": 6864452,
+        "log": "Y",
+        "packet_x": 600362342,
+        "radio": 6847781,
+        "reference": 9847462,
+        "track_x": null
+      },
+      {
+        "local": 6750648,
+        "log": "Y",
+        "packet_x": 600130928,
+        "radio": 6763254,
+        "reference": 9843880,
+        "track_x": 600295740
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "split",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 11,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "stale/avoided": {
+    "observed": [
+      {
+        "local": 12687640,
+        "log": "Y",
+        "packet_x": 1053308498,
+        "radio": 12842291,
+        "reference": 12793465,
+        "track_x": 1057529242
+      },
+      {
+        "local": 12348030,
+        "log": "Y",
+        "packet_x": 1054553716,
+        "radio": 12201898,
+        "reference": 13079627,
+        "track_x": 1058835104
+      },
+      {
+        "local": 11927246,
+        "log": "Y",
+        "packet_x": 1055020378,
+        "radio": 11896594,
+        "reference": 13232286,
+        "track_x": 1061148368
+      },
+      {
+        "local": 11409527,
+        "log": "Y",
+        "packet_x": 1058684959,
+        "radio": 11447543,
+        "reference": 12669219,
+        "track_x": 1059797707
+      },
+      {
+        "local": 10844297,
+        "log": "Y",
+        "packet_x": 1058445495,
+        "radio": 10876186,
+        "reference": 12433271,
+        "track_x": 1062787487
+      },
+      {
+        "local": 10440250,
+        "log": "Y",
+        "packet_x": 1060872254,
+        "radio": 10523234,
+        "reference": 11646400,
+        "track_x": 1063775325
+      },
+      {
+        "local": 10136578,
+        "log": "Y",
+        "packet_x": 1061985319,
+        "radio": 10016687,
+        "reference": 11233664,
+        "track_x": 1065023175
+      },
+      {
+        "local": 9581451,
+        "log": "Y",
+        "packet_x": 1063215021,
+        "radio": 9647262,
+        "reference": 10841452,
+        "track_x": 1064033254
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "stale",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 58,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "normal"
+    }
+  },
+  "stale/recovered": {
+    "observed": [
+      {
+        "local": 11374657,
+        "log": "Y",
+        "packet_x": 582753102,
+        "radio": 11246885,
+        "reference": 9602734,
+        "track_x": 585232114
+      },
+      {
+        "local": 11024964,
+        "log": "Y",
+        "packet_x": 581814261,
+        "radio": 10977886,
+        "reference": 9732591,
+        "track_x": 586745220
+      },
+      {
+        "local": 10788021,
+        "log": "Y",
+        "packet_x": 584450129,
+        "radio": 10641077,
+        "reference": 9822960,
+        "track_x": 588109215
+      },
+      {
+        "local": 10512237,
+        "log": "Y",
+        "packet_x": 585003423,
+        "radio": 10423115,
+        "reference": 9740499,
+        "track_x": 589421893
+      },
+      {
+        "local": 10183973,
+        "log": "Y",
+        "packet_x": 585162569,
+        "radio": 10203753,
+        "reference": 9812577,
+        "track_x": 589102603
+      },
+      {
+        "local": 9747297,
+        "log": "Y",
+        "packet_x": 585768369,
+        "radio": 9955256,
+        "reference": 9816221,
+        "track_x": 591050553
+      },
+      {
+        "local": 9558702,
+        "log": "Y",
+        "packet_x": 588870486,
+        "radio": null,
+        "reference": 9748065,
+        "track_x": 589735445
+      },
+      {
+        "local": 9306170,
+        "log": "Y",
+        "packet_x": 588543869,
+        "radio": 9269779,
+        "reference": 9707597,
+        "track_x": 591824489
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "stale",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "unknown",
+      "review": "unknown",
+      "road": "signals",
+      "second": 10,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "stale/withheld": {
+    "observed": [
+      {
+        "local": 382897,
+        "log": "Y",
+        "packet_x": 1465340899,
+        "radio": 402773,
+        "reference": 16265964,
+        "track_x": 1470021668
+      },
+      {
+        "local": 368245,
+        "log": "Y",
+        "packet_x": 1467021808,
+        "radio": 221817,
+        "reference": 16084730,
+        "track_x": null
+      },
+      {
+        "local": 255217,
+        "log": "Y",
+        "packet_x": 1468299304,
+        "radio": null,
+        "reference": 16194468,
+        "track_x": 1472649058
+      },
+      {
+        "local": 231842,
+        "log": "Y",
+        "packet_x": 1470606529,
+        "radio": 324846,
+        "reference": 16383204,
+        "track_x": 1475392126
+      },
+      {
+        "local": 269787,
+        "log": "Y",
+        "packet_x": 1472377982,
+        "radio": 129081,
+        "reference": 16231579,
+        "track_x": 1477897497
+      },
+      {
+        "local": 281635,
+        "log": "Y",
+        "packet_x": 1475577055,
+        "radio": 126500,
+        "reference": 16203040,
+        "track_x": 1478439778
+      },
+      {
+        "local": 208989,
+        "log": "Y",
+        "packet_x": 1474267084,
+        "radio": 210833,
+        "reference": 16028453,
+        "track_x": null
+      },
+      {
+        "local": 277236,
+        "log": "Y",
+        "packet_x": 1476486545,
+        "radio": 240002,
+        "reference": 16163568,
+        "track_x": 1481262484
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "stale",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 117,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "variable/avoided": {
+    "observed": [
+      {
+        "local": 11852086,
+        "log": "Y",
+        "packet_x": 1056686100,
+        "radio": 11828518,
+        "reference": 12247890,
+        "track_x": 1058609291
+      },
+      {
+        "local": 11365893,
+        "log": "Y",
+        "packet_x": 1057488589,
+        "radio": 11300514,
+        "reference": 12022418,
+        "track_x": 1060958717
+      },
+      {
+        "local": 10891116,
+        "log": "Y",
+        "packet_x": 1060051065,
+        "radio": 10962666,
+        "reference": 11770227,
+        "track_x": 1061080857
+      },
+      {
+        "local": 10424304,
+        "log": "Y",
+        "packet_x": 1062243924,
+        "radio": 10394104,
+        "reference": 11428271,
+        "track_x": null
+      },
+      {
+        "local": 10040080,
+        "log": "Y",
+        "packet_x": 1060511636,
+        "radio": 9937520,
+        "reference": 11433357,
+        "track_x": 1063107308
+      },
+      {
+        "local": 9654865,
+        "log": "Y",
+        "packet_x": 1060678632,
+        "radio": 9609489,
+        "reference": 11147885,
+        "track_x": null
+      },
+      {
+        "local": 9189225,
+        "log": "Y",
+        "packet_x": 1062696360,
+        "radio": 9175613,
+        "reference": 10555511,
+        "track_x": null
+      },
+      {
+        "local": 8862828,
+        "log": "Y",
+        "packet_x": 1066710890,
+        "radio": 8641922,
+        "reference": 8590310,
+        "track_x": 1065758740
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "variable",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 59,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "dual"
+    }
+  },
+  "variable/recovered": {
+    "observed": [
+      {
+        "local": 382897,
+        "log": "Y",
+        "packet_x": 1465340899,
+        "radio": 402773,
+        "reference": 16265964,
+        "track_x": 1470021668
+      },
+      {
+        "local": 368245,
+        "log": "Y",
+        "packet_x": 1471877980,
+        "radio": 221817,
+        "reference": 16137911,
+        "track_x": null
+      },
+      {
+        "local": 255217,
+        "log": "Y",
+        "packet_x": 1471538382,
+        "radio": null,
+        "reference": 16199797,
+        "track_x": 1472649058
+      },
+      {
+        "local": 231842,
+        "log": "?",
+        "packet_x": 1475462863,
+        "radio": 324846,
+        "reference": 16349248,
+        "track_x": 1475392126
+      },
+      {
+        "local": 269787,
+        "log": "Y",
+        "packet_x": 1477232982,
+        "radio": 129081,
+        "reference": 16218240,
+        "track_x": 1477897497
+      },
+      {
+        "local": 281635,
+        "log": "Y",
+        "packet_x": 1480432494,
+        "radio": 126500,
+        "reference": 16207427,
+        "track_x": 1478439778
+      },
+      {
+        "local": 208989,
+        "log": "Y",
+        "packet_x": 1475883377,
+        "radio": 210833,
+        "reference": 16010833,
+        "track_x": null
+      },
+      {
+        "local": 277236,
+        "log": "Y",
+        "packet_x": 1478107636,
+        "radio": 240002,
+        "reference": 16211546,
+        "track_x": 1481262484
+      }
+    ],
+    "row": {
+      "aligned": "shared",
+      "condition": "variable",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 117,
+      "seed": 620000,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  },
+  "variable/withheld": {
+    "observed": [
+      {
+        "local": 8424761,
+        "log": "Y",
+        "packet_x": 593426835,
+        "radio": null,
+        "reference": 9698611,
+        "track_x": 594695125
+      },
+      {
+        "local": 8238645,
+        "log": "Y",
+        "packet_x": 596938649,
+        "radio": 8153252,
+        "reference": 9775315,
+        "track_x": 594379145
+      },
+      {
+        "local": 7946480,
+        "log": "?",
+        "packet_x": 595113756,
+        "radio": 8007515,
+        "reference": 9710740,
+        "track_x": 596655919
+      },
+      {
+        "local": 7624169,
+        "log": "Y",
+        "packet_x": 596027200,
+        "radio": 7581885,
+        "reference": 9622813,
+        "track_x": 598116671
+      },
+      {
+        "local": 7353515,
+        "log": "Y",
+        "packet_x": 595746928,
+        "radio": null,
+        "reference": 9708002,
+        "track_x": 598601967
+      },
+      {
+        "local": 7282016,
+        "log": "Y",
+        "packet_x": 598507400,
+        "radio": 7284953,
+        "reference": 9669756,
+        "track_x": 599720503
+      },
+      {
+        "local": 6864452,
+        "log": "Y",
+        "packet_x": 598411400,
+        "radio": 6847781,
+        "reference": 9783249,
+        "track_x": null
+      },
+      {
+        "local": 6750648,
+        "log": "Y",
+        "packet_x": 601101350,
+        "radio": 6763254,
+        "reference": 9766068,
+        "track_x": 600295740
+      }
+    ],
+    "row": {
+      "aligned": "unknown",
+      "condition": "variable",
+      "journal": "unknown",
+      "link": "busy",
+      "near4": "unknown",
+      "prior": "shared",
+      "review": "unknown",
+      "road": "signals",
+      "second": 11,
+      "seed": 620002,
+      "spacing": "middle",
+      "time4": "unknown",
+      "truth": "shared"
+    }
+  }
+}

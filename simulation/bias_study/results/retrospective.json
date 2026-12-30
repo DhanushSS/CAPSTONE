@@ -1,0 +1,26 @@
+{
+  "fully_shared": {
+    "added": 0,
+    "correct": 0,
+    "withheld": 2453,
+    "wrong": 0
+  },
+  "one_quarter": {
+    "added": 656,
+    "correct": 217,
+    "withheld": 1797,
+    "wrong": 439
+  },
+  "previous": {
+    "added": 2453,
+    "correct": 784,
+    "withheld": 0,
+    "wrong": 1669
+  },
+  "target_only": {
+    "added": 2453,
+    "correct": 784,
+    "withheld": 0,
+    "wrong": 1669
+  }
+}

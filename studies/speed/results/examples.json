@@ -1,0 +1,1058 @@
+{
+  "new/busy/additional": {
+    "alternative": {
+      "bias": -736223,
+      "lags": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "speed": 18568207,
+      "x0_tenths": 19507506485,
+      "y": -106012
+    },
+    "key": "638003/46/busy",
+    "observations": [
+      {
+        "local": 18468792,
+        "packet_x": 1947958566,
+        "packet_y": -1419438,
+        "radio": 18618414,
+        "reference": 17738143,
+        "track_x": 1949692318,
+        "track_y": -670553
+      },
+      {
+        "local": 18488009,
+        "packet_x": 1950645159,
+        "packet_y": -1183839,
+        "radio": 18607151,
+        "reference": 17745779,
+        "track_x": 1951578461,
+        "track_y": -1055323
+      },
+      {
+        "local": 18502882,
+        "packet_x": 1953781035,
+        "packet_y": 618948,
+        "radio": 18643045,
+        "reference": 17928478,
+        "track_x": 1955028201,
+        "track_y": 1207415
+      },
+      {
+        "local": 18667622,
+        "packet_x": 1956001426,
+        "packet_y": -247123,
+        "radio": 18541647,
+        "reference": 17926371,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 18546967,
+        "packet_x": 1958908854,
+        "packet_y": 389460,
+        "radio": 18588198,
+        "reference": 17832102,
+        "track_x": 1959326996,
+        "track_y": -396900
+      },
+      {
+        "local": 18645140,
+        "packet_x": 1960937599,
+        "packet_y": 328445,
+        "radio": 18637411,
+        "reference": 17853883,
+        "track_x": 1960178500,
+        "track_y": 497675
+      },
+      {
+        "local": 18530534,
+        "packet_x": 1961028813,
+        "packet_y": 484531,
+        "radio": 18547971,
+        "reference": 18016269,
+        "track_x": 1962021988,
+        "track_y": 1067842
+      },
+      {
+        "local": 18591924,
+        "packet_x": 1960742508,
+        "packet_y": 205234,
+        "radio": 18504856,
+        "reference": 17631984,
+        "track_x": 1963421786,
+        "track_y": 167684
+      }
+    ]
+  },
+  "new/busy/discrete": {
+    "alternative": {
+      "bias": 1000000,
+      "lags": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "speed": 24486015,
+      "x0_tenths": 25142926372,
+      "y": -82208
+    },
+    "key": "638040/73/busy",
+    "observations": [
+      {
+        "local": 24552550,
+        "packet_x": 2512866460,
+        "packet_y": 619651,
+        "radio": 24491039,
+        "reference": 25550404,
+        "track_x": 2514011015,
+        "track_y": 17181
+      },
+      {
+        "local": 24539353,
+        "packet_x": 2515346487,
+        "packet_y": 253585,
+        "radio": 24452644,
+        "reference": 25469613,
+        "track_x": 2516662539,
+        "track_y": 307462
+      },
+      {
+        "local": 24466939,
+        "packet_x": 2518082591,
+        "packet_y": 318358,
+        "radio": 24568997,
+        "reference": 25566970,
+        "track_x": 2518421712,
+        "track_y": 1209156
+      },
+      {
+        "local": 24431260,
+        "packet_x": 2520292600,
+        "packet_y": -949625,
+        "radio": 24445725,
+        "reference": 25323034,
+        "track_x": 2523064619,
+        "track_y": -1210093
+      },
+      {
+        "local": 24538645,
+        "packet_x": 2522020852,
+        "packet_y": 453630,
+        "radio": 24516931,
+        "reference": 25513893,
+        "track_x": 2525293468,
+        "track_y": 349997
+      },
+      {
+        "local": 24528165,
+        "packet_x": 2523586307,
+        "packet_y": 1216666,
+        "radio": 24437098,
+        "reference": 25399022,
+        "track_x": 2527078464,
+        "track_y": -376973
+      },
+      {
+        "local": 24512814,
+        "packet_x": 2529311385,
+        "packet_y": -931946,
+        "radio": 24557517,
+        "reference": 25521832,
+        "track_x": 2529462351,
+        "track_y": -1381081
+      },
+      {
+        "local": 24424780,
+        "packet_x": 2530625962,
+        "packet_y": 1056446,
+        "radio": 24477485,
+        "reference": 25505647,
+        "track_x": 2530512629,
+        "track_y": 314540
+      }
+    ]
+  },
+  "new/busy/no_witness": {
+    "alternative": null,
+    "key": "638001/106/busy",
+    "observations": [
+      {
+        "local": 21172614,
+        "packet_x": 3329475703,
+        "packet_y": -1193284,
+        "radio": 21203987,
+        "reference": 22244121,
+        "track_x": 3330186064,
+        "track_y": -1442107
+      },
+      {
+        "local": 21283662,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 21332550,
+        "reference": null,
+        "track_x": 3333601623,
+        "track_y": -912911
+      },
+      {
+        "local": 21176373,
+        "packet_x": 3334321441,
+        "packet_y": -691049,
+        "radio": 21299986,
+        "reference": 22259281,
+        "track_x": 3336517681,
+        "track_y": 1172244
+      },
+      {
+        "local": 21313810,
+        "packet_x": 3335971936,
+        "packet_y": 781146,
+        "radio": 21324411,
+        "reference": 22433542,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 21217151,
+        "packet_x": 3339027197,
+        "packet_y": -809708,
+        "radio": 21271434,
+        "reference": 22227665,
+        "track_x": 3338564918,
+        "track_y": -656982
+      },
+      {
+        "local": 21206696,
+        "packet_x": 3342416493,
+        "packet_y": -14486,
+        "radio": 21184024,
+        "reference": 22565459,
+        "track_x": 3340998664,
+        "track_y": -1358410
+      },
+      {
+        "local": 21322587,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 21250408,
+        "reference": null,
+        "track_x": 3345060558,
+        "track_y": 221641
+      },
+      {
+        "local": 21274942,
+        "packet_x": 3345760833,
+        "packet_y": 51079,
+        "radio": 21197322,
+        "reference": 22508202,
+        "track_x": 3347644732,
+        "track_y": -1330867
+      }
+    ]
+  },
+  "new/clear/additional": {
+    "alternative": {
+      "bias": -736223,
+      "lags": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "speed": 18568207,
+      "x0_tenths": 19507506485,
+      "y": -106012
+    },
+    "key": "638003/46/clear",
+    "observations": [
+      {
+        "local": 18468792,
+        "packet_x": 1947958566,
+        "packet_y": -1419438,
+        "radio": 18618414,
+        "reference": 17738143,
+        "track_x": 1949692318,
+        "track_y": -670553
+      },
+      {
+        "local": 18488009,
+        "packet_x": 1950645159,
+        "packet_y": -1183839,
+        "radio": 18607151,
+        "reference": 17745779,
+        "track_x": 1951578461,
+        "track_y": -1055323
+      },
+      {
+        "local": 18502882,
+        "packet_x": 1953781035,
+        "packet_y": 618948,
+        "radio": 18643045,
+        "reference": 17928478,
+        "track_x": 1955028201,
+        "track_y": 1207415
+      },
+      {
+        "local": 18667622,
+        "packet_x": 1956001426,
+        "packet_y": -247123,
+        "radio": 18541647,
+        "reference": 17926371,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 18546967,
+        "packet_x": 1958908854,
+        "packet_y": 389460,
+        "radio": 18588198,
+        "reference": 17832102,
+        "track_x": 1959326996,
+        "track_y": -396900
+      },
+      {
+        "local": 18645140,
+        "packet_x": 1960937599,
+        "packet_y": 328445,
+        "radio": 18637411,
+        "reference": 17853883,
+        "track_x": 1960178500,
+        "track_y": 497675
+      },
+      {
+        "local": 18530534,
+        "packet_x": 1961028813,
+        "packet_y": 484531,
+        "radio": 18547971,
+        "reference": 18016269,
+        "track_x": 1962021988,
+        "track_y": 1067842
+      },
+      {
+        "local": 18591924,
+        "packet_x": 1960742508,
+        "packet_y": 205234,
+        "radio": 18504856,
+        "reference": 17631984,
+        "track_x": 1963421786,
+        "track_y": 167684
+      }
+    ]
+  },
+  "new/clear/discrete": {
+    "alternative": {
+      "bias": 1000000,
+      "lags": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "speed": 24486015,
+      "x0_tenths": 25142926372,
+      "y": -82208
+    },
+    "key": "638040/73/clear",
+    "observations": [
+      {
+        "local": 24552550,
+        "packet_x": 2512866460,
+        "packet_y": 619651,
+        "radio": 24491039,
+        "reference": 25550404,
+        "track_x": 2514011015,
+        "track_y": 17181
+      },
+      {
+        "local": 24539353,
+        "packet_x": 2515346487,
+        "packet_y": 253585,
+        "radio": 24452644,
+        "reference": 25469613,
+        "track_x": 2516662539,
+        "track_y": 307462
+      },
+      {
+        "local": 24466939,
+        "packet_x": 2518082591,
+        "packet_y": 318358,
+        "radio": 24568997,
+        "reference": 25566970,
+        "track_x": 2518421712,
+        "track_y": 1209156
+      },
+      {
+        "local": 24431260,
+        "packet_x": 2520292600,
+        "packet_y": -949625,
+        "radio": 24445725,
+        "reference": 25323034,
+        "track_x": 2523064619,
+        "track_y": -1210093
+      },
+      {
+        "local": 24538645,
+        "packet_x": 2522020852,
+        "packet_y": 453630,
+        "radio": 24516931,
+        "reference": 25513893,
+        "track_x": 2525293468,
+        "track_y": 349997
+      },
+      {
+        "local": 24528165,
+        "packet_x": 2523586307,
+        "packet_y": 1216666,
+        "radio": 24437098,
+        "reference": 25399022,
+        "track_x": 2527078464,
+        "track_y": -376973
+      },
+      {
+        "local": 24512814,
+        "packet_x": 2529311385,
+        "packet_y": -931946,
+        "radio": 24557517,
+        "reference": 25521832,
+        "track_x": 2529462351,
+        "track_y": -1381081
+      },
+      {
+        "local": 24424780,
+        "packet_x": 2530625962,
+        "packet_y": 1056446,
+        "radio": 24477485,
+        "reference": 25505647,
+        "track_x": 2530512629,
+        "track_y": 314540
+      }
+    ]
+  },
+  "new/clear/no_witness": {
+    "alternative": null,
+    "key": "638001/106/clear",
+    "observations": [
+      {
+        "local": 21172614,
+        "packet_x": 3329475703,
+        "packet_y": -1193284,
+        "radio": 21203987,
+        "reference": 22244121,
+        "track_x": 3330186064,
+        "track_y": -1442107
+      },
+      {
+        "local": 21283662,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 21332550,
+        "reference": null,
+        "track_x": 3333601623,
+        "track_y": -912911
+      },
+      {
+        "local": 21176373,
+        "packet_x": 3334321441,
+        "packet_y": -691049,
+        "radio": 21299986,
+        "reference": 22259281,
+        "track_x": 3336517681,
+        "track_y": 1172244
+      },
+      {
+        "local": 21313810,
+        "packet_x": 3335971936,
+        "packet_y": 781146,
+        "radio": 21324411,
+        "reference": 22433542,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 21217151,
+        "packet_x": 3339027197,
+        "packet_y": -809708,
+        "radio": 21271434,
+        "reference": 22227665,
+        "track_x": 3338564918,
+        "track_y": -656982
+      },
+      {
+        "local": 21206696,
+        "packet_x": 3342416493,
+        "packet_y": -14486,
+        "radio": 21184024,
+        "reference": 22565459,
+        "track_x": 3340998664,
+        "track_y": -1358410
+      },
+      {
+        "local": 21322587,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 21250408,
+        "reference": null,
+        "track_x": 3345060558,
+        "track_y": 221641
+      },
+      {
+        "local": 21274942,
+        "packet_x": 3345760833,
+        "packet_y": 51079,
+        "radio": 21197322,
+        "reference": 22508202,
+        "track_x": 3347644732,
+        "track_y": -1330867
+      }
+    ]
+  },
+  "old/busy/additional": {
+    "alternative": {
+      "bias": 628027,
+      "lags": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "speed": 19665599,
+      "x0_tenths": 28421844809,
+      "y": -7435
+    },
+    "key": "630001/91/busy",
+    "observations": [
+      {
+        "local": 19733143,
+        "packet_x": 2840327815,
+        "packet_y": 578467,
+        "radio": 19577601,
+        "reference": 20252601,
+        "track_x": 2841888695,
+        "track_y": -818633
+      },
+      {
+        "local": 19589631,
+        "packet_x": 2842768095,
+        "packet_y": -825368,
+        "radio": 19660405,
+        "reference": 20332474,
+        "track_x": 2843737814,
+        "track_y": -396144
+      },
+      {
+        "local": 19588177,
+        "packet_x": 2845423313,
+        "packet_y": -148527,
+        "radio": 19689643,
+        "reference": 20242592,
+        "track_x": 2845314873,
+        "track_y": 961126
+      },
+      {
+        "local": 19601757,
+        "packet_x": 2845727151,
+        "packet_y": 1015558,
+        "radio": 19760649,
+        "reference": 20493626,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 19703125,
+        "packet_x": 2847106856,
+        "packet_y": 69253,
+        "radio": 19623256,
+        "reference": 20293533,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 19754567,
+        "packet_x": 2848784142,
+        "packet_y": -940822,
+        "radio": 19693438,
+        "reference": 20362142,
+        "track_x": 2851216160,
+        "track_y": -549293
+      },
+      {
+        "local": 19701761,
+        "packet_x": 2852997061,
+        "packet_y": 1069427,
+        "radio": 19691867,
+        "reference": 20174974,
+        "track_x": 2854480103,
+        "track_y": -1317831
+      },
+      {
+        "local": 19570549,
+        "packet_x": 2857333346,
+        "packet_y": 1302962,
+        "radio": 19638703,
+        "reference": 20364679,
+        "track_x": 2855514577,
+        "track_y": -1119511
+      }
+    ]
+  },
+  "old/busy/discrete": {
+    "alternative": {
+      "bias": -1000000,
+      "lags": [
+        null,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "speed": 20442371,
+      "x0_tenths": 21040078130,
+      "y": -149064
+    },
+    "key": "630002/48/busy",
+    "observations": [
+      {
+        "local": 20406588,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 20560484,
+        "reference": null,
+        "track_x": 2105111899,
+        "track_y": 352899
+      },
+      {
+        "local": 20324259,
+        "packet_x": 2104968538,
+        "packet_y": 183786,
+        "radio": 20353387,
+        "reference": 19267078,
+        "track_x": 2105086922,
+        "track_y": -1432323
+      },
+      {
+        "local": 20548529,
+        "packet_x": 2108245072,
+        "packet_y": -935289,
+        "radio": 20402415,
+        "reference": 19269456,
+        "track_x": 2109013155,
+        "track_y": -1490632
+      },
+      {
+        "local": 20492168,
+        "packet_x": 2111355027,
+        "packet_y": -371395,
+        "radio": 20483500,
+        "reference": 19332620,
+        "track_x": 2108897410,
+        "track_y": -1278926
+      },
+      {
+        "local": 20361206,
+        "packet_x": 2109349192,
+        "packet_y": 821223,
+        "radio": 20482094,
+        "reference": 19411236,
+        "track_x": 2112104260,
+        "track_y": -807365
+      },
+      {
+        "local": 20361993,
+        "packet_x": 2113805550,
+        "packet_y": -725932,
+        "radio": 20491849,
+        "reference": 19360275,
+        "track_x": 2113421921,
+        "track_y": -255528
+      },
+      {
+        "local": 20411648,
+        "packet_x": 2113461406,
+        "packet_y": 1192504,
+        "radio": 20507418,
+        "reference": 19246423,
+        "track_x": 2117516350,
+        "track_y": -1423783
+      },
+      {
+        "local": 20478675,
+        "packet_x": 2117237223,
+        "packet_y": -1226858,
+        "radio": 20450559,
+        "reference": 19306181,
+        "track_x": 2117262256,
+        "track_y": -964101
+      }
+    ]
+  },
+  "old/busy/no_witness": {
+    "alternative": null,
+    "key": "630002/52/busy",
+    "observations": [
+      {
+        "local": 20449112,
+        "packet_x": 2179359865,
+        "packet_y": -766537,
+        "radio": 20439491,
+        "reference": 19100126,
+        "track_x": 2180964131,
+        "track_y": -519087
+      },
+      {
+        "local": 20485676,
+        "packet_x": 2184188921,
+        "packet_y": -392020,
+        "radio": 20458640,
+        "reference": 19204151,
+        "track_x": 2182476842,
+        "track_y": -723486
+      },
+      {
+        "local": 20362961,
+        "packet_x": 2183718231,
+        "packet_y": -292831,
+        "radio": 20372429,
+        "reference": 19351008,
+        "track_x": 2186648600,
+        "track_y": -307353
+      },
+      {
+        "local": 20372286,
+        "packet_x": 2187187026,
+        "packet_y": -305749,
+        "radio": 20365608,
+        "reference": 19215338,
+        "track_x": 2187742689,
+        "track_y": 1408992
+      },
+      {
+        "local": 20379763,
+        "packet_x": 2188056550,
+        "packet_y": 895165,
+        "radio": 20339776,
+        "reference": 19126674,
+        "track_x": 2188425392,
+        "track_y": 368304
+      },
+      {
+        "local": 20417612,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 20378858,
+        "reference": null,
+        "track_x": 2192187051,
+        "track_y": -363250
+      },
+      {
+        "local": 20427758,
+        "packet_x": 2190931374,
+        "packet_y": 1261666,
+        "radio": 20420614,
+        "reference": 19327588,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 20371451,
+        "packet_x": 2194037557,
+        "packet_y": 791345,
+        "radio": 20538964,
+        "reference": 19277705,
+        "track_x": 2193837124,
+        "track_y": -766115
+      }
+    ]
+  },
+  "old/clear/additional": {
+    "alternative": {
+      "bias": 628027,
+      "lags": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "speed": 19665599,
+      "x0_tenths": 28421844809,
+      "y": -7435
+    },
+    "key": "630001/91/clear",
+    "observations": [
+      {
+        "local": 19733143,
+        "packet_x": 2840327815,
+        "packet_y": 578467,
+        "radio": 19577601,
+        "reference": 20252601,
+        "track_x": 2841888695,
+        "track_y": -818633
+      },
+      {
+        "local": 19589631,
+        "packet_x": 2842768095,
+        "packet_y": -825368,
+        "radio": 19660405,
+        "reference": 20332474,
+        "track_x": 2843737814,
+        "track_y": -396144
+      },
+      {
+        "local": 19588177,
+        "packet_x": 2845423313,
+        "packet_y": -148527,
+        "radio": 19689643,
+        "reference": 20242592,
+        "track_x": 2845314873,
+        "track_y": 961126
+      },
+      {
+        "local": 19601757,
+        "packet_x": 2845727151,
+        "packet_y": 1015558,
+        "radio": 19760649,
+        "reference": 20493626,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 19703125,
+        "packet_x": 2847106856,
+        "packet_y": 69253,
+        "radio": 19623256,
+        "reference": 20293533,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 19754567,
+        "packet_x": 2848784142,
+        "packet_y": -940822,
+        "radio": 19693438,
+        "reference": 20362142,
+        "track_x": 2851216160,
+        "track_y": -549293
+      },
+      {
+        "local": 19701761,
+        "packet_x": 2852997061,
+        "packet_y": 1069427,
+        "radio": 19691867,
+        "reference": 20174974,
+        "track_x": 2854480103,
+        "track_y": -1317831
+      },
+      {
+        "local": 19570549,
+        "packet_x": 2857333346,
+        "packet_y": 1302962,
+        "radio": 19638703,
+        "reference": 20364679,
+        "track_x": 2855514577,
+        "track_y": -1119511
+      }
+    ]
+  },
+  "old/clear/discrete": {
+    "alternative": {
+      "bias": -1000000,
+      "lags": [
+        null,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "speed": 20442371,
+      "x0_tenths": 21040078130,
+      "y": -149064
+    },
+    "key": "630002/48/clear",
+    "observations": [
+      {
+        "local": 20406588,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 20560484,
+        "reference": null,
+        "track_x": 2105111899,
+        "track_y": 352899
+      },
+      {
+        "local": 20324259,
+        "packet_x": 2104968538,
+        "packet_y": 183786,
+        "radio": 20353387,
+        "reference": 19267078,
+        "track_x": 2105086922,
+        "track_y": -1432323
+      },
+      {
+        "local": 20548529,
+        "packet_x": 2108245072,
+        "packet_y": -935289,
+        "radio": 20402415,
+        "reference": 19269456,
+        "track_x": 2109013155,
+        "track_y": -1490632
+      },
+      {
+        "local": 20492168,
+        "packet_x": 2111355027,
+        "packet_y": -371395,
+        "radio": 20483500,
+        "reference": 19332620,
+        "track_x": 2108897410,
+        "track_y": -1278926
+      },
+      {
+        "local": 20361206,
+        "packet_x": 2109349192,
+        "packet_y": 821223,
+        "radio": 20482094,
+        "reference": 19411236,
+        "track_x": 2112104260,
+        "track_y": -807365
+      },
+      {
+        "local": 20361993,
+        "packet_x": 2113805550,
+        "packet_y": -725932,
+        "radio": 20491849,
+        "reference": 19360275,
+        "track_x": 2113421921,
+        "track_y": -255528
+      },
+      {
+        "local": 20411648,
+        "packet_x": 2113461406,
+        "packet_y": 1192504,
+        "radio": 20507418,
+        "reference": 19246423,
+        "track_x": 2117516350,
+        "track_y": -1423783
+      },
+      {
+        "local": 20478675,
+        "packet_x": 2117237223,
+        "packet_y": -1226858,
+        "radio": 20450559,
+        "reference": 19306181,
+        "track_x": 2117262256,
+        "track_y": -964101
+      }
+    ]
+  },
+  "old/clear/no_witness": {
+    "alternative": null,
+    "key": "630002/52/clear",
+    "observations": [
+      {
+        "local": 20449112,
+        "packet_x": 2179359865,
+        "packet_y": -766537,
+        "radio": 20439491,
+        "reference": 19100126,
+        "track_x": 2180964131,
+        "track_y": -519087
+      },
+      {
+        "local": 20485676,
+        "packet_x": 2184188921,
+        "packet_y": -392020,
+        "radio": 20458640,
+        "reference": 19204151,
+        "track_x": 2182476842,
+        "track_y": -723486
+      },
+      {
+        "local": 20362961,
+        "packet_x": 2183718231,
+        "packet_y": -292831,
+        "radio": 20372429,
+        "reference": 19351008,
+        "track_x": 2186648600,
+        "track_y": -307353
+      },
+      {
+        "local": 20372286,
+        "packet_x": 2187187026,
+        "packet_y": -305749,
+        "radio": 20365608,
+        "reference": 19215338,
+        "track_x": 2187742689,
+        "track_y": 1408992
+      },
+      {
+        "local": 20379763,
+        "packet_x": 2188056550,
+        "packet_y": 895165,
+        "radio": 20339776,
+        "reference": 19126674,
+        "track_x": 2188425392,
+        "track_y": 368304
+      },
+      {
+        "local": 20417612,
+        "packet_x": null,
+        "packet_y": null,
+        "radio": 20378858,
+        "reference": null,
+        "track_x": 2192187051,
+        "track_y": -363250
+      },
+      {
+        "local": 20427758,
+        "packet_x": 2190931374,
+        "packet_y": 1261666,
+        "radio": 20420614,
+        "reference": 19327588,
+        "track_x": null,
+        "track_y": null
+      },
+      {
+        "local": 20371451,
+        "packet_x": 2194037557,
+        "packet_y": 791345,
+        "radio": 20538964,
+        "reference": 19277705,
+        "track_x": 2193837124,
+        "track_y": -766115
+      }
+    ]
+  }
+}

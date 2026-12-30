@@ -1,0 +1,7195 @@
+{
+  "summary": {
+    "available": 247,
+    "flagged": 175,
+    "gate": {
+      "ALLOW": 225,
+      "NO_INPUT": 58,
+      "QUARANTINE": 5
+    },
+    "n": 288,
+    "new": {
+      "answers": 127,
+      "errors": 0
+    },
+    "original": {
+      "answers": 127,
+      "errors": 6
+    },
+    "receiver": {
+      "blocked": 4,
+      "late": 37,
+      "lost": 36,
+      "received": 113,
+      "unknown": 98
+    }
+  },
+  "windows": [
+    {
+      "axis": "brake",
+      "event": "4fc85524b240505165c8d101",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 1,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1073
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "975f08fa3b8fb1dd2993156e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 2,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1143
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "49fcda5c6893768852a722b8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 3,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 15,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1067
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "2cb002bdaad956cbd98eaf76",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 4,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 20,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1075
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "e7d213a216470a3ee521ef99",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 5,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 25,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "1f51e6571c855d877d9cf9c5",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 6,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 30,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1072
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "a216172a014faa589912f861",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 7,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 35,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1075
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "8eb08dcae49e33688aedd132",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 8,
+      "new": "local",
+      "original": "local",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 40,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1119
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "9c0d2badebb8623652bb2947",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 9,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 45,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1061
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "7f0be3e7c8f47d982ab974ba",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 10,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 50,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1049
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "6b5f17184198885d76a3bf55",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 11,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 55,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "720baf0a287a39e69d125488",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 12,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 60,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1057
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "4d377bb302313ae5ae3c7cbe",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 13,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 65,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1057
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "0d6bfe191b402764c3b1fbf8",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 14,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 70,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1138
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "6a2c1df1f78d2a618894e70c",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 15,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 75,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1052
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "3a0b689b9048c98aad8fa17e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 16,
+      "new": "external",
+      "original": "external",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 80,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1072
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "d097a77b225d0fdef2edb6c4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 17,
+      "new": "external",
+      "original": "external",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 85,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "28ad10b79a6e0a57e48b2eb4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 18,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 90,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1060
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "5022ef054e4baca182b1ca43",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 19,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 95,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "f88f8a78824bd32ec23720e9",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "support",
+      "index": 20,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 100,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "6ccaef8eb909c44af18a1c7f",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 21,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 105,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "cdd720d1abcc1a93203e2d71",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 22,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1073
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "d04007ab5cc76c1c8155ab3d",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 23,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "314d5546add0dc2da37082f5",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 24,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1074
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "07dd6be5f91481a5b8c49aca",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 25,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1126
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "d61d04ba8bc6d6008e57566b",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 26,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1062
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "f5b86e7aa6040b02643e7ef4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 27,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 15,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1056
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "457647dc5fa29e6acb20462e",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 28,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 20,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "96ab05b9001da8885b313371",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 29,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 25,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1070
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "d5e8ef9cec20990d2f183c62",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 30,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 30,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1080
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "76507548b92e65d01ca12038",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 31,
+      "new": "external",
+      "original": "external",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 35,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1140
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "bcb466475dce125a900ed1c0",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "QUARANTINE",
+      "history": "insufficient",
+      "index": 32,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 40,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1071
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "02415dcf0191470df0f22e5e",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "external",
+      "gate": "QUARANTINE",
+      "history": "insufficient",
+      "index": 33,
+      "new": "external",
+      "original": "external",
+      "outcome": "blocked",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 45,
+      "split": "holdout",
+      "timeline": [
+        [
+          "gate_stop",
+          1041
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "fc8b9c684c95bda7c8ee2fa9",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "support",
+      "index": 34,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 50,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "c5ab87c42df938a48fdb67cb",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 35,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 55,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "4ccf14f8764281e825257f17",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 36,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 60,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "05736c26cf1113434ad61364",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 37,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 65,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1137
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "8c66323a4aa7b18e3b0e542d",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 38,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 70,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1052
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "83c3eef3e0d20c37ff1f536a",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 39,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 75,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1069
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "3dbb2166d9d35fb2c6fc19de",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 40,
+      "new": "local",
+      "original": "local",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 80,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "86f6ce1b41b65dee73359fb8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 41,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 85,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1082
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "81298084cf69dd5410c4000e",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 42,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 90,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1058
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "71d3e6dad5b8680666bf10a8",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 43,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 95,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1119
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "950e980860bcbf2cf3d004d1",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 44,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 100,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1050
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "ce5976b471cc17823cda067a",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 45,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 105,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1062
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "519fb470abede598f36de190",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 46,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "d3a7e813331a59d0ec3fd7b7",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 47,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1075
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "70370243a829a54dd885808b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 48,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1047
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "72922024b23a7a8b057f1283",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 49,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1053
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "9da919be21452c07add5cb8e",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 50,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1050
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "25d5c53e45d16ce5781dfead",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 51,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 15,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "8c7e0f68fb466ce9a57ec266",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "QUARANTINE",
+      "history": "insufficient",
+      "index": 52,
+      "new": "external",
+      "original": "external",
+      "outcome": "blocked",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 20,
+      "split": "holdout",
+      "timeline": [
+        [
+          "gate_stop",
+          1041
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "478340ad4a0207bf3e8e9e8d",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 53,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 25,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1053
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "e41f2fa1b99fad329de517b4",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 54,
+      "new": "external",
+      "original": "external",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 30,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1142
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "5a4ab6e23d9d5cd013b8602b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 55,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 35,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1069
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "89cb0900ab36244c320d9976",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 56,
+      "new": "local",
+      "original": "local",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 40,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1078
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "5dff30e731bf65ef936f1243",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 57,
+      "new": "local",
+      "original": "local",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 45,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "c26efc7d3e153161d914ede4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 58,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 50,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "cf80fc59cbf7a914fa67e685",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 59,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 55,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "1bb63deaaf584ce5302769e9",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 60,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 60,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "65ace3d802684310af0cbdb9",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 61,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 65,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1055
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "ce35041b2c3e1935cd819eb9",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 62,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 70,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1072
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "8b6cfefbd49a0c92b5ba4314",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 63,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 75,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "dd192b87895d2895f8852859",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 64,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 80,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1065
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "84a80bf7b47ae002fc4f24b4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 65,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 85,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1051
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "7c84bf987f714db89abe3138",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 66,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 90,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1137
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "e3d9881d66a4dd126a090474",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 67,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 95,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1083
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "d39ed2341cffc87de9e8aa43",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 68,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 100,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1084
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "5e8bf5dde2ff4b6ee96dc602",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 69,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 105,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "f37e5f2e11512dfe78352fa2",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 70,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1070
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "690555a2bc7147502c18b165",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 71,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1069
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "7904a3d5d4456fc2e9290996",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 72,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1116
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "b80bc1146a12f1471d94c22e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 73,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1069
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "8f298ba484addf8cdcbf16a4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 74,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "3965503228ccb59e6c82a9f9",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 75,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 15,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1048
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "7c5b0294ff8ab126ab73680b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 76,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 20,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1063
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "1d06699f6367e81aa67a0e92",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 77,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 25,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1132
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "6e0b195216a6280ef22847b3",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 78,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 30,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1078
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "b7639b48e7c23813bf085b85",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 79,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 35,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1055
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "914b72ad21f8082bf580b8e4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 80,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 40,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "4c781f6b78d0c0153a38a1b5",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 81,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 45,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1061
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "4bdde6f811321cd916424c34",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 82,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 50,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1076
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "a1e5fef1f1de3e6c84203a71",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 83,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 55,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1120
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "7bbf0ed180d7e1777d7dd742",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 84,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 60,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1064
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "946e98bcabfc89c1748e5347",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 85,
+      "new": "external",
+      "original": "external",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 65,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1076
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "056eafb7b5d2f7e8e913fdff",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 86,
+      "new": "external",
+      "original": "external",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 70,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "fcc48b0cbf2356ee93474a18",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 87,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 75,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1060
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "58d6a9acd7503602767ab160",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 88,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 80,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "62c757df624373d39e035a52",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 89,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 85,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "65da067e8b71e0d99c808af7",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 90,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 90,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "318f079efcf1c25d600f857f",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 91,
+      "new": "local",
+      "original": "local",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 95,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1049
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "0ef274b2de5a1595215d6d06",
+      "event_vote": "support",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 92,
+      "new": "local",
+      "original": "local",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 100,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "5501df038e683bae054cc8a9",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 93,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 105,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1066
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "4d5fe0a9993154a8bfefad9e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 94,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1047
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "3b37bb974369fc1fb1d92418",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 95,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1107
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "2284ac28315c13ac5195c188",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 96,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1048
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "d4e1e35d519ce931dc25b697",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 97,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "c4ef32213af14974cdcb651c",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 98,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1076
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "65b43137a7fab13fff515352",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 99,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 15,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1047
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "a0eeb721dbb7d3f62b72a5d4",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 100,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 20,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1122
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "d584931c44db0e9139846001",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 101,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 25,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1076
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "70e5380059baef8f9b953640",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 102,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 30,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1052
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "dd13631efc35e3757f8e50fa",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 103,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 35,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "59d74cf488947a04bef8a020",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 104,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 40,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1059
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "fea3db4830c8d6e3a482c89c",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 105,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 45,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1051
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "293ffb3f4acc465d51e1c22b",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 106,
+      "new": "external",
+      "original": "external",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 50,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1137
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "ecc948924550209056daedc8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 107,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 55,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1078
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "1e60900ed0248a84df664b75",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 108,
+      "new": "external",
+      "original": "external",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 60,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1071
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "26bc8cc58773a94e6e7b57ee",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 109,
+      "new": "local",
+      "original": "local",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 65,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "77cd271860f73d9538581bab",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 110,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 70,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1080
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "53125869db0e01607f10299c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 111,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 75,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1058
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "3fbd14101885d664c839c66e",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 112,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 80,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "17e451dfc181ee91863b709e",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 113,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 85,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "abd29910ee63bec7dc80b51e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 114,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 90,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "7f0e55f6fcf3c7d5a230ac09",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 115,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 95,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "b96cff8b7724300b48f8c984",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 116,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 100,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1077
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "069f8b2cd4857b33b6ff6b6e",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 117,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 105,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1063
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "20abb324a1377523a7d83997",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 118,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1139
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "7108b30f081fbdc86ee68138",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 119,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1055
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "e510f46e66e7962540a7623f",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 120,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1063
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "6ed2ec2eebb5df0877a90c95",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 121,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1072
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "de71bd7d0cef6f339da67321",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 122,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1078
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "2bd683757b01087cc7b628d3",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 123,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 15,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1134
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "df2454114acb5805f08b1e47",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 124,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 20,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1059
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "0b064569c4ae6d0afd5dae96",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 125,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 25,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1065
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "61d11d0a79e2ea7f47f9ecf9",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 126,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 30,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "50c1f5906546e44322fc388b",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 127,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 35,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1056
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "992f0d89edde0a72629cca0c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 128,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 40,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1061
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "49cd38d2c5da26fe139fec71",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 129,
+      "new": "local",
+      "original": "local",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 45,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1117
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "db021578522145224ae0e809",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 130,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 50,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1080
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "c25c64668deedd0cc617638f",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 131,
+      "new": "external",
+      "original": "dual",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 55,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1050
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "7ef25418c01bafeb182d4780",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 132,
+      "new": "external",
+      "original": "external",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 60,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "dba7f4d237490345338533c9",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 133,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 65,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "7ff21ffa19c84f3f5d2ddfc3",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 134,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 70,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "c852eda6eb9c954b5e9ecb4c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 135,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.97631134,
+      "second": 75,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "8d429e763b8b999648175579",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 136,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 80,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1080
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "e8b4b2951b5b9f7975ee8dbf",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 137,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 85,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1077
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "e23a9beb89ac44c10b509c16",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 138,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 90,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "f5ed19bef2ffc1a6e2705679",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 139,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 95,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1082
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "126b65de71578b33b8dfab08",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 140,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 100,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1056
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "ac7d6bda39a8a6be0ad9b935",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 141,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 105,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1137
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "49a81898cbeafc0f2d034cc7",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 142,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1051
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "5ac80932e3e2985456e09322",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 143,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "holdout",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1064
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "ff37b1d206d716e91fcfb383",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 144,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "holdout",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "91b7c8abbfec6533e0bb1407",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 145,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 5,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1057
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "abad702a7197834f45fd137e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 146,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1111
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "08a84ba5a85a66a55f3038c2",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 147,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 15,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1063
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "afe260559010b8d19d7ceb26",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 148,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 20,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1063
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "c5c6dcae17b9779eea645159",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 149,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 25,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "0154c63250b23f35e44f7cc6",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 150,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 30,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1057
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "9689451cb77fd73ff93acb5f",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 151,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 35,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1071
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "fb771c259df43bfeda7c7b22",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 152,
+      "new": "local",
+      "original": "local",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 40,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1128
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "3350508c83b7e18f63668bd8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 153,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 45,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1051
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "1d3a97f32a50c7be185e4c37",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 154,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 50,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "dcefe2779a790a3bd224c0ee",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 155,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 55,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "c6897d542a5fe254be9d1ea8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 156,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 60,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "4402b7ebb7dd296bddf68405",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 157,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 65,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "eaf5296bd057b43fbbf4dc6b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 158,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "missing",
+      "reliability": 0.5,
+      "second": 70,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1116
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "eb44a264e374122fbd1552c5",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 159,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 75,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1078
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "f9a8d5d7d6313c82f6681fcf",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 160,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 80,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1050
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "a26ee7b15ab6019631c11542",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 161,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 85,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "1ea99755ba429578fae256b4",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 162,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.19047619,
+      "second": 90,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1075
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "b06e538ef27e1e732e05e90f",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 163,
+      "new": "cadence",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 95,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1052
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "d788eb61f7471433232ab9c8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 164,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 100,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1123
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "174200cb5f27fdfc38be3189",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 165,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 105,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1075
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "869662094f8ee96116451811",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 166,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 110,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "d1d9ed00f8a8751af7254c43",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 167,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "1d720ba1e31187d23f91318e",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 168,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.19047619,
+      "second": 120,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1068
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "4cb818b7019860b90a3cb0fb",
+      "event_vote": "support",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 169,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1131
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "4f8d8268aa89ac8b3e5eee0c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 170,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 10,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "4655ee7e79c355a2d097edaf",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 171,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 15,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "1dc1a4edab77b0318bc133fb",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 172,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 20,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "57241db717ad7b215ade1356",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 173,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.97777778,
+      "second": 25,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1084
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "5b0d17b123584254823d6b12",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 174,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 30,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1064
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "5938ae059333722f0a81658d",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 175,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 35,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "500d30bfa492d2f3df222cac",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 176,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 40,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "ecdd0da21aae2ace6265fdd1",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 177,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 45,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "f0e1654038b1b76b381a4998",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 178,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 50,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "2a8a3fbee279373d4f7aee7d",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 179,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 55,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1076
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "fe35efa09ea1dec92bb9645b",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 180,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.68918919,
+      "second": 60,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1066
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "07e1c34298c478d60f88cd23",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 181,
+      "new": "local",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 65,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1111
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "afd4afa6215cadbbd9a95c6d",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 182,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.54411765,
+      "second": 70,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "2ef70da3a8ec701703862ff1",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 183,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 75,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "078dfaebad231b1484b0e294",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 184,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 80,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "c3298b41d8d4a54fb014c548",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 185,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 85,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "1852ba63133fe85c60d8e974",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 186,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 90,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1050
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "bd0a1cf7c023175c9df2562a",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "external",
+      "gate": "QUARANTINE",
+      "history": "insufficient",
+      "index": 187,
+      "new": "external",
+      "original": "dual",
+      "outcome": "blocked",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 95,
+      "split": "transfer",
+      "timeline": [
+        [
+          "gate_stop",
+          1041
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "0539b4f99bb0bece237c4d1c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "support",
+      "index": 188,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 100,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "70d65f03189a9b11a08c8ccc",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 189,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 105,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "153810b2f19edc59578ef3b6",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 190,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.53072626,
+      "second": 110,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "5eabe4a20e3ae186da72b9dd",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 191,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.53072626,
+      "second": 115,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1065
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "03a0e969b1cf4e827e18997b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 192,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 120,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "6f98bf0c30dbec6b2f560bdf",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 193,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1072
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "802510ae063a289c41ad188b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 194,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 10,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1070
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "175df5945c56a88800d91d52",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "support",
+      "index": 195,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 15,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "842fefcd5e7d68a8af8efa41",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 196,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 20,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1059
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "77ddd83fc36730b5aadc8907",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 197,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.68918919,
+      "second": 25,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1058
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "ef34a8dffa53bf8e1dfe5155",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 198,
+      "new": "external",
+      "original": "external",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 30,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1137
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "497e17ca5eb2d56b6602d1f2",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 199,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 35,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1061
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "b9b0ee4a8008e4b37be36988",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 200,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 40,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1050
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "28de05de49767f1c9f4eec27",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 201,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 45,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "cd053dc2bff40350ad275529",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 202,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 50,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "2bd8b23742d1f4f6f3351720",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 203,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 55,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "8c6225d5a490203ae4c3803e",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 204,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 60,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "0c387893ab87d6d56b8b66cd",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 205,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 65,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1081
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "d156e9804dce7938a6dd138b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 206,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.99911504,
+      "second": 70,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "ac2b7d61e6a7e1c5246c7669",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 207,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 75,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "7d277f2b7f48be230057f659",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 208,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 80,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1069
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "940cb6184a79be42623c0b3e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 209,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 85,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1067
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "2611f52506bff96968c81c7b",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 210,
+      "new": "local",
+      "original": "local",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 90,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1111
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "6a1e460df212c25d1bb9df9f",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 211,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 95,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1071
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "a46205f68b8e540dc77187a0",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 212,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 100,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1068
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "8e91f49564dbf6f6408d2436",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 213,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 105,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "3d0b07b7cd05743bf3164f0b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 214,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 110,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1070
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "5c618a10d3c731036d192d0f",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 215,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1067
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "d2c40463e9e5f0d2a0a6eb4d",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 216,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 120,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1122
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "7fda7354f3c574c0ce55ac4f",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 217,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1068
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "ec631474fcc0a3ef0e4d33aa",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 218,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 10,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "32c8daa41d03be492fd0228c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 219,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 15,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1052
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "2ffd9135a0ca228db8a8031f",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 220,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 20,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1047
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "19dc08f41e333996e89febb8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 221,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 25,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1144
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "3aed77ce434a1ae9196ac70d",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 222,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 30,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1079
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "ba2bb705321eb59db72d160d",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 223,
+      "new": "cadence",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 35,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1071
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "35ffab2618cbbcb8781a0430",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 224,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 40,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "d3da476cf76617d2326b54df",
+      "event_vote": "split",
+      "flag": false,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "split",
+      "index": 225,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.99911504,
+      "second": 45,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1076
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "61e7e41585f3e2b605b19ed3",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "QUARANTINE",
+      "history": "insufficient",
+      "index": 226,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "blocked",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 50,
+      "split": "transfer",
+      "timeline": [
+        [
+          "gate_stop",
+          1041
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "5cd19c6612e3efdcf16ab858",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 227,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62962963,
+      "second": 55,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "3bea518eece307db5db3306b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 228,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 60,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1066
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "600b502318177ba877eb4a7c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 229,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 65,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "c3bf6bf69cb8219da23aea24",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "support",
+      "index": 230,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 70,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "4fa6f41617b3083e74f18deb",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 231,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 75,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "027e11d63ea0e6a72f227a67",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 232,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 80,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1063
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "0ddf49a4819a602fe97e933c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 233,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 85,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "251ef1d40e4c87ace8157018",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 234,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 90,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1082
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "028ac48f243c3fbedfeef5df",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 235,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.5462963,
+      "second": 95,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "71beed5723a3942ed83a0c6b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 236,
+      "new": "local",
+      "original": "local",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 100,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "d72883d5b506685cfb33ccfc",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 237,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 105,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1059
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "74cf244693c3298b95678dad",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 238,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 110,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1064
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "e71b843fcb951b8be3a75dcc",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 239,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 115,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "633cbae971817b2d369b2055",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 240,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1054
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "96c568850cdef34cfca27100",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 241,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "2b8a0a1f8c3805c658c8a8d7",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 242,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 10,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "b80532b64ba8363594892429",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 243,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 15,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1073
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "bee1cdf02a4b27361be5f8b1",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 244,
+      "new": "external",
+      "original": "external",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 20,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1114
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "beddef6c75f344688f81d64b",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 245,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 25,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "7378ffe145324f0d0e5b19e3",
+      "event_vote": "support",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 246,
+      "new": "external",
+      "original": "external",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 30,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1084
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "brake",
+      "event": "e169ce89a65b00defe98de29",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 247,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 35,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "0927e18beac344379f32c794",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 248,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 40,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1052
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "1befd9ed4f4fbeff52246402",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 249,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.99911504,
+      "second": 45,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1055
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "brake",
+      "event": "b6e0db61b0aefd7c9f3c6b66",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 250,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 50,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1134
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "6e129b51cc5ac60433df3511",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 251,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 55,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1083
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "60a11ff1a399d1fdfefd4039",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 252,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 60,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1051
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "brake",
+      "event": "8d3f53a201fbdb02b53e7db6",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 253,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.52823315,
+      "second": 65,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "1e2e305d59c88178764e07e2",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 254,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 70,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "613e693d7746bab6ea9b58d0",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 255,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 75,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "brake",
+      "event": "d49a77fd543e255c172d34e7",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 256,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 80,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1129
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "ea79de6672e5b1bd53bcf399",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 257,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 85,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1071
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "73e36db933fd070dd02fb090",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 258,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 90,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1054
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "brake",
+      "event": "bc70d55987148a600513b5d5",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 259,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.54411765,
+      "second": 95,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "f6f9ec72e4aaf8d77fc79d77",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 260,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 100,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1072
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "c4759c52e349d349b31a1d5b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 261,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.54411765,
+      "second": 105,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "brake",
+      "event": "46a199ad2ea2c8469b479103",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 262,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1132
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "91e73519bbb4d1d16291b11c",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 263,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 115,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1077
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "brake",
+      "event": "e420d4ca83fce7076f50c130",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 264,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "lost",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 120,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1049
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "b3c12654205fcbc0496015ac",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 265,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 5,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1075
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "566c279d97458de03062c6e3",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 266,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "missing",
+      "reliability": 0.19047619,
+      "second": 10,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1051
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "8fae2117515f55e6fef7a298",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 267,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.19047619,
+      "second": 15,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1124
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "3f623f02fbb432cee628f887",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 268,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 20,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1081
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "c729bd6f74fe5ab7d5ccb155",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 269,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 25,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1079
+        ]
+      ],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "8138eabe5a46cbeca66a4b02",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "cadence",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 270,
+      "new": "cadence",
+      "original": "cadence",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99911504,
+      "second": 30,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "cadence"
+    },
+    {
+      "axis": "turn",
+      "event": "abb991479caf77cb3271db35",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 271,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 35,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1069
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "251a4f34e871062a9bcdd08b",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 272,
+      "new": "external",
+      "original": "external",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 40,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1058
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "a60947030d5c276d22ae5e15",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "external",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 273,
+      "new": "external",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99889868,
+      "second": 45,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1143
+        ]
+      ],
+      "truth": "external"
+    },
+    {
+      "axis": "turn",
+      "event": "dc111b04086ba54bca8441fd",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "oppose",
+      "index": 274,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 50,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "c1e5dc68f7dac80dcefc4552",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 275,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 55,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "80ed45bfd2af06543338d86e",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 276,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 60,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "outage"
+    },
+    {
+      "axis": "turn",
+      "event": "78db8b6e64d611631772dcbc",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 277,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 65,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1048
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "5524a8dbca0b5dbff9c2e234",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 278,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 70,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1069
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "a98a4a056e4491b088497d69",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "dual",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 279,
+      "new": "dual",
+      "original": "dual",
+      "outcome": "late",
+      "reason": "answered",
+      "reliability": 0.99893276,
+      "second": 75,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1127
+        ]
+      ],
+      "truth": "dual"
+    },
+    {
+      "axis": "turn",
+      "event": "952e28fb36ac0a877c5333aa",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 280,
+      "new": "local",
+      "original": "local",
+      "outcome": "received",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 80,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1077
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "046eaea3c2923ce9b607a632",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 281,
+      "new": "local",
+      "original": "local",
+      "outcome": "lost",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 85,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1075
+        ]
+      ],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "bee88b8ecdbb7e474fa9c3a8",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 282,
+      "new": "local",
+      "original": "local",
+      "outcome": "unknown",
+      "reason": "answered",
+      "reliability": 0.99889258,
+      "second": 90,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "local"
+    },
+    {
+      "axis": "turn",
+      "event": "b256fcadac109b8e7f581ff1",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 283,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 95,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1065
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "be1f70137d4df51475cdf876",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "outage",
+      "gate": "NO_INPUT",
+      "history": "insufficient",
+      "index": 284,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.62381853,
+      "second": 100,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "d1e8c6370d7352ca4dee2c5d",
+      "event_vote": "insufficient",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 285,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "late",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 105,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1128
+        ]
+      ],
+      "truth": "shared"
+    },
+    {
+      "axis": "turn",
+      "event": "0713c70281d176eb0a30f454",
+      "event_vote": "withheld",
+      "flag": true,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "support",
+      "index": 286,
+      "new": "unknown",
+      "original": "local",
+      "outcome": "received",
+      "reason": "ambiguous",
+      "reliability": 0.65475153,
+      "second": 110,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "receive",
+          1072
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "6655a314c05e0c3dc03df2f1",
+      "event_vote": "unavailable",
+      "flag": false,
+      "forced": "local",
+      "gate": "ALLOW",
+      "history": "insufficient",
+      "index": 287,
+      "new": "unknown",
+      "original": "local",
+      "outcome": "lost",
+      "reason": "uncertain",
+      "reliability": 0.73076923,
+      "second": 115,
+      "split": "transfer",
+      "timeline": [
+        [
+          "forward",
+          1041
+        ],
+        [
+          "channel_loss",
+          1083
+        ]
+      ],
+      "truth": "normal"
+    },
+    {
+      "axis": "turn",
+      "event": "a52c86b9c54bce2aa6f7607b",
+      "event_vote": "oppose",
+      "flag": false,
+      "forced": "normal",
+      "gate": "ALLOW",
+      "history": "oppose",
+      "index": 288,
+      "new": "unknown",
+      "original": "unknown",
+      "outcome": "unknown",
+      "reason": "missing",
+      "reliability": 0.53072626,
+      "second": 120,
+      "split": "transfer",
+      "timeline": [],
+      "truth": "normal"
+    }
+  ]
+}

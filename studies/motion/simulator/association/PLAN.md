@@ -1,0 +1,19 @@
+# Can an independent position trace reject persistent vehicle swaps?
+
+Private simulation study, 30 December 2026. Fixed before generating the 1,000 new runs. Previous evidence study and timing follow-up are known. This is a local plan, outside any public registry.
+
+## Sample
+
+Use the earlier SUMO 1.26.0 traffic, synchronized signal lights and express road. In each road use both the original pair separated by a middle vehicle, and an adjacent variant with the middle vehicle removed and the same departure times. These are nominal orderings. Measure actual separations. Allocate 250 fresh seeds per road and ordering from 620000, 622000, 624000 and 626000. Each seed has 120 whole-second checkpoints, two radio profiles, 45 s warmup and the existing seven-state schedule. Score the same frozen forest and preserve all definite base reviews. No training or tuning on these drives. Report simulation failures rather than silently replacing seeds.
+
+## Extra signal and perturbations
+
+In addition to the old primary and reference speeds, simulate two separately perturbed positions along the straight road. One track follows the intended vehicle. The reference packet includes its source's position sampled with its speed. Each position error is uniform within 1.5 m. The intended track has independent 10% missing slots, and is otherwise available by the checkpoint review cutoff. The reference uses its original arrivals. An optional stress replaces the independent track with one linked to the same wrong vehicle during a swap. Any diagnostic use of track independence requires an explicit assumption. The decision code gets no vehicle name, time shift, fault labels, true motion or corruption flags.
+
+Use common random numbers for paired conditions. The main condition matches the earlier persistent case, with 1% probability of an incorrect vehicle per five-second block, 0 or 100 ms old speeds with equal probability, and 20% sender log gaps per slot. Compare isolated 1% errors instead of blocks, a 300 ms old reference alone with intact log, combined block mistakes and ages 0, 100, 200 or 300 ms equally likely, and blocks with a shared identity error in the independent track. Include a clean control, and a split-record stress where the wrong vehicle's speed is reported with the target's position. In these last two stresses the identity assumption fails.
+
+## Rules and endpoints
+
+Keep the prior sender test. Start with the base review, journal only and prior 3-of-5 speed vote with a 100 ms age bound. Add a matched time-only rule testing all four ages on each of five votes, using eight input ticks in all. Add a control with position proximity required but all four speed comparisons retained. Finally use position to narrow possible times and require the same nonzero sign at every remaining alignment. Require a positive positional match within 3 m. Treat an unavailable comparison position as possible, never as proof of absence. A missing speed at a possible age cancels the vote. Require at least three same-direction votes, strictly over 0.32 m/s on both primary channels. The check is retrospective and never changes the simulated action.
+
+The main comparison is the new alignment rule versus the prior 100 ms vote on the busy link with persistent swaps. Target fewer incorrect additional diagnoses, at most one percentage point of overall coverage lost, and report error among speed claims separately. Also give per-road and ordering results, both profiles, abstentions, and paired 95% percentile intervals from 2,000 whole-drive bootstrap draws within the four strata. Other conditions are exploratory and liable to dependence. Keep inherited errors separate. Measure positions on straight simulated corridors only. A positive match does not prove real sensor identity. No field, legal or safety claim.

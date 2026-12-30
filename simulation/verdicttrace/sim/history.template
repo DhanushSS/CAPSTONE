@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>VerdictTrace | Recent history study</title>
+<style>
+:root{--paper:#f4f6f5;--ink:#102d40;--muted:#4e6573;--edge:#d4e0e1;--teal:#00685b;--rust:#984020;--mint:#ddf4eb;--orange:#ffebdd;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102d40;color:#fff;border-top:5px solid #2fc59f}
+header>div,main,footer{max-width:1130px;margin:auto;width:94%}
+header>div,.bar,.controls,.legend,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{padding:16px 0}
+.brand{font-size:19px;font-weight:750;letter-spacing:-.4px}
+.brand:before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:#2fc59f;margin-right:10px}
+header a{color:#c5f6e6;text-underline-offset:5px;margin-left:16px;font-size:14px}
+main{padding-top:34px}
+.tag,dt,.number{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--teal)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,45px);line-height:1.15;letter-spacing:-1.6px;margin:10px 0}
+h2{font-size:24px;letter-spacing:-.7px;line-height:1.22}
+h3{font-size:17px;line-height:1.3}
+.lead{color:var(--muted);max-width:860px;font-size:17px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:23px 0 16px;gap:14px}
+.metrics div,section,details{background:white;border:1px solid var(--edge);border-radius:14px;padding:23px;min-width:0}
+.metrics div{padding:18px 23px}
+.metrics div:first-child{background:var(--orange);border-color:#f5cdb4}
+.metrics div:first-child dt,.metrics div:first-child dd{color:var(--rust)}
+dd{font-size:34px;font-weight:750;letter-spacing:-1px;margin:3px 0 0}
+small,.note{color:var(--muted);font-size:14px}
+.callout{padding:16px 20px;border-left:4px solid var(--teal);background:var(--mint);border-radius:6px;line-height:1.5}
+section,details{margin-top:19px;scroll-margin:16px}
+section>p,.spaced{margin-top:9px}
+.controls{justify-content:flex-start;margin:17px 0 14px}
+button,select,input{font:600 14px system-ui;color:var(--ink);background:white;border:1px solid #afc2c6;border-radius:8px;padding:10px 13px;min-height:42px;cursor:pointer;max-width:100%}
+label{font-size:13px;color:var(--muted);font-weight:600}
+label select{margin-left:6px}
+button:hover,button[aria-pressed=true],button.solid{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2688ca;outline-offset:3px}
+#timingResult{margin-bottom:10px;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{padding:11px 14px;text-align:right;border-bottom:1px solid var(--edge)}
+th{font-weight:580;color:var(--muted);background:#eff4f5}
+th:first-child,td:first-child{text-align:left;font-weight:650}
+tr.target{background:var(--mint)}
+#why{margin-top:14px}
+.pair{align-items:stretch;margin:15px 0;gap:14px}
+.pair>div{flex:1;min-width:195px;background:var(--paper);border-radius:9px;padding:16px 18px}
+.pair>div:last-child{background:#fff3ea}
+.pair h3{margin:4px 0}
+.pair p{font-size:14px}
+.legend{justify-content:flex-start;gap:24px;font-size:14px}
+.legend span:before{display:inline-block;content:'';width:20px;height:4px;border-radius:8px;margin-right:7px;vertical-align:middle;background:var(--teal)}
+.legend span:last-child:before{background:var(--rust)}
+svg{width:100%;height:auto;display:block;min-width:570px}
+svg text{font:13px var(--mono);fill:var(--muted)}
+#caseMeta{font:13px/1.6 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+#caseId{width:251px;font-family:var(--mono);font-weight:400;cursor:text}
+#answer{border-left-color:var(--rust);background:#fff0e5;margin-top:12px}
+#message{color:var(--rust)}
+summary{font-weight:650;cursor:pointer}
+details p{margin-top:12px}
+footer{padding:24px 0 50px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:680px){.metrics{grid-template-columns:1fr;gap:8px}.metrics div{padding:12px 16px}.metrics dd{font-size:28px}section,details{padding:15px}header a{margin:0 16px 0 0}.controls{gap:8px}label select{margin:4px 0;display:block}.pair>div{flex-basis:100%}.lead{font-size:16px}main{padding-top:22px}.legend{gap:12px}.scroll{padding-bottom:7px}}
+@media print{header nav,button,.controls{display:none}.scroll{overflow:visible}section{break-inside:avoid}main{width:100%}}
+</style>
+<header><div><span class="brand">VerdictTrace</span><nav><a href="#compare">Compare rules</a><a href="#inspect">Inspect cases</a><a href="#methods">Methods</a></nav></div></header>
+<main>
+<div class="tag">Local simulation &nbsp; / &nbsp; Follow-up to 6.1.1</div>
+<h1>Can an older observation justify a hold?</h1>
+<p class="lead" id="lead"></p>
+<dl class="metrics" id="metrics"></dl>
+<div class="callout" id="decision"></div>
+<section id="compare">
+<div class="bar"><h2>Maximum age of the local track</h2><span class="tag" id="scope"></span></div>
+<p class="note">A hold request only counts as a block when the simulated trace shows a gate stop. Every row uses the same cases.</p>
+<div class="controls">
+<label>Timing condition <select id="timing"><option value="all">All conditions</option></select></label>
+<button type="button" id="reset">Show all</button>
+</div>
+<div id="timingResult" aria-live="polite"></div>
+<div class="scroll"><table id="results"><thead><tr><th>Rule</th><th>Genuine blocked</th><th>Misleading blocked</th><th>Faults blocked</th><th>Unknown</th><th>Review flags</th></tr></thead><tbody id="tab"></tbody></table></div>
+<p class="note" id="why"></p>
+</section>
+<section id="inspect">
+<div class="bar"><h2>Inspect a changed decision</h2><span class="tag" id="queueCount"></span></div>
+<p id="queueText" class="note"></p>
+<div id="inspector">
+<div class="controls">
+<button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="example">Paired example</button>
+<input id="caseId" aria-label="Event identifier" maxlength="24" placeholder="Paste an event ID" spellcheck="false"><button type="button" id="find">Find</button>
+</div>
+<p id="message" role="status"></p>
+<div id="caseMeta"></div>
+<h3 class="spaced" id="plotTitle"></h3>
+<div class="legend spaced"><span>Local motion</span><span>External warning</span></div>
+<div class="scroll"><svg role="img" id="plot" viewBox="0 0 860 225" aria-labelledby="plotTitle"></svg></div>
+<p class="note" id="evidence"></p>
+<div class="pair" id="pair"></div>
+<div class="controls">
+<button class="solid" type="button" id="reveal" aria-expanded="false" aria-controls="answer">Reveal simulated answer</button>
+<button type="button" id="twin">Compare identical input</button>
+</div>
+<p class="callout" id="answer" hidden></p>
+<details><summary>Sensor values used for the decision</summary>
+<div class="scroll"><table><thead><tr><th>Time (ms)</th><th>Local rate</th><th>External rate</th><th>Local position (m)</th><th>External position (m)</th><th>Local seen (ms)</th><th>External seen (ms)</th></tr></thead><tbody id="raw"></tbody></table></div>
+<p class="note">A dash indicates no sample at that timestamp. Straight lines between plotted observations are visual guides. The rule uses only actual samples.</p></details>
+</div>
+</section>
+<details id="methods"><summary>Study design, repeat runs and limits</summary>
+<p id="design"></p><p id="old"></p>
+<div class="scroll spaced"><table><thead><tr><th>Seed</th><th>Extra genuine blocks</th><th>Extra misleading blocks</th><th>Extra fault blocks</th></tr></thead><tbody id="seeds"></tbody></table></div>
+<p>The last-value control uses an older consistent track for the same actor and lane, without a position or age limit. The bounded rules also require positions within 1.8 m at both matched times. An external warning must contradict its own motion history.</p>
+<p>The fixed timing conditions, engineered error frequencies and repeated drives describe this simulator alone. No vehicle or physical hardware was used. Review flags estimate workload. No human judgments were collected. Answers are included for teaching.</p>
+</details>
+</main>
+<footer>Offline study • No data leaves this page. The display uses saved results. Verify the bundled evidence with <code>python3 gap_study.py --verify-example</code>.</footer>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US'), delta=n=>n>0?'+'+fmt(n):fmt(n);
+const sum=(d,k)=>Object.values(d).reduce((a,r)=>a+r[k],0);
+const methods=['current','100','200','300','last'], names=['Current only','100 ms','200 ms','300 ms','Last value'];
+const full=data.total[0],base=full.current,target=full['200'];
+const diff=(table,label,field='blocked')=>table['200'][label][field]-table.current[label][field];
+const put=(id,s)=>{$(id).textContent=s};
+const cell=s=>'<td>'+s+'</td>';
+const row=(vs,cl='')=>'<tr class="'+cl+'">'+vs.map(cell).join('')+'</tr>';
+const metrics=[['Genuine blocks',diff(full,'valid'),'Cost of the extra holds'],['Misleading blocks',diff(full,'misleading'),'Extra misleading warnings stopped'],['Review flags',sum(target,'review')-sum(base,'review'),'Change in potential workload']];
+put('lead','The 200 ms rule compared with current evidence alone across '+fmt(sum(base,'n'))+' simulated warning opportunities. Changes below cover the full first run.');
+$('metrics').innerHTML=metrics.map(m=>'<div><dt>'+m[0]+'</dt><dd>'+delta(m[1])+'</dd><small>'+m[2]+'</small></div>').join('');
+put('decision',data.decision.meets_criteria?'All predefined checks passed in this simulation. The original gate remains unchanged.':'Keep the current gate. The 200 ms rule failed the predefined adoption checks. Use older observations as context for review.');
+for(const [g,o] of data.cfg.schedule){
+ const op=document.createElement('option');op.value=g+'/'+o;op.textContent=g?g+' ms gap · '+delta(o)+' ms clock offset':'Complete track · 0 ms offset';$('timing').appendChild(op);
+}
+function table(){
+ const k=$('timing').value,d=k==='all'?full:data.timing[k];
+ put('scope',fmt(sum(d.current,'n'))+' cases');
+ put('timingResult','200 ms versus current only • '+delta(diff(d,'valid'))+' genuine blocks and '+delta(diff(d,'misleading'))+' misleading blocks.');
+ $('tab').innerHTML=methods.map((m,i)=>{
+ const z=d[m],ratio=l=>fmt(z[l].blocked)+' / '+fmt(z[l].n);
+ return row([names[i],ratio('valid'),ratio('misleading'),ratio('fault'),fmt(sum(z,'unknown')),fmt(sum(z,'review'))],m==='200'?'target':'')}).join('');
+ put('why',k==='all'?'The 200 ms comparison was chosen before scoring. Last value is a deliberately loose control. All unknown outcomes remain unresolved.':k==='0/0'?'With a complete track the fallback rules have no earlier observation to substitute. The current rule applies.':k.split('/')[1]!=='0'?'The shifted timestamps prevent exact matching. The bounded rules leave decisions unchanged, while the last-value rule can still request holds.':'A rule can use only the two latest aligned past samples within its age limit. The most recent local sample is '+k.split('/')[0]+' ms old.');
+}
+$('timing').onchange=table;$('reset').onclick=()=>{$('timing').value='all';table()};table();
+const items=data.items;let idx=data.first;
+put('queueText',fmt(items.length)+' cases in the full first run would change from passing with a review flag to a hold under the 200 ms rule. Inspect what the receiver would actually see.');
+function draw(r){
+ const a=r.local,b=r.radio,vals=a.concat(b).map(x=>x[6]),lo=Math.min(-1,Math.floor(Math.min(...vals))),hi=Math.max(2,Math.ceil(Math.max(...vals)));
+ const tx=t=>48+t*.78,ty=v=>183-(v-lo)/(hi-lo)*156;
+ let g='<rect x="'+tx(1000-r.age)+'" y="20" height="165" width="'+(.78*r.age)+'" fill="#fff1e6"/>';
+ for(let j=0;j<=4;j++){let v=lo+(hi-lo)*j/4;g+='<path d="M48 '+ty(v)+' H828" stroke="#d4e0e1"/><text x="39" y="'+(ty(v)+4)+'" text-anchor="end">'+v.toFixed(1)+'</text>'}
+ for(let t=0;t<=1000;t+=100)g+='<text x="'+tx(t)+'" y="207" text-anchor="middle">'+t+'</text>';
+ for(let [points,col] of [[b,'#984020'],[a,'#00685b']]){
+ g+='<polyline points="'+points.map(x=>tx(x[0])+','+ty(x[6])).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
+ for(const p of points)g+='<circle cx="'+tx(p[0])+'" cy="'+ty(p[6])+'" r="4.4" fill="'+col+'" stroke="#fff"><title>'+p[0]+' ms · '+p[6]+'</title></circle>'}
+ $('plot').innerHTML=g;
+ const keys=[...new Set(a.concat(b).map(x=>x[0]))].sort((u,v)=>u-v);
+ $('raw').innerHTML=keys.map(t=>{const l=a.find(x=>x[0]===t),u=b.find(x=>x[0]===t),v=(x,k)=>x?x[k]:'—';return row([t,v(l,6),v(u,6),v(l,4),v(u,4),v(l,1),v(u,1)])}).join('');
+}
+const labels={valid:'Genuine warning',misleading:'Misleading warning',fault:'Sensor fault'};
+const meanings={received:'Arrived on time',blocked:'Confirmed stop',unknown:'Outcome unknown',late:'Arrived late',lost:'Lost in transit'};
+const actions={gate_stop:'Gate stopped',forward:'Forwarded',receive:'Receiver observed',channel_loss:'Channel loss'};
+const family={blind_lag:'The vehicle moved. The local track missed it and the external state estimate lagged.',blind_twin:'The vehicle did not perform the reported motion. These observations are identical to the genuine case.',brief:'The external rate changed briefly while the actual vehicle stayed calm.',sustained:'The reported motion persisted even though the vehicle stayed calm.',bias:'A simulated sensor gradually developed a rate error.',plausible:'The external track describes motion that did not happen.'};
+function show(n,revealed=false){
+ idx=(n+items.length)%items.length;const r=items[idx];
+ put('message','');put('queueCount',fmt(idx+1)+' of '+fmt(items.length));$('caseId').value=r.id;
+ put('caseMeta','Drive '+r.g+'  /  '+(r.axis==='brake'?'Braking':'Turning')+'  /  Local gap '+r.gap+' ms  /  Clock offset '+delta(r.off)+' ms');
+ put('plotTitle',(r.axis==='brake'?'Deceleration (m/s²)':'Yaw rate (degrees/s)')+' over time (ms)');draw(r);
+ put('evidence','The local record ends at '+(1000-r.age)+' ms. At the two most recent matched times, the warning describes a maneuver and the local track does not. The shaded interval has no local observation.');
+ $('pair').innerHTML=[['Current only • Allow',r.seen],['200 ms • Request hold',r.stop]].map(([label,outcome],i)=>'<div><span class="number">'+label+'</span><h3>'+meanings[outcome]+'</h3><p>'+(r.events[i].map(([k,t])=>actions[k]+' at '+fmt(t)+' ms').join(' · ')||'Receiver evidence unavailable')+'</p></div>').join('');
+ put('answer',labels[r.label]+'. '+(family[r.family]||'See the recorded case for details.')+(r.twin!==undefined?' Switch to the paired case to see the opposite label on the same inputs.':''));
+ $('answer').hidden=!revealed;$('reveal').setAttribute('aria-expanded',String(revealed));
+ put('reveal',revealed?'Hide simulated answer':'Reveal simulated answer');$('twin').hidden=!revealed||r.twin===undefined;
+}
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);$('example').onclick=()=>show(data.first);
+$('reveal').onclick=()=>show(idx,$('answer').hidden);$('twin').onclick=()=>show(items[idx].twin,true);
+$('find').onclick=()=>{const key=$('caseId').value.trim().toLowerCase();const n=items.findIndex(x=>x.id===key);if(n>=0)show(n);else put('message','This ID is outside the changed-decision list for the first run.')};
+$('caseId').onkeydown=e=>{if(e.key==='Enter')$('find').onclick()};
+if(items.length)show(idx);else $('inspector').hidden=true;
+put('design',fmt(data.cfg.groups)+' drive groups per seed × 2 motion types × 15 scenarios × 13 timing conditions. The main comparison uses 200 ms. The repeat seeds check sensitivity within the same simulator.');
+if(data.old)put('old','In the original 6.1.1 replay, retaining history lowered the minimum forced classification errors from '+data.old.selected.forced_errors+' to '+data.old.history['200'].forced_errors+' out of '+fmt(data.old.selected.eligible)+'. Distinguishing input patterns does not guarantee correct decisions.');
+$('seeds').innerHTML=data.total.map((s,i)=>row([data.cfg.seeds[i],...['valid','misleading','fault'].map(k=>delta(diff(s,k)))] )).join('');
+</script>
+</html>

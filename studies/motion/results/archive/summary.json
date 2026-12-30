@@ -1,0 +1,333 @@
+{
+  "ambiguity": {
+    "busy": {
+      "discrete": 113,
+      "discrete_recovered": 101,
+      "other": 805,
+      "other_recovered": 611,
+      "unresolved": 727,
+      "unresolved_recovered": 561
+    },
+    "clear": {
+      "discrete": 119,
+      "discrete_recovered": 106,
+      "other": 909,
+      "other_recovered": 685,
+      "unresolved": 806,
+      "unresolved_recovered": 623
+    }
+  },
+  "comparisons": {
+    "block_glitch/busy": {
+      "ci": {
+        "correct_gain": [
+          1141.0,
+          1407.0
+        ],
+        "recovered_percent": [
+          75.3796,
+          79.2817
+        ],
+        "wrong_gain": [
+          0.0,
+          0.0
+        ]
+      },
+      "drives_gained": 209,
+      "gain": 1273,
+      "journal_only": 4240,
+      "methods": {
+        "both10": {
+          "all_errors": 1,
+          "answers": 17314,
+          "correct": 2022,
+          "coverage_pct": 48.0944,
+          "wrong": 0
+        },
+        "both20": {
+          "all_errors": 1,
+          "answers": 17857,
+          "correct": 2565,
+          "coverage_pct": 49.6028,
+          "wrong": 0
+        },
+        "both30": {
+          "all_errors": 1,
+          "answers": 18379,
+          "correct": 3087,
+          "coverage_pct": 51.0528,
+          "wrong": 0
+        },
+        "both50": {
+          "all_errors": 1,
+          "answers": 18566,
+          "correct": 3274,
+          "coverage_pct": 51.5722,
+          "wrong": 0
+        },
+        "guard": {
+          "all_errors": 1,
+          "answers": 17293,
+          "correct": 2001,
+          "coverage_pct": 48.0361,
+          "wrong": 0
+        },
+        "journal": {
+          "all_errors": 1,
+          "answers": 15292,
+          "correct": 0,
+          "coverage_pct": 42.4778,
+          "wrong": 0
+        },
+        "original": {
+          "all_errors": 111,
+          "answers": 19048,
+          "correct": 3646,
+          "coverage_pct": 52.9111,
+          "wrong": 110
+        },
+        "past": {
+          "all_errors": 4,
+          "answers": 18799,
+          "correct": 3504,
+          "coverage_pct": 52.2194,
+          "wrong": 3
+        }
+      },
+      "missing_both": 5,
+      "missing_left": 142,
+      "missing_right": 235,
+      "n": 36000,
+      "recovered_pct": 77.386,
+      "shared_eligible": 4500,
+      "times": {
+        "histogram": [
+          0,
+          0,
+          2,
+          1,
+          6,
+          12,
+          27,
+          26,
+          45,
+          51,
+          56,
+          53,
+          63,
+          58,
+          76,
+          65,
+          76,
+          74,
+          60,
+          58,
+          63,
+          44,
+          44,
+          37,
+          38,
+          33,
+          29,
+          27,
+          32,
+          17,
+          17,
+          6,
+          12,
+          12,
+          6,
+          8,
+          5,
+          4,
+          8,
+          3,
+          4,
+          1,
+          4,
+          1,
+          3,
+          3,
+          0,
+          1,
+          2,
+          0
+        ],
+        "max_required_gap": 80,
+        "mean_ticks": 18.8672,
+        "median_ticks": 18.0,
+        "p90_ticks": 29.0,
+        "promotions_by_gap": {
+          "10": 0,
+          "20": 83,
+          "30": 423,
+          "50": 1104,
+          "75": 1268,
+          "99": 1273
+        }
+      },
+      "withheld": 1645
+    },
+    "block_glitch/clear": {
+      "ci": {
+        "correct_gain": [
+          1270.0,
+          1564.0
+        ],
+        "recovered_percent": [
+          75.165,
+          78.9701
+        ],
+        "wrong_gain": [
+          0.0,
+          0.0
+        ]
+      },
+      "drives_gained": 211,
+      "gain": 1414,
+      "journal_only": 4240,
+      "methods": {
+        "both10": {
+          "all_errors": 0,
+          "answers": 20450,
+          "correct": 2210,
+          "coverage_pct": 56.8056,
+          "wrong": 0
+        },
+        "both20": {
+          "all_errors": 0,
+          "answers": 21043,
+          "correct": 2803,
+          "coverage_pct": 58.4528,
+          "wrong": 0
+        },
+        "both30": {
+          "all_errors": 0,
+          "answers": 21630,
+          "correct": 3390,
+          "coverage_pct": 60.0833,
+          "wrong": 0
+        },
+        "both50": {
+          "all_errors": 0,
+          "answers": 21843,
+          "correct": 3603,
+          "coverage_pct": 60.675,
+          "wrong": 0
+        },
+        "guard": {
+          "all_errors": 0,
+          "answers": 20429,
+          "correct": 2189,
+          "coverage_pct": 56.7472,
+          "wrong": 0
+        },
+        "journal": {
+          "all_errors": 0,
+          "answers": 18240,
+          "correct": 0,
+          "coverage_pct": 50.6667,
+          "wrong": 0
+        },
+        "original": {
+          "all_errors": 102,
+          "answers": 22365,
+          "correct": 4023,
+          "coverage_pct": 62.125,
+          "wrong": 102
+        },
+        "past": {
+          "all_errors": 3,
+          "answers": 22107,
+          "correct": 3864,
+          "coverage_pct": 61.4083,
+          "wrong": 3
+        }
+      },
+      "missing_both": 5,
+      "missing_left": 159,
+      "missing_right": 266,
+      "n": 36000,
+      "recovered_pct": 77.0992,
+      "shared_eligible": 4500,
+      "times": {
+        "histogram": [
+          0,
+          0,
+          2,
+          2,
+          6,
+          13,
+          27,
+          32,
+          49,
+          54,
+          61,
+          59,
+          69,
+          65,
+          86,
+          69,
+          83,
+          82,
+          67,
+          63,
+          70,
+          52,
+          49,
+          45,
+          42,
+          36,
+          32,
+          30,
+          33,
+          20,
+          22,
+          7,
+          14,
+          14,
+          8,
+          8,
+          7,
+          4,
+          8,
+          3,
+          5,
+          1,
+          5,
+          1,
+          3,
+          3,
+          0,
+          1,
+          2,
+          0
+        ],
+        "max_required_gap": 80,
+        "mean_ticks": 18.9505,
+        "median_ticks": 18.0,
+        "p90_ticks": 29.0,
+        "promotions_by_gap": {
+          "10": 0,
+          "20": 89,
+          "30": 463,
+          "50": 1223,
+          "75": 1409,
+          "99": 1414
+        }
+      },
+      "withheld": 1834
+    }
+  },
+  "meta": {
+    "affected_blocks": 68,
+    "affected_drives": 62,
+    "all_intervals": 35265000,
+    "braking_ticks": 2236,
+    "drives": 300,
+    "exit_seconds": 1280,
+    "max_discrepancy_tenths": 1000033,
+    "paired_rows": 72000,
+    "peak_deceleration": 4.5
+  }
+}

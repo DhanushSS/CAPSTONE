@@ -1,4 +1,83 @@
-# VerdictTrace | Simulation release 6.1.1
+# VerdictTrace · Simulation lab
+
+**29 December 2026 · Local software build after 6.1.1**
+
+VerdictTrace checks whether a simulated warning reached its receiver, records what happened and lets an investigator trace each answer to the evidence. It also tests when a model should leave the cause unresolved. The software never connects to a vehicle.
+
+[Open the lab](simulation_reference/lab.html) · [Final report](docs/VerdictTrace_Final_Report.pdf) · [Methods and file guide](docs/simulation-lab.md) · [Engineering checklist](docs/status.html) · [Verification record](docs/verification.md) · [Research index](docs/research/VerdictTrace_Evidence_Index.html)
+
+## Start here
+
+Extract the entire ZIP. Open **simulation_reference/lab.html** with a browser. It runs offline with no installation. The first case shows a hold request at 1,040 ms followed by delivery at 1,071 ms. Try **Reveal simulation labels**, **Experiments** and the ten-case **Review exercise**. Earlier demonstration files lower on this page are historical.
+
+For the saved numbers, run `python3 verdicttrace_lab.py` in this folder. For independent verification or a new run, use Python 3.12 or 3.13 with the pinned dependency. The following commands work from macOS or Linux.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-signed.txt
+.venv/bin/python verdicttrace_lab.py --verify-example
+.venv/bin/python verdicttrace_lab.py --ask report
+.venv/bin/python verdicttrace_lab.py --run --out runs/my-study
+```
+
+On Windows use `py -m venv .venv` followed by `.venv\Scripts\python.exe` in place of `.venv/bin/python`. Dependency installation may need network access. With the dependency present, all default simulation and verification steps run locally. The saved HTML and plain summary do not require that package.
+
+## What the checks cover
+
+| Command after activating the environment | Result |
+| --- | --- |
+| `python3 verdicttrace_lab.py --verify-example` | Verifies the pinned checkpoint, all signed receipts and votes. Rebuilds the models, 200 drives, 9,600 predictions, 288 incident records, 2,604 field citations and offline viewer. Checks the saved urban aggregate digests. |
+| `python3 verdicttrace_lab.py --ask why --event bcb466475dce125a900ed1c0` | Checks the chain and shows a hypothesis with field references. Other questions include delivery, timeline, witnesses and report. |
+| `python3 check_release.py --all --fresh` | Runs Python tests, progress checks, the older signed studies and a new signed run in temporary storage. Runs five JavaScript test scripts when Node is available. Add `--require-node` to require these scripts. |
+| `python3 check_release.py --raw data/raw` | Also recalculates the separate urban studies using the four original VeReMi archives. No automatic network access. See [data provenance](docs/benchmark.md). |
+| `python3 project_status.py` | Displays the original eight-workstream estimates and checks the status page against its inputs. |
+
+A new run writes its own lab.html, summary, signed evidence and predictions to an unused folder. **Keep the printed key, tip and count outside that folder.** To replay your own run, replace the capitalized values with the saved checkpoint.
+
+```sh
+python3 verdicttrace_lab.py --verify runs/my-study --pin KEY TIP COUNT
+python3 verdicttrace_lab.py --ask delivery --from-run runs/my-study --pin KEY TIP COUNT
+```
+
+The distributed run uses 290 receipts and 1,152 observer signatures. Each fresh run creates new signing keys, so signature bytes differ. The prediction CSV should match exactly on the verified interpreters. A modified file, wrong checkpoint, changed identity or missing record stops the corresponding verification. Preserve the original files for comparison.
+
+## Results at a glance
+
+| Question | Finding |
+| --- | --- |
+| Does a hold prove a stop? | Four of five requested holds produced confirmed stops. One message reached the receiver. Another 98 of 288 scheduled windows had unresolved delivery. |
+| When does the five-second model answer? | With the original motion process it answered 2,411 of 4,800 checkpoints and made 20 errors. Under changed motion and noise it answered 1,565 and made 124 errors. |
+| Does a prior similarity check help? | It withheld all 400 copied-source votes. It still produced 200 wrong decisions under a sudden shared error. |
+| Can evidence be recovered? | All 24 alterations were detected. Missing records were restored in 12 of 12 retained-copy cases. The 12 receipt-only records remained unavailable. |
+| What does the urban replay establish? | Across 1,400 constructed cases on 200 external simulated speed traces, the model answered 798 and abstained on 602. Both sensor streams and fault labels were constructed locally. |
+| How much is finished? | The local software deliverable is complete. The wider research checklist is estimated at 96/100. Independent source verification, an external paired benchmark, a measured user study and a second computer remain open. |
+
+**Scope.** All gates, channels and sensor faults in this lab are simulated. The model and observer votes are advisory. The evidence log establishes what was recorded. It cannot certify physical truth, safety or deployment readiness. The research checklist is an internal estimate. The public 6.1.1 snapshot is unchanged. No private signing material or third-party raw archives are included.
+
+The detailed [methods](docs/simulation-lab.md), [original protocol](docs/final-protocol.md), [urban motion plan](docs/urban-pairs-plan.md) and [urban diagnostic](results/urban_pairs.json) accompany the [saved simulation results](simulation_reference/summary.json). The prior estimates in the older PDFs describe their own earlier snapshots.
+
+## Earlier observer experiment
+
+Independent measurements resolved both sides of 113 of 120 fresh pairs. When four observers unknowingly copied one measurement, the majority got one warning in each pair wrong. The [observer study](docs/observer-study.md) and [plan](docs/observer-plan.md) document this comparison. Use `python3 observer_study.py --verify-example` to check its signed evidence.
+
+## Recent-history experiment
+
+**Local follow-up to 6.1.1 · 29 December 2026.** The code in this folder includes the original release plus a separate software-only comparison. The original gate is unchanged. The archived project and research material below explains how the earlier version works.
+
+[Four-page findings](docs/VerdictTrace_History_Study.pdf) · [Recorded plan](docs/history-plan.md) · [Methods and results](docs/history-study.md) · [Open the offline inspector](history_reference/history.html) · [First-run cases](history_reference/primary.csv)
+
+**Start here.** Open **history_reference/history.html** locally. Select **Paired example**, then **Reveal simulated answer** and **Compare identical input**. The two scenarios show identical sensor readings and opposite answers. The 200 ms alternative stops both. It suppressed 142 extra genuine warnings in the first run alongside 380 extra misleading warnings. The inspectors and experiments never change the 6.1.1 decisions.
+
+Run a small test from the folder containing `gap_study.py` with Python 3.10 or newer.
+
+```sh
+python3 gap_study.py --groups 2 --seed 17 --open
+python3 -m unittest discover -s tests
+```
+
+To check the signed 70,200-case study and the historical replay, install the optional dependency as described in the [study guide](docs/history-study.md#reproduction) and run `python3 gap_study.py --verify-example`. No new release number has been assigned. The four original tools still report 6.1.1.
+
+## Original simulation release 6.1.1
 
 PES University · CSE · Batch 51 · Semester 6
 
@@ -169,11 +248,3 @@ The package includes a frozen synthetic example in `reference/` with its inputs,
 | Event match | 0 / 48 | 20 / 36 | 60 / 96 | 8 / 96 |
 
 The remaining 12 opportunities are fault-induced, with 10 confirmed blocks in each method. The three policies share the same observations and channel schedules. Time-only and event matching differ solely in their joining condition. V2X alone has the same observed blocking counts as event matching and makes fewer pattern hypotheses. These are designed fixtures, with 12 groups of eight related observations. They cannot establish generalization or a safe deployment threshold.
-
-## Review boundaries
-
-The December notice calls for a high-level design, 20–25% implementation, private GitHub and a live explanation at the end of January. The team should demonstrate executable work to the panel. No official completion score is assigned here.
-
-This release includes public data readers, calibrated statistical models and an offline comparison across contexts. The original version 0.1 replay remains frozen for reproducibility. The current simulation also implements paired policy comparisons, gradual drift cases and signed four-observer voting. The outstanding work includes independent validation, longer drift histories, a separately operated evidence store and an evaluated read-only investigator.
-
-The repository was still public at the 6.1.1 check. The course privacy requirement remains open. The original Phase 1 documents are historical material. The simulation package excludes private correspondence, signing keys and third-party logs. Only the optional dataset fetch and dependency installation require network access.

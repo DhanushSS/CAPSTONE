@@ -1,0 +1,12 @@
+{
+  "example_replay": true,
+  "new_run_replay": true,
+  "fresh_public_key": "ae9032790d7d5e586939a3c27007dba4bcbf28d3dc84a93939d9f4818bf46e18",
+  "python": "3.12.16",
+  "system": "Linux",
+  "arch": "x86_64",
+  "cryptography": "50.0.0",
+  "csv_sha256": "2d3787e01f59870422c4395fe7bc20f0296458cbb6b71c76e1571a861f8c1060",
+  "compute_seconds": 8.618,
+  "utc": "2026-12-29T12:34:05+00:00"
+}
