@@ -1,6 +1,6 @@
 # When does auxiliary speed help identify the wrong vehicle?
 
-[Main results and failure cases](FINDINGS.md) · [Method and verification](METHODS.md) · [Earlier comparisons](CONTEXT.md) · [Sources](SOURCES.md) · [Offline viewer](VerdictTrace_Benchmark_Explorer.html)
+[Main results and failure cases](FINDINGS.md) · [Method and verification](METHODS.md) · [Why similar speeds matter](SEPARATION.md) · [Earlier comparisons](CONTEXT.md) · [Sources](SOURCES.md) · [Offline viewer](VerdictTrace_Benchmark_Explorer.html)
 
 The gradual-drift assumption yielded 286 additional correct flags in 400 simulated drives. Allowing one sudden bias change yielded 88 additional correct flags on a separate set of 200 drives with one jump. **Two sudden changes produced 347 new false flags.** This is an offline study. It leaves the original vehicle gate unchanged.
 
@@ -24,6 +24,8 @@ The restoration step verifies and restores the earlier studies' inputs. The new 
 To include the additional motion diagnostic, add `--motion /path/to/archives` to the last command. Use a new output directory for each run. The two required archive names, digests and citation are in [SOURCES.md](SOURCES.md). That option checks two more tables in [public_motion](public_motion). The separate motion archives are unnecessary for the core study.
 
 The public checkout supplies generators and aggregates. The comparison with the historical 1,100-drive seed and fingerprint ledger was performed in the original analysis. The public runner verifies uniqueness across the 700 fresh records it generates. Neither the earlier ledger nor the individual streams are required as downloads for this experiment.
+
+After the main reconstruction, the [optional speed-gap analysis](SEPARATION.md) reweights the main results to match the similar-speed challenge. Run `python -B studies/bias/separation.py ../verdicttrace-run ../verdicttrace-gaps` to reproduce both supplementary tables.
 
 ## Where to check each claim
 

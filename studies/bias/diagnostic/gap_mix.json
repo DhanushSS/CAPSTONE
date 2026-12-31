@@ -1,0 +1,37 @@
+{
+  "main_at_similar_mix_pct": {
+    "estimate": 27.08981,
+    "interval": [
+      22.73918,
+      31.54638
+    ]
+  },
+  "main_pct": {
+    "estimate": 77.34622,
+    "interval": [
+      74.99156,
+      79.66667
+    ]
+  },
+  "similar_pct": {
+    "estimate": 24.8,
+    "interval": [
+      20.33333,
+      29.46667
+    ]
+  },
+  "standardized_main_minus_similar_pp": {
+    "estimate": 2.28981,
+    "interval": [
+      -1.28796,
+      6.04619
+    ]
+  },
+  "unadjusted_main_minus_similar_pp": {
+    "estimate": 52.54622,
+    "interval": [
+      47.27462,
+      57.62966
+    ]
+  }
+}
