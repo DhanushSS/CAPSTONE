@@ -1,0 +1,26 @@
+{
+  "close": {
+    "above": 180,
+    "below": 192,
+    "drives": 100,
+    "fault_above": 180,
+    "fault_below": 192,
+    "fault_fits": 1099,
+    "fault_unusable": 29,
+    "fits": 6068,
+    "matched_endpoints": 24000,
+    "unusable": 312
+  },
+  "main": {
+    "above": 2332,
+    "below": 2308,
+    "drives": 400,
+    "fault_above": 2332,
+    "fault_below": 2308,
+    "fault_fits": 1225,
+    "fault_unusable": 134,
+    "fits": 21560,
+    "matched_endpoints": 96000,
+    "unusable": 1227
+  }
+}

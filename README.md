@@ -2,13 +2,21 @@
 
 PES University · CSE · Batch 51 · Guide **Prof. Saravanaraj S**
 
-**Software simulation · 30 December 2026**
+**Software simulation · 31 December 2026**
 
 When a vehicle reports sudden braking or a turn, should a receiver see that warning? VerdictTrace compares the warning with a local motion track, records the gate’s decision and checks what reached the simulated receiver. A separate group of observers can corroborate the event. GhostTrace preserves the evidence for later review.
 
 Everything runs on one computer. There is no hardware, live vehicle connection or road test. The [Phase 1 proposal](docs/proposal.md) describes the original research goals. This page describes the working prototype.
 
-## Latest benchmarks
+## Latest study · When two channels agree on the wrong speed
+
+[Study and reproduction](studies/bias/README.md) · [Results and failure cases](studies/bias/FINDINGS.md) · [Offline benchmark explorer](studies/bias/VerdictTrace_Benchmark_Explorer.html) · [Verification](studies/bias/METHODS.md)
+
+We tested **700 new simulated drives**. On 400 main drives, limiting how quickly a separate speed reading could drift recovered **4,640 of 5,999** unresolved shared faults. Permitting arbitrary bias changes recovered 4,354. Both rules added zero false flags on the other 21,428 open checks. On 100 similar-speed drives the gradual rule recovered only 24.80%.
+
+In 200 additional drives with one sudden bias jump, allowing one such jump found **2,252 of 3,000** shared faults versus 2,164 for arbitrary changes. A second jump produced **347 false flags** for the one-jump method. Review can use up to 119 seconds of future observations. The live gate is unchanged.
+
+## Earlier speed and distance benchmarks
 
 [One-page PDF](reports/VerdictTrace_Drift_Benchmarks.pdf) · [Benchmark summary](BENCHMARKS.md) · [Offline comparison](studies/drift/VerdictTrace_Drift_Lab.html) · [Methods and limitations](studies/drift/PAPER.md)
 

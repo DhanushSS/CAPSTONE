@@ -1,0 +1,4 @@
+numpy==2.3.5
+scipy==1.17.0
+eclipse-sumo==1.26.0
+simpy==4.1.1

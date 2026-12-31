@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace · Speed evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#152f39;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102f39;color:white;padding:22px 0 25px;border-bottom:4px solid #219b82}main,header>div,footer{max-width:1060px;margin:auto;padding-inline:26px}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:15px}header b{font-size:21px}header small{color:#b6e3da;font-size:12px;letter-spacing:1.4px;text-align:right}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3.5vw,37px);font-weight:670;letter-spacing:-1px;line-height:1.17;margin:30px 0 9px}h2{font-weight:650;font-size:20px;line-height:1.27}
+.intro{color:#48616a;max-width:820px;margin-bottom:20px}section{background:#fff;border:1px solid #d9e1df;border-radius:10px;margin:16px 0;overflow:hidden}
+.controls,.split,.kpis{display:grid;gap:16px}.controls{grid-template-columns:1.6fr 1fr;padding:20px 22px;background:#e6f0ee}
+label{display:block;font-size:13px;font-weight:650}select{display:block;max-width:100%;width:100%;border-radius:6px;background:white;color:#142d35;border:1px solid #93aca9;font:15px system-ui;padding:10px 9px;margin-top:5px}
+select:focus-visible,button:focus-visible{outline:3px solid #e79f45;outline-offset:3px}.body{padding:22px}
+.kpis{grid-template-columns:repeat(3,1fr);margin:16px 0 20px;gap:10px}.kpis>div{border-left:3px solid #147360;padding-left:12px}.kpis b{display:block;font-size:clamp(20px,3vw,30px);letter-spacing:-.6px;font-weight:630}.kpis span{font-size:13px;color:#506871;display:block}.meta{color:#506871;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:10px;border-bottom:1px solid #e1e8e6;vertical-align:middle}th:first-child,td:first-child{text-align:left}th{color:#425e64;font-size:12px;font-weight:600;background:#f1f4f3}td.bar{width:33%}td.bar>div{display:flex;gap:12px;align-items:center;justify-content:flex-end}.track{width:62%;display:inline-block;background:#e0eae8;height:8px}.track i{display:block;height:100%;background:#758c99}.highlight{color:#075b4e;background:#ebf6f2;font-weight:650}.highlight .track i{background:#00856b}.error{color:#a3401b;font-weight:650}.tip{padding:13px 16px;background:#f5f4ec;color:#4f4c36;margin:16px 0 12px;font-size:14px;border-left:3px solid #ce9c46}.split{grid-template-columns:1fr 1fr;gap:18px}.split p{margin:8px 0 12px;font-size:14px}.range{font-size:27px;font-weight:650;display:block;color:#006c5b;margin:10px 0}input{width:100%;accent-color:#007e69}.ruler{display:flex;justify-content:space-between;font-size:11px;color:#567076}
+footer{font-size:13px;color:#556870;padding-block:6px 30px}summary{cursor:pointer;font-weight:650}details p{margin:10px 0;color:#48616a}button{border:1px solid #98b5b1;border-radius:5px;background:white;padding:7px 12px;font-weight:650;color:#0d6558;cursor:pointer}
+@media(max-width:650px){main,header>div,footer{padding-inline:13px}header{padding:13px 0}header small{font-size:10px}.controls,.split{grid-template-columns:1fr;padding:13px}.body{padding:14px}.track{display:none}table{font-size:12px}th,td{padding:8px 4px;overflow-wrap:anywhere}td.bar{width:24%}.kpis{gap:7px}.kpis>div{padding-left:6px}.kpis span{font-size:11px}.kpis b{font-size:19px}h2{font-size:18px}.meta{font-size:12px}.split.body{gap:20px}select{font-size:14px}}
+</style></head><body>
+<header><div><b>VerdictTrace</b><small>SIMULATION ONLY &nbsp; / &nbsp; 31 DEC 2026</small></div></header>
+<main><h1>When can speed identify the wrong vehicle?</h1>
+<p class="intro">Compare how many unresolved faults each rule recovered and how often it wrongly flagged another open checkpoint. All measurements are simulated. Changing the scenario changes the evidence available to the reviewer.</p>
+<section><div class="controls"><label>Experiment<select id="test"></select></label><label>Traffic<select id="group"></select></label></div>
+<div class="body" aria-live="polite"><h2 id="name"></h2><p id="desc" class="meta"></p><div class="kpis" id="numbers"></div>
+<table><thead><tr><th>Method</th><th>Recovery</th><th>Correct</th><th>New false</th><th>Missed</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="caption" class="tip"></div><p class="meta" id="limits"></p></div></section>
+<section class="body split">
+<div><h2>What if the bias drifts faster?</h2><p>This separate sensitivity test always uses the 400 main drives. Move through nine tested limits. A limit of zero assumes a constant offset. A limit of two allows any change within ±1 m/s.</p>
+<label>Actual auxiliary bias<select id="signal"><option value="triangle">Gradual drift</option><option value="joint">Constant offset</option><option value="step">Sudden change</option></select></label>
+<label for="slider" id="amount" class="range"></label><input id="slider" type="range" min="0" max="8" value="3" step="1"><div class="ruler"><span>Constant</span><span>Unrestricted</span></div></div>
+<div aria-live="polite"><h2 id="sweepTitle"></h2><p id="sweepText"></p><div id="sweepAlert" class="tip"></div><button id="default">Use the study limit</button></div>
+</section>
+<section class="body"><details><summary>How to read the results</summary><p>Recovery counts correct new diagnoses divided by every open fault, including missing readings and cases with no answer. A new false flag is a wrong diagnosis on any other open checkpoint. The paired 95% intervals resample complete drives within each family.</p>
+<p>Full-record checks may use up to 119 seconds of later readings. The five-second model uses its current block only. The known-bias row receives the actual simulated bias and is an information reference. It cannot be used as a detector without that information.</p>
+<p>The main sample, the confirmation drives and the similar-speed challenge are separate. Repeated conditions on the same drives must not be added as extra trials. The transfer exercise uses published VeReMi NextGen motion as an input to newly simulated sensor and source errors. It does not assess the original misbehavior labels.</p></details></section>
+</main><footer>VerdictTrace research benchmark · Offline aggregate tables · Data and scenario definitions are documented in the accompanying study.</footer>
+<script>
+'use strict';
+const data=@@DATA@@;
+const el=id=>document.getElementById(id),n=x=>Number(x).toLocaleString('en-US'),pct=(a,b)=>(100*a/b).toFixed(2)+'%';
+const tests=[
+['joint','Two reference changes + unknown auxiliary bias','Random changes in every five-second reference block. One auxiliary offset per drive.'],
+['one_jump','Confirmation · one sudden auxiliary change','Independent confirmation cohort. One auxiliary jump at an unknown time plus gradual variation.'],
+['two_jumps','Failure test · two auxiliary jumps','The same confirmation drives with two changes, exceeding the assumed limit of one.'],
+['step','Failure test · sudden auxiliary change','The auxiliary bias switches from +0.8 to −0.8 m/s halfway through the record.'],
+['triangle','Gradual auxiliary drift','Auxiliary bias changes by 0.05 m/s per second with random reference changes.'],
+['nominal','Clean auxiliary readings','The auxiliary speed has measurement noise and dropout but no extra offset.'],
+['twice','Two fixed reference changes','The reference offset switches sign twice. The auxiliary reading remains within its noise bound.'],
+['plus_one','Persistent auxiliary offset','An additional +1 m/s on the auxiliary channel with nominal references.'],
+['both_fixed','Two reference changes + 1 m/s bias','The fixed two-change stress and auxiliary offset occur together.'],
+['large_aux','Failure test · auxiliary error above bound','An auxiliary shift of +1.5 m/s violates the amplitude bound.'],
+['large_ref','Failure test · reference error above bound','A reference shift of +1.5 m/s violates the amplitude bound.'],
+['common','Failure test · both errors above bound','A shared +1.5 m/s shift can make incorrect readings agree.'],
+['earlier','Earlier replay · reference changes','Earlier 200-drive study. The reference changes sign twice.'],
+['older','Earlier replay · auxiliary bias','Earlier 200-drive study. The auxiliary speed has a +1 m/s offset.'],
+['transfer','Public motion · hybrid transfer','Twenty-second pairs use motion from the VeReMi NextGen Test partition. Speed errors and source faults are injected locally.']
+];
+const names={ref:'Reference alone',raw:'Assume zero bias',wide:'Unrestricted change',bounded:'Gradual drift',constant:'Constant bias',block:'Five-second review',ideal:'Known bias',earlier_one:'Earlier one-change rule',reset:'One jump allowed'};
+const groups={main:'Combined main sample',sumo:'SUMO',stops:'Stop-and-start',close:'Similar-speed challenge',highway:'Highway',urban:'Urban'};
+const add=(target,key,label)=>el(target).add(new Option(label,key));
+tests.forEach(a=>add('test',a[0],a[1]));
+function choose(){const id=el('test').value;el('group').replaceChildren();
+ const keys=id==='transfer'?['highway','urban']:['one_jump','two_jumps','earlier','older'].includes(id)?['main','sumo','stops']:['main','sumo','stops','close'];
+ keys.forEach(k=>add('group',k,groups[k]));draw()}
+function draw(){
+ const id=el('test').value,g=el('group').value,item=tests.find(x=>x[0]===id);
+ let focus='bounded',hits=[],subjects,open,other,part,caption='',suffix='';const isOld=['earlier','older'].includes(id);
+ if(id==='transfer'){
+ const a=data.transfer.filter(x=>x.scene===g);subjects=a[0].pairs+' motion pairs';open=a[0].faults;other=a[0].other;
+ hits=a.map(x=>[x.method,+x.hits,+x.false,+x.infeasible]);caption='These pairs use previously explored public simulations. They are reported separately from the new drives.'}
+ else if(['one_jump','two_jumps'].includes(id)){
+ part=data.reset.find(x=>x.cohort==='confirmation'&&x.case===id&&x.traffic===g);subjects=part.drives+' confirmation drives';open=part.fault;other=part.other;focus='reset';
+ hits=[['wide',+part.wide_correct,+part.wide_false],['bounded',+part.slow_correct,+part.slow_false],['reset',+part.reset_correct,+part.reset_false]];
+ caption=interval(part.gain_pp,part.lo,part.hi);suffix=part.reset_empty+' drives had no consistent full record under the one-jump assumption. '+part.old+' earlier errors remained.'}
+ else{
+ const match=x=>x.cohort===(isOld?'historical':'data')&&x.scenario===(id==='earlier'?'twice':id==='older'?'plus_one':id)&&x.ms==='400'&&x.schedule==='long'&&x.traffic===g;
+ part=data.paired.find(match);subjects=part.drives+' simulated drives';open=part.open_fault;other=part.open_other;
+ hits=data.rates.filter(match).map(x=>[x.method,+x.correct,+x.false,+x.infeasible_open]);
+ caption=interval(part.gain_pp,part.ci_low,part.ci_high);
+ suffix=part.earlier_wrong+' earlier errors remained. '+n(hits.find(x=>x[0]==='bounded')[3])+' open cases were in inconsistent records under the gradual-drift rule.'}
+ function interval(v,a,b){return 'Gain over unrestricted change was '+Number(v).toFixed(2)+' percentage points (paired 95% interval '+Number(a).toFixed(2)+' to '+Number(b).toFixed(2)+').'}
+ const main=hits.find(x=>x[0]===focus);
+ el('name').textContent=names[focus]+' · '+subjects;
+ el('desc').textContent=item[2];
+ el('numbers').innerHTML=[[pct(main[1],open),'Recovery'],[n(open),'Open faults'],[n(other),'Other open checks']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ el('rows').innerHTML=hits.map(([m,a,b])=>'<tr class="'+(m===focus?'highlight':'')+'"><td>'+names[m]+'</td><td class="bar"><div><span class="track"><i style="width:'+pct(a,open)+'"></i></span>'+pct(a,open)+'</div></td><td>'+n(a)+'</td><td class="'+(b?'error':'')+'">'+n(b)+'</td><td>'+n(open-a)+'</td></tr>').join('');
+ el('caption').textContent=caption;el('limits').textContent='Missed counts include abstentions. Zero new false flags can occur when a method gives no answers. '+suffix;
+}
+function sweep(){
+ const r=data.rate_sensitivity.filter(x=>x.traffic==='main'&&x.scenario===el('signal').value)[+el('slider').value];
+ el('amount').textContent=Number(r.rate_m_s_per_s).toFixed(3)+' m/s per second';
+ el('sweepTitle').textContent=pct(r.correct,r.faults)+' recovery';
+ el('sweepText').textContent=n(r.correct)+' of '+n(r.faults)+' open faults recovered. '+n(r.wrong)+' new false flags across '+n(r.other)+' other open checkpoints.';
+ el('sweepAlert').textContent=n(r.infeasible_drives)+' of 400 drives had inconsistent evidence. '+(+r.infeasible_drives?'The rule abstains on the full drive when no speed history fits.':'Consistent evidence can still be misleading when the assumptions fail.');
+}
+el('test').onchange=choose;el('group').onchange=draw;el('slider').oninput=sweep;el('signal').onchange=sweep;
+el('default').onclick=()=>{el('slider').value=3;sweep()};choose();sweep()
+</script></body></html>

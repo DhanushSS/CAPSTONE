@@ -2,7 +2,13 @@
 
 [One-page benchmark report](../reports/VerdictTrace_Drift_Benchmarks.pdf) · [Interpret the results](../BENCHMARKS.md) · [Earlier simulation lab](../simulation/README.md)
 
-All four studies use simulated driving. The reports, result tables and self-contained HTML viewers work without restoring any inputs. Download the HTML files and open them in a browser. Each study folder preserves the files and checksums from its original run. References to local or private copies describe the work at that time. This public snapshot includes the code, simulated observations and recorded results. The [6.1.1 branch](https://github.com/DhanushSS/CAPSTONE/tree/6.1.1) preserves the original prototype.
+## Latest experiment
+
+The [auxiliary bias study](bias/README.md) tests 700 new simulated drives. It includes [paired evidence](bias/FINDINGS.md), an [offline viewer](bias/VerdictTrace_Benchmark_Explorer.html) and a [fresh reconstruction from source](bias/reproduce.py). Its [setup instructions](bias/README.md#reproduce-the-study-from-simulation-source) include the simulator and numerical dependencies. This study distributes code and aggregate tables. Individual records are generated locally.
+
+## Earlier snapshots
+
+The four earlier studies use simulated driving. The reports, result tables and self-contained HTML viewers work without restoring any inputs. Download the HTML files and open them in a browser. Each study folder preserves the files and checksums from its original run. References to local or private copies describe the work at that time. This public snapshot includes the code, simulated observations and recorded results. The [6.1.1 branch](https://github.com/DhanushSS/CAPSTONE/tree/6.1.1) preserves the original prototype.
 
 | Study | What changed | Read | Inspect |
 | --- | --- | --- | --- |

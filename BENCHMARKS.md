@@ -1,8 +1,23 @@
 # VerdictTrace benchmarks
 
+**31 December 2026 · Simulation only** · [Latest study](studies/bias/README.md) · [Explorer](studies/bias/VerdictTrace_Benchmark_Explorer.html) · [All results and assumptions](studies/bias/FINDINGS.md)
+
+## Shared speed faults under bias
+
+All percentages measure recovery among previously unresolved shared-source faults. Both methods receive the same inputs within each row. The comparator allows arbitrary changes of auxiliary bias within ±1 m/s. The last column counts false flags by the tested rule. The comparator added zero in each row.
+
+| Simulated condition | Comparator | Tested rule | Paired gain, percentage points (95% interval) | New false flags |
+| --- | ---: | ---: | ---: | ---: |
+| 400 main drives, gradual rule | 72.58% | 77.35% | +4.77 (3.85 to 5.73) | 0 / 21,428 |
+| 100 similar-speed drives, gradual rule | 19.80% | 24.80% | +5.00 (3.60 to 6.47) | 0 / 5,252 |
+| 200 confirmation drives, one jump allowed and injected | 72.13% | 75.07% | +2.93 (1.87 to 4.17) | 0 / 10,655 |
+| Same 200 drives, one jump allowed and two injected | 72.80% | 60.33% | −12.47 (−17.33 to −7.93) | 347 / 10,655 |
+
+The last two rows reuse the same drives. The main comparison had 5,999 open shared faults, the similar-speed study had 1,500 and confirmation had 3,000. Prior errors remain. Full-record analysis is retrospective. The [protocol](studies/bias/PLAN.md), [one-jump follow-up](studies/bias/RESET_PLAN.md) and [earlier comparisons including DYNOTEARS](studies/bias/CONTEXT.md) explain the scope.
+
 **30 December 2026 · Simulation only** · [One-page report](reports/VerdictTrace_Drift_Benchmarks.pdf) · [Offline comparison](studies/drift/VerdictTrace_Drift_Lab.html) · [Technical note](studies/drift/PAPER.md) · [Full table](studies/drift/results/benchmarks.csv)
 
-## New speed and distance comparison
+## Earlier speed and distance comparison
 
 On 200 fresh SUMO drives, the combined method found 1,055 more shared-source faults than the previous checkpoint rule. The paired 95% interval was 976 to 1,137 more across 5,000 whole-drive resamples. Most of the gain came from a new simulated distance reading every second. These 300 fresh drives are separate from the earlier experiment below.
 

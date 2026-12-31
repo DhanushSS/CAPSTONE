@@ -1,0 +1,5 @@
+{
+  "endpoints": 4800,
+  "infeasible": 10,
+  "partitions": 30
+}
