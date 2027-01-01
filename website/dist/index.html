@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VerdictTrace | Connected vehicle security lab</title>
+  <meta name="description" content="Explore PES University’s VerdictTrace study of CAN and V2X signals, compare three detection rules and verify signed GhostTrace cases in your browser.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="media/mark.svg">
+  <link rel="preload" href="media/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="plots.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#overview"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" fill="none" stroke="#234bf2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 12C9 12 10 3 16 3s8 12 15 12c4 0 7-3 11-8"/>
+  <path d="M2 21c7 0 8-9 14-9s8 12 15 12c4 0 7-3 11-8"/>
+  <path d="M2 30c7 0 8-9 14-9s8 12 15 12c4 0 7-3 11-8"/>
+</svg><span>VerdictTrace</span></a>
+    <nav id="menu" aria-label="Sections">
+      <span id="navTrack" aria-hidden="true"></span>
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#cases">Case explorer</a>
+      <a href="#ai">AI review</a>
+      <a href="#research">Research</a>
+    </nav>
+    <a class="github" href="https://github.com/DhanushSS/CAPSTONE" target="_blank" rel="noopener" aria-label="Open CAPSTONE on GitHub"><i data-icon="github"></i>GitHub</a>
+    <button class="hamb" id="toggleNav" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main id="main">
+  <section id="overview" class="wrap cover" aria-labelledby="heroTitle">
+    <div class="intro">
+      <p class="byline">PES University <span>/</span> Vehicle security research</p>
+      <h1 id="heroTitle">A sensor fault<br>or an attack?</h1>
+      <p class="lead">Two simulated cases triggered the same alert for different reasons. Compare what the vehicle sensed on CAN with what it reported over V2X.</p>
+      <div class="actions">
+        <button class="button ink" id="openStory" disabled>Compare cases 5 and 13</button>
+        <a href="#benchmarks" class="primary textlink">See results</a>
+      </div>
+    </div>
+    <figure class="atlas" id="atlas">
+      <div class="instrument">
+        <div id="ridgelines" aria-busy="true"></div>
+        <button id="traceReadout" class="readout" hidden title="Inspect this case"><span id="traceName"></span><span id="traceValue"></span></button>
+      </div>
+      <figcaption>
+        <div class="seg" role="group" aria-label="Overview signal type">
+          <button data-signal="can" aria-pressed="true">CAN</button><button data-signal="v2x" aria-pressed="false">V2X</button>
+        </div>
+        <button class="traceInfo" id="traceDetails" aria-label="How to read the traces"><span id="traceN">52 trends</span><span class="duration"> · 6 seconds each</span><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="9" cy="9" r="7.4"/><path d="M9 8v5M9 5v1.3"/></svg></button>
+        <button class="play" id="play" aria-label="Replay selected signal" title="Replay selected signal" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 1.5v13L15 8Z"/></svg>
+        </button>
+      </figcaption>
+      <p class="sr" id="traceHelp">The blue trends show smoothed acceleration. Orange shows the original readings for one case. They are offset vertically and ordered by shape. Select a trace to inspect it or use the arrow keys to move between traces and samples. Enter opens the selected case.</p>
+    </figure>
+  </section>
+  <noscript>JavaScript is needed for the interactive comparisons. Download the <a href="research/VerdictTrace_Single_Benchmarks.csv">benchmark data</a> or <a href="research/VerdictTrace_Research_Review.pdf">research review</a>.</noscript>
+  <section id="benchmarks" class="block wrap" aria-labelledby="benchmarkTitle">
+    <div class="heading">
+      <div><h2 id="benchmarkTitle">Benchmark results</h2><p>We tested three rules on the same 3,000 simulated windows per condition.</p></div>
+      <div class="controls">
+        <label class="select field"><span class="sr">Test condition</span><select id="condition" aria-label="Test condition"></select></label>
+        <label class="select field"><span class="sr">Metric</span><select id="metric" aria-label="Benchmark metric"></select></label>
+      </div>
+    </div>
+    <div class="panel comparison" id="benchView">
+      <div id="chart" aria-live="polite"></div>
+      <div class="finding" id="finding"></div>
+    </div>
+    <details class="fold" id="detailsTable">
+      <summary>Detection counts and hypothetical holds</summary>
+      <p id="countsTitle"></p>
+      <div id="countRows"></div>
+      <p class="note">A miss includes a suspicious window that the rule left unresolved. The hold columns come from a separate simulated delivery test. Some flagged messages would have been lost or unobserved.</p>
+    </details>
+    <details class="fold" id="allResults">
+      <summary>All eight conditions and confidence intervals</summary>
+      <div id="matrix"></div>
+    </details>
+    <details class="fold" id="projection">
+      <summary>What if suspicious events are rare?</summary>
+      <p>Each test group contains 40% suspicious windows. Choose a lower rate to estimate the workload per 10,000 windows, assuming the same detection and false flag rates.</p>
+      <div class="line">
+        <strong id="projTitle"></strong><div class="seg" aria-label="Assumed fraction of suspicious windows" role="group"><button aria-pressed="true" data-rate="0.01">1%</button><button aria-pressed="false" data-rate="0.001">0.1%</button></div>
+      </div>
+      <div id="projected" aria-live="polite"></div>
+      <p class="note">These calculations illustrate sensitivity to the assumed event rate. Real fleet prevalence is unknown. <a href="research/prevalence.csv" download>Download projections</a></p>
+    </details>
+    <details class="fold">
+      <summary>How the rules and test windows work</summary>
+      <div class="cols explainer">
+        <div><h3>Receiver only</h3><p>The receiver checks whether acceleration agrees with changes in speed. It scores in-vehicle Controller Area Network (CAN) signals and external Vehicle-to-Everything (V2X) messages separately.</p></div>
+        <div><h3>Sender check</h3><p>A second reading taken upstream helps locate discrepancies. A sensor fault can affect both observations, so agreement alone can leave a case unresolved.</p></div>
+        <div><h3>Copy check</h3><p>The detector looks for unusually similar fluctuations. It can add a flag when correlation reaches 0.60 over at least eight matched triples, the same layer scores above 0.5 and both layers are available.</p></div>
+      </div>
+      <p>Each condition has 1,200 suspicious and 1,800 benign six-second windows. Five seeds (71–75) cover 600 evaluation drives. All 270 software tests passed for this build. The eight conditions reuse 6,000 underlying windows. Training, calibration and evaluation use separate drives.</p>
+      <p>A flag sends an event to review. The current simulation requests delivery in every case. A separate comparison estimates how often a hold would stop a message. No action reaches a vehicle.</p>
+      <a href="research/protocol.md" download>Download the study protocol</a>
+    </details>
+  </section>
+  <section id="cases" class="band" aria-labelledby="caseTitle">
+    <div class="block wrap">
+      <div class="heading">
+        <div><h2 id="caseTitle">Case explorer</h2><p>Compare the sender’s reading with the value that reached the receiver. Then check the simulator’s label.</p></div>
+        <button id="guide" class="button small"><i data-icon="compare"></i>Compare two cases</button>
+      </div>
+      <div class="panel lab">
+        <div class="toolbar">
+          <label class="select"><select id="filter" aria-label="Filter signed cases" disabled><option>Loading cases…</option></select></label>
+          <div class="steps"><button id="prev" aria-label="Previous case" disabled><i data-icon="left"></i></button><label class="select"><select id="caseChoice" aria-label="Choose receipt number" disabled><option>Case</option></select></label><button id="next" aria-label="Next case" disabled><i data-icon="right"></i></button></div>
+          <span class="note" id="caseCount"></span>
+        </div>
+        <div id="caseBody" aria-busy="true"><p class="padded">Loading the signed cases…</p></div>
+      </div>
+      <p class="note under">The sample contains 500 case views of 200 underlying windows across five conditions. Each ledger starts with a study manifest at receipt #1.</p>
+    </div>
+  </section>
+  <section id="ai" class="block wrap" aria-labelledby="aiTitle">
+    <div class="heading"><div><h2 id="aiTitle">AI review</h2><p>We tested which record a read-only model would ask to see first.</p></div>
+      <button class="button small" id="overrides"><i data-icon="scan"></i>Inspect 14 corrections</button>
+    </div>
+    <div class="panel comparison ai">
+      <div id="routing"></div>
+      <div class="finding">
+        <div class="kicker">Local model · Qwen3 0.6B · 4-bit</div>
+        <h3>One pattern explains the gain</h3>
+        <p>The revised prompt picked the required evidence in 278 of 292 cases. It got 78 more fleet requests right and one fewer receiver request right.</p>
+        <p>Both prompts matched 8 of 12 distinct patterns. We measured the choice of evidence. We did not test diagnostic accuracy or time saved.</p>
+      </div>
+    </div>
+    <details class="fold">
+      <summary>Read-only review and evidence checks</summary>
+      <p>The local model proposed a source and question for 344 cases. Of these, 52 had no mandatory lookup. The model could not see the simulator label or the required lookup.</p>
+      <p>All 14 remaining mistakes concerned receiver records. A deterministic rule corrected those requests before retrieval. The verifier checked 1,343 retrieved fields. The model cannot write to the verdict, alter the ledger or control a vehicle.</p>
+      <a href="research/routing.json" download>Download routing results</a>
+    </details>
+  </section>
+  <section id="research" class="band" aria-labelledby="researchTitle">
+    <div class="block wrap">
+      <div class="heading"><div><h2 id="researchTitle">Research library</h2><p>155 papers and technical sources, with notes on how they informed the study.</p></div>
+        <a class="button small" href="research/VerdictTrace_Research_Review.pdf" target="_blank" rel="noopener"><i data-icon="book"></i>Research review</a>
+      </div>
+      <div class="searchbar"><label class="search"><i data-icon="search"></i><input placeholder="Search by title, author, year or topic" type="search" id="query" aria-label="Search sources"></label>
+        <label class="select"><select id="topic" aria-label="Research topic"><option value="">All topics</option></select></label>
+        <label class="check"><input type="checkbox" id="core">Core sources only</label>
+      </div>
+      <div class="line"><span id="matches" role="status" class="note"></span><button id="clear" class="link" hidden>Clear filters</button></div>
+      <div id="papers" aria-busy="true">Loading the index…</div>
+      <div class="line pagination"><button class="button small" id="backPage" disabled>Previous</button><span id="page"></span><button class="button small" id="morePage" disabled>Next</button></div>
+    </div>
+  </section>
+  <section class="block wrap" id="study" aria-labelledby="studyTitle">
+    <div class="heading"><div><h2 id="studyTitle">Run the study</h2><p>Run the simulation on one laptop with Python 3.12. The default run uses no API key.</p></div></div>
+    <div class="resources">
+      <div>
+        <h3>Single-laptop experiment</h3>
+        <p>The replay kit includes the simulation code, cases and offline verifier. You can also <a href="https://github.com/DhanushSS/CAPSTONE/tree/main/website" target="_blank" rel="noopener">run this website locally</a>. The kit excludes private keys and model weights.</p>
+        <div class="actions"><a class="button primary" href="research/VerdictTrace_Single_Lab.zip" download><i data-icon="download"></i>Replay kit · 3.2 MB</a><a class="button" href="research/VerdictTrace_Single_Lab.html" download><i data-icon="file"></i>Offline dashboard</a></div>
+      </div>
+      <div id="downloads"></div>
+    </div>
+    <details class="fold">
+      <summary>Run and verify a fresh experiment</summary>
+      <p>Open the simulation directory inside the extracted kit and use a fresh output folder. The recorded AI suggestions can be checked without running the model again.</p>
+      <pre tabindex="0"><code>python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-followup.txt
+.venv/bin/python -B single_lab.py run runs/local --open
+.venv/bin/python -B single_lab.py verify runs/local --checkpoint runs/local.checkpoint.json --replay</code></pre>
+      <p>Keep the checkpoint in separately trusted storage when creating a run. A checkpoint bundled with its own data can show internal consistency only. Numerical replay can vary with the platform.</p>
+    </details>
+    <details class="fold">
+      <summary>Validation limits and next steps</summary>
+      <p>When the sender had a separate reading, the detector left 235 of 300 sensor faults unresolved. It recommended a sensor inspection in 199 of those 235 cases. With shared bias, 447 of 655 sensor leads involved suspicious changes. A lead requires human review.</p>
+      <p>All messages, votes and delivery events in this study are simulated. Two signing processes ran on the same laptop. The second process restarted after writing entry two and losing the acknowledgement. Both copies reached 501 entries.</p>
+      <p>The fleet check requires three agreeing eligible source groups. Correlated mistakes can still produce a wrong majority. This study does not establish Byzantine fault tolerance or independent custody.</p>
+      <p>Next experiments should test shared bias, repeat the recovery test on a separately managed witness and measure timing on an isolated CAN bench. Physical CAN, live V2X and on-road safety remain untested.</p>
+    </details>
+    <details class="fold archive">
+      <summary>Earlier experiments and the 6.1.1 baseline</summary>
+      <p>These studies used different scenarios and test sets. The scores below belong to their original experiments.</p>
+      <div class="history">
+        <div><h3>Paired CAN and V2X</h3><p>In 3,000 held-out windows, a separate sender reading cut false flags from 267 to 10. Detections fell from 1,139 to 1,109. F1 reached 95.64% but dropped to 24.11% under shared error. That drop motivated the current copy check.</p><a href="https://github.com/DhanushSS/CAPSTONE/blob/main/simulation/START_FOLLOWUP.md" target="_blank" rel="noopener">Paired study</a></div>
+        <div><h3>V2X receiver memory</h3><p>In a noisy urban sample, changing how long the receiver remembered warnings raised sudden-stop F1 from 62.39% to 68.48%. Feigned-braking F1 fell from 82.72% to 80.31%. Grouping 10,569 alerts produced 2,157 review cases.</p><a href="https://github.com/DhanushSS/CAPSTONE/blob/main/studies/upgrade_lab/receiver/README.md" target="_blank" rel="noopener">Receiver study</a></div>
+        <div><h3>Shared speed errors</h3><p>In the 400-drive main test, limiting how quickly bias could change recovered 4,640 of 5,999 unresolved shared faults. On 100 similar-speed drives, recovery fell to 24.80%. This retrospective check can use up to 119 seconds of later observations.</p><a href="https://github.com/DhanushSS/CAPSTONE/blob/main/studies/bias/FINDINGS.md" target="_blank" rel="noopener">Shared bias study</a></div>
+        <div><h3>Speed and distance</h3><p>On 200 SUMO drives, adding a separate distance observation raised shared-fault detections from 1,559 to 2,614 out of 3,000. The rule produced 954 false alarms in 1,000 isolated one-second gaps and remains disabled by default.</p><a href="research/VerdictTrace_Drift_Benchmarks.pdf" target="_blank" rel="noopener">Distance results · PDF</a></div>
+        <div><h3>Version 6.1.1</h3><p>Across 1,680 primary trials, event matching stopped 183 genuine warnings. Timing alone stopped 236. Simulated witnesses agreed in 1,260 trials and made 90 wrong majority decisions when they shared faulty observations.</p><a href="research/VerdictTrace_6.1.1_Overview.pdf" target="_blank" rel="noopener">Baseline report · PDF</a> <span> · </span> <a href="https://github.com/DhanushSS/CAPSTONE/tree/6.1.1" target="_blank" rel="noopener">Source branch</a></div>
+        <div><h3>Phase 1 archive</h3><p>The original proposal describes the planned architecture and hardware. The current evaluation runs entirely in software on one computer.</p>
+          <div class="historical-links"><a href="https://github.com/DhanushSS/CAPSTONE/blob/main/docs/proposal.md" target="_blank" rel="noopener">Proposal</a><a href="https://github.com/DhanushSS/CAPSTONE/blob/main/docs/architecture.md" target="_blank" rel="noopener">Architecture</a><a href="https://github.com/DhanushSS/CAPSTONE/blob/main/research/phase1-esa/master-catalog.md#all-97-records" target="_blank" rel="noopener">Original 97 records</a><a href="https://github.com/DhanushSS/CAPSTONE/tree/main/docs/phase1-esa" target="_blank" rel="noopener">ESA presentation and reports</a></div>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#overview"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" fill="none" stroke="#234bf2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 12C9 12 10 3 16 3s8 12 15 12c4 0 7-3 11-8"/>
+  <path d="M2 21c7 0 8-9 14-9s8 12 15 12c4 0 7-3 11-8"/>
+  <path d="M2 30c7 0 8-9 14-9s8 12 15 12c4 0 7-3 11-8"/>
+</svg><span>VerdictTrace</span></a>
+      <p>Tamper-Evident, Byzantine-Robust Cross-Layer Drift Attribution for Connected Vehicle Fleets</p>
+      <span>PES University · Computer Science &amp; Engineering · Batch 51</span>
+    </div>
+    <div><h3>Project team</h3><div class="names"><span>Dhanush Sai Suprapadha</span><span>Gurubelli Yekambar Eshwar Rao</span><span>Shreya R D</span><span>Amruta Karoshi</span></div>
+      <p>Guide · Prof. Saravanaraj S</p></div>
+  </div>
+</footer>
+<dialog id="pair" aria-labelledby="compareTitle"><div class="line"><h3 id="compareTitle">Similar alerts, different causes</h3><button id="closePair" aria-label="Close comparison"><i data-icon="close"></i></button></div><div id="pairBody"></div></dialog>
+<dialog id="traceNotes" aria-labelledby="notesTitle">
+  <div class="line"><h3 id="notesTitle">Reading the traces</h3><button id="closeNotes" aria-label="Close trace notes"><i data-icon="close"></i></button></div>
+  <p>Each line follows one six-second window. Time runs from left to right. Select a line to change cases. Drag along it to move through the recorded samples, or use the arrow keys. Select the case number to open its signed record.</p>
+  <p><strong class="blue">Blue</strong> shows the trend in acceleration for 52 simulated cases with copied readings. We included cases with at least 35 paired CAN samples and 18 paired V2X samples. The curves use a Gaussian smoother with a 0.31-second standard deviation. We offset them vertically and order them by shape.</p>
+  <p><strong class="orange">Orange</strong> shows the recorded samples of the selected case. The readout gives the time and acceleration. Open the case for a plot with a common scale.</p>
+  <p>CAN carries data inside the vehicle. V2X carries messages between the vehicle and its surroundings.</p>
+</dialog>
+</body></html>
