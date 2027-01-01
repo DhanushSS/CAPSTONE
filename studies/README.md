@@ -1,8 +1,12 @@
-# Reproduce the VerdictTrace speed studies
+# Reproduce the VerdictTrace studies
 
 [One-page benchmark report](../reports/VerdictTrace_Drift_Benchmarks.pdf) · [Interpret the results](../BENCHMARKS.md) · [Earlier simulation lab](../simulation/README.md)
 
-## Latest experiment
+## Receiver and benchmark experiments
+
+The [receiver lab](upgrade_lab/receiver/README.md) provides an offline demo, trained model, observed delivery counts and evidence checks. Its [fleet comparison](upgrade_lab/fleet/README.md) supplies the earlier five-second rule. The [research guide](upgrade_lab/README.md) describes the supporting CAN, V2X and speed comparisons.
+
+## Auxiliary speed bias
 
 The [auxiliary bias study](bias/README.md) tests 700 new simulated drives. It includes [paired evidence](bias/FINDINGS.md), an [offline viewer](bias/VerdictTrace_Benchmark_Explorer.html) and a [fresh reconstruction from source](bias/reproduce.py). Its [setup instructions](bias/README.md#reproduce-the-study-from-simulation-source) include the simulator and numerical dependencies. This study distributes code and aggregate tables. Individual records are generated locally.
 

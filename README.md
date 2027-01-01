@@ -2,13 +2,30 @@
 
 PES University · CSE · Batch 51 · Guide **Prof. Saravanaraj S**
 
-**Software simulation · 31 December 2026**
+**Software simulation · 1 January 2027**
 
 When a vehicle reports sudden braking or a turn, should a receiver see that warning? VerdictTrace compares the warning with a local motion track, records the gate’s decision and checks what reached the simulated receiver. A separate group of observers can corroborate the event. GhostTrace preserves the evidence for later review.
 
 Everything runs on one computer. There is no hardware, live vehicle connection or road test. The [Phase 1 proposal](docs/proposal.md) describes the original research goals. This page describes the working prototype.
 
-## Latest study · When two channels agree on the wrong speed
+## V2X receiver lab
+
+[Download the receiver kit](reports/VerdictTrace_Receiver_Kit.zip) · [Interactive results](studies/upgrade_lab/receiver/VerdictTrace_Receiver_Lab.html) · [Source and setup](studies/upgrade_lab/receiver/README.md) · [Benchmark tables](BENCHMARKS.md) · [Evidence checkpoint](studies/upgrade_lab/receiver/results/checkpoint.json)
+
+How long should a receiver remember a suspicious message? We tested a 15-second window for continuous stops and a five-second window that requires two earlier high scores during motion. In the 07:00 urban sample with added position, speed and acceleration noise, sudden-stop F1 rose from **62.39% to 68.48%**. Feigned-braking F1 fell from **82.72% to 80.31%**. The demo sends alerts for review and delivers every message.
+
+The review queue grouped 10,569 alerts into 2,157 cases on that sudden-stop sample. Every flagged reception remained linked to one case. Grouping changes queue volume. It leaves the false-alert count unchanged.
+
+Run the demo and check the saved results from the repository root with Python 3.12. These two commands work offline with the standard library.
+
+```sh
+python3 -B studies/upgrade_lab/receiver/receiver_demo.py
+python3 -B studies/upgrade_lab/receiver/verify.py
+```
+
+For the interactive tables, download the HTML file and open it locally. The [research guide](studies/upgrade_lab/README.md) also covers the earlier fleet, CAN and motion studies.
+
+## When two channels agree on the wrong speed
 
 [Study and reproduction](studies/bias/README.md) · [Results and failure cases](studies/bias/FINDINGS.md) · [Offline benchmark explorer](studies/bias/VerdictTrace_Benchmark_Explorer.html) · [Verification](studies/bias/METHODS.md)
 

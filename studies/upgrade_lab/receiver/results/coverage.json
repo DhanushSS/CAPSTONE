@@ -1,0 +1,40 @@
+{
+  "dense_braking": {
+    "scenario": "feignedBraking",
+    "receiver_files": 8,
+    "bytes": 25165824,
+    "sha256": "4c6d282bdc7d714d4cf51db48752f4812dcbf83d3706d7560b417564e7ad35a8",
+    "observations": 135556,
+    "broadcasts": 27023,
+    "shared_keys_with_0200": 0
+  },
+  "dense_stop": {
+    "scenario": "suddenStop",
+    "receiver_files": 8,
+    "bytes": 25165824,
+    "sha256": "cccd1f3b400ccaa626b09f91f00cd3ea6ad0843a954f03c61ca625d7e0dfa4fe",
+    "observations": 135556,
+    "broadcasts": 27023,
+    "shared_keys_with_0200": 0
+  },
+  "rush_braking": {
+    "scenario": "feignedBraking",
+    "receiver_files": 14,
+    "bytes": 25165824,
+    "sha256": "42b9f1750581a03e3376cd1a3b6987d7d088897282fbc707f65c805be4a683be",
+    "observations": 143839,
+    "broadcasts": 57374,
+    "shared_keys_with_0200": 0,
+    "shared_with_highway_0700": 0
+  },
+  "rush_stop": {
+    "scenario": "suddenStop",
+    "receiver_files": 14,
+    "bytes": 25165824,
+    "sha256": "299c7ee6e28cfc86476dc9f7c9e607ae3fb94d6c1a1b1d980927d41d9e2314a2",
+    "observations": 143839,
+    "broadcasts": 57374,
+    "shared_keys_with_0200": 0,
+    "shared_with_highway_0700": 0
+  }
+}

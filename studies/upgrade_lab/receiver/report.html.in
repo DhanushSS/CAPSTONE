@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace • Receiver experiments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#172e48;font:16px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}header{background:#092036;color:#fff;border-bottom:4px solid #1dbfab}main,header>div,footer{width:min(1130px,92%);margin:auto}header>div{padding:32px 0 36px}.eyebrow{color:#00695f;font-weight:740;font-size:12px;text-transform:uppercase;letter-spacing:1.7px}header .eyebrow{color:#71e4d4}h1{font-size:clamp(30px,4vw,47px);line-height:1.12;letter-spacing:-1.2px;margin:17px 0 13px;max-width:920px}header p{color:#daebfa;font-size:18px;max-width:880px;margin:0}h2{font-size:clamp(23px,3vw,30px);margin:6px 0 11px;line-height:1.26;letter-spacing:-.5px}h3{margin:16px 0 6px;font-size:18px}section{padding:28px 0;border-bottom:1px solid #ccdae1}p{max-width:90ch;margin:6px 0 13px}strong{font-weight:710}a{color:#0055ae;text-underline-offset:3px}.scroll{overflow:auto;max-width:100%;border:1px solid #d8e3e9;background:white;border-radius:9px;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #e4ebee}th{color:#385266;background:#e9f0f4;font-size:13px}td:first-child,th:first-child{text-align:left;font-weight:640}tr:last-child td{border-bottom:none}tbody tr:hover{background:#f0faf8}tr.selected{background:#e4f6f2;color:#064e48}.plus{color:#007363;font-weight:680}.minus{color:#a33825;font-weight:680}small,.note{font-size:14px;color:#435e72}.controls{display:flex;gap:18px;flex-wrap:wrap;align-items:end;margin:16px 0}.controls label{font-size:13px;font-weight:650;display:grid;gap:4px;flex:1;min-width:min(100%,240px)}select{background:white;color:#142f47;border:1px solid #839bab;padding:10px 11px;font:inherit;font-size:15px;border-radius:5px;width:100%;max-width:100%}button{background:none;color:#14558a;font:inherit;text-decoration:underline;cursor:pointer;border:none;padding:0;text-underline-offset:3px}.readout{border-left:4px solid #007d70;font-size:17px;padding:8px 18px;margin:13px 0;background:#e5f4f0;max-width:none}details{margin-top:14px;background:white;padding:12px 18px;border:1px solid #d2e0e5;border-radius:8px}summary{font-weight:710;cursor:pointer}footer{padding:23px 0 48px;font-size:14px}sup{font-size:11px}td.bar{min-width:147px;background-image:linear-gradient(to right,#c9ede7 var(--filled),transparent var(--filled));background-repeat:no-repeat;background-position:center;background-size:100% 65%;font-weight:720}.headrow{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px}.headrow a{font-size:13px;font-weight:650}.headrow select{width:auto}.headrow h2{margin-right:10px}.description{font-weight:550;color:#204760}ul{padding-left:1.2em}li{margin:6px 0}.screen-hint{font-size:13px;color:#3c5368}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #1887ce;outline-offset:3px}
+@media(max-width:640px){table{font-size:13px}td,th{padding:9px}header>div{padding:23px 0}header p,.readout{font-size:16px}section{padding:22px 0}.controls{gap:12px}}@media print{body{background:white}header,header .eyebrow,header p{background:white;color:#15314d;}td,th{font-size:9px;padding:4px}td.bar{min-width:auto}.scroll{overflow:visible}header>div,main,footer{width:100%}table{break-inside:avoid}.screen-hint{display:none}section{padding:14px 0}h1{font-size:25px}h2{font-size:19px}p,li{font-size:12px}}
+</style></head>
+<body><header><div><div class="eyebrow">VerdictTrace &nbsp; / &nbsp; PES University &nbsp; / &nbsp; Team 51</div>
+<h1>How long should a receiver remember a suspicious message?</h1>
+<p>Longer memory caught more simulated sudden stops. It also flagged legitimate traffic. This study measures both effects and traces which messages reached a simulated receiver.</p></div></header>
+<main>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Main comparison</div>
+<h2>Previous rule versus two time windows</h2>
+<p>The previous rule used one recent high score for five seconds. The new rule remembers a continuous stop for up to 15 seconds. While a vehicle is moving, it requires two prior high scores within five seconds. Both rules still require evidence from the current message.</p>
+<div class="headrow"><span class="description" id="overviewtitle">All test scenarios</span><select id="overview" aria-label="Noise setting for the comparison table"><option value="joint">Position, speed and acceleration noise</option><option value="position">Position noise only</option><option value="base">Original simulation</option></select></div>
+<div class="scroll"><table id="summary"><thead><tr><th>Scenario and time</th><th>Old F1</th><th>New F1</th><th>Change in points</th><th>Old false alerts</th><th>New false alerts</th><th>New FPR</th></tr></thead><tbody></tbody></table></div>
+<p class="screen-hint">Select a scenario to inspect all nine rules and eleven delivery policies. On a small screen, scroll the tables sideways.</p>
+<p class="readout" id="finding"></p>
+<p class="note">F1 balances precision and recall. The false-positive rate (FPR) divides false alerts by all benign-labelled receptions. At 07:00, each scenario uses complete receiver files from the first 24 MiB of the publisher’s Test archive. The 02:00 rows use complete Test splits.</p></section>
+<section id="detail"><div class="eyebrow">02 &nbsp; / &nbsp; Detector</div><h2>Inspect a traffic condition</h2>
+<div class="controls"><label>Dataset and scenario<select id="scenario"></select></label><label>Added measurement noise<select id="noise"></select></label></div>
+<p class="description" id="sample" aria-live="polite"></p>
+<div class="scroll"><table id="score"><thead><tr><th>Alert rule</th><th>F1</th><th>Precision</th><th>Recall</th><th>True alerts</th><th>False alerts</th><th>Misses</th><th>FPR</th><th>Weighted F1</th></tr></thead><tbody></tbody></table></div>
+<p id="stress" class="note"></p>
+<details><summary>How the alert rules differ</summary><ul>
+<li><b>Current score</b> uses the original model threshold of 0.934006. The model already uses motion history.</li>
+<li><b>Previous five-second rule</b> lowers the alert threshold to 0.370926 after an earlier high score from the same alias. The near-stop variant also requires a current speed below 0.2 m/s.</li>
+<li><b>Continuous stop</b> requires an uninterrupted series of low-speed observations. Resuming motion, a long gap or inconsistent timing clears the previous support. Only high original scores can renew it. One diagnostic extends the window to 15 seconds. Another uses a five-second window with a validation-selected lower threshold of 0.363146.</li>
+<li><b>Two windows</b> combines the 15-second stop rule with two earlier high scores in five seconds during motion. <b>Observed slowdown</b> further requires a visible drop of at least 1 m/s and 4 m/s² at the start of a stop before extending an alert.</li>
+<li><b>Strict score</b> uses only the current score at 0.984256. Calibration targeted a maximum FPR of 0.1% in each highway validation condition. Performance can change elsewhere.</li>
+</ul><p>The five-second stop rule was the primary comparison. The two-window method followed inspection of the 02:00 results. The slowdown test followed inspection of 07:00 highway results. We fixed all methods before measuring the 07:00 urban sample.</p></details></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Simulated delivery</div><h2>Which messages reached the receiver?</h2>
+<p>A review passes the message and queues a copy. A hold withholds the message from the in-memory receiver. We checked delivery order, receipt IDs and the review queue. All figures below use the condition selected above.</p>
+<div class="scroll"><table id="gate"><thead><tr><th>Delivery policy</th><th>Delivered</th><th>Queued</th><th>Held</th><th>Attacker-labelled held</th><th>Benign held</th><th>Attacker-labelled passed</th></tr></thead><tbody></tbody></table></div>
+<p class="readout" id="policytext"></p>
+<h3>How many cases would reach the analyst?</h3>
+<p>When the same receiver flags a continuous stream from the same alias, the first alert opens a case. Later alerts can join it for five seconds. The queue retains a reference to every flagged reception.</p>
+<div class="scroll"><table id="tickets"><thead><tr><th>Alerts</th><th>Cases</th><th>Fewer entries</th><th>Only benign labels</th><th>Only attacker labels</th><th>Mixed labels</th><th>Largest case</th></tr></thead><tbody></tbody></table></div>
+<p class="note">The case labels describe the simulation after grouping. The queue sees no ground truth. Fewer queue entries leave the detector’s false alerts unchanged. We have yet to measure analyst review time.</p>
+<p class="note">Review alone leaves every message available. Strict policies hold only messages that meet the high current-score threshold and send other alerts for review. These experiments perform no real vehicle control.</p></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; Interpretation</div><h2>What the evidence supports</h2>
+<p><b>Use this as a review aid.</b> Repeated receptions of the same broadcast and multiple observations of one event are correlated. A high score identifies a pattern associated with a simulator label. It cannot establish malicious intent or identify a responsible person.</p>
+<p>We compared @@scores@@ detector scores and @@replays@@ receiver replays across @@conditions@@ conditions, including validation. Replayed IDs matched the expected deliveries in every policy run. Aggregate records are hash-chained. Verification depends on a separately trusted checkpoint. The experiment does not test an external witness, real packet loss or a physical gateway.</p>
+<details><summary>Data, noise and limitations</summary>
+<p>The model uses 26 motion and timing features and learns from simulated 02:00 highway training data. The original training and validation broadcasts are disjoint. We tested simulated sudden stops and feigned braking separately. “Original” uses publisher values with no extra noise. We added uniform position errors to each coordinate and, in the joint condition, to speed and acceleration. The same source broadcast receives the same perturbation at every receiver within a condition.</p>
+<p>Each receipt counts once in F1. Weighted F1 assigns each distinct broadcast a total weight of one. The repeated conditions reuse messages, and receiver files can overlap. The 07:00 samples are a check on a different traffic period within the same simulator. They do not establish performance across an entire city or fleet.</p>
+<p>The downloadable kit contains unrounded tables, receiver-level counts, source checksums, protocol, replay code, unit tests and a verifier. The public data archives remain at the publisher.</p></details>
+</section></main>
+<footer>Data from Artur Hermann et al. · <a href="https://zenodo.org/records/19665762">VeReMi NextGen v1</a> · <a href="https://github.com/VeReMi-dataset/VeReMi-NextGen/blob/main/Documentation/README.md">Dataset documentation</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Team 51 added controlled perturbations, model scores and simulated delivery checks.</footer>
+<script>
+const db=@@DATA@@;
+const el=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('en-US'),pc=(x,n=2)=>(100*x).toFixed(n)+'%',diff=n=>(n>0?'+':'')+n.toFixed(2);
+const scenarios={highway:'02:00 highway',urban:'02:00 urban',dense:'07:00 highway',rush:'07:00 urban'};
+const title=c=>scenarios[c.scene.split('_')[0]]+' · '+(c.scene.endsWith('stop')?'Sudden stop':'Feigned braking');
+const key=c=>c.split+'|'+c.scene;
+const kind=c=>+c.error?'joint':+c.jitter?'position':'base';
+const profile=c=>+c.error?'Joint ±'+c.jitter+' m, ±'+c.error+' m/s, ±'+c.error+' m/s²':+c.jitter?'Position only ±'+c.jitter+' m':'Original simulation';
+const methods={current:'Current score',carry:'Previous five-second rule',stopped_now:'Near-stop restriction',episode:'Continuous stop · 5 s',episode_tuned:'Recalibrated stop · 5 s',episode15:'Continuous stop · 15 s',dual:'Two windows',onset:'Observed slowdown',strict:'Strict score'};
+const policies={current_hold:'Current score · hold',carry_hold:'Previous rule · hold',review_only:'5 s stop · review',episode_hold:'5 s stop · hold',strict_hold:'5 s stop · strict',dual_review:'Two windows · review',dual_hold:'Two windows · hold',dual_strict:'Two windows · strict',onset_review:'Slowdown · review',onset_hold:'Slowdown · hold',onset_strict:'Slowdown · strict'};
+const body=(table,rows)=>el(table).tBodies[0].innerHTML=rows.join('');
+const primary=db.cases.filter(c=>c.split!=='Validation');
+function overview(){
+ const sample=primary.filter(c=>kind(c)===el('overview').value);
+ let up=0,down=0;
+ body('summary',sample.map(c=>{
+ const a=c.metrics.carry,b=c.metrics.dual,d=100*(b.f1-a.f1);
+ if(d>0)up++;if(b.fp<a.fp)down++;
+ return '<tr><td><button type="button" data-index="'+db.cases.indexOf(c)+'">'+title(c)+'</button></td><td>'+pc(a.f1)+'</td><td>'+pc(b.f1)+'</td><td class="'+(d>0?'plus':d<0?'minus':'')+'">'+diff(d)+'</td><td>'+fmt(a.fp)+'</td><td>'+fmt(b.fp)+'</td><td>'+pc(b.fpr,3)+'</td></tr>'}));
+ el('finding').textContent='Across these '+sample.length+' scenarios, the two-window rule improved F1 in '+up+' and reduced false alerts in '+down+'. Each row uses the same messages for both rules.';
+ el('summary').querySelectorAll('button').forEach(button=>button.onclick=()=>{const c=db.cases[+button.dataset.index];el('scenario').value=key(c);setNoise(c);el('detail').scrollIntoView()});
+}
+function detail(){
+ const c=db.cases[+el('noise').value],s=c.metrics,g=c.gate,t=db.coverage[c.scene];
+ el('sample').textContent=fmt(c.n)+' receptions of '+fmt(c.broadcasts)+' distinct broadcasts. '+fmt(s.current.tp+s.current.fn)+' receptions carried attacker labels.'+(t?' Sample of '+t.receiver_files+' receiver files.':'');
+ body('score',Object.entries(methods).map(([k,label])=>{
+ const r=s[k];return '<tr class="'+(k==='dual'?'selected':'')+'"><td>'+label+'</td><td class="bar" style="--filled:'+pc(r.f1)+'">'+pc(r.f1)+'</td><td>'+pc(r.precision)+'</td><td>'+pc(r.recall)+'</td><td>'+fmt(r.tp)+'</td><td>'+fmt(r.fp)+'</td><td>'+fmt(r.fn)+'</td><td>'+pc(r.fpr,3)+'</td><td>'+pc(r.weighted_f1)+'</td></tr>'}));
+ const range=db.ranges[[c.scene,c.jitter,c.error].join('|')]?.dual;
+ el('stress').textContent=range?'Removing any two receiver files changed the F1 difference between two windows and the previous rule to between '+diff(range[0])+' and '+diff(range[1])+' points. This range describes sensitivity to the sample. Receivers can observe the same broadcasts.':'Weighted F1 reduces the influence of broadcasts heard by many receivers. Each distinct broadcast contributes one unit of total weight.';
+ body('gate',Object.entries(policies).map(([k,label])=>{
+ const r=g[k];return '<tr class="'+(k==='dual_review'?'selected':'')+'"><td>'+label+'</td>'+['delivered','review','quarantined','labelled_held','benign_held','labelled_passed'].map(x=>'<td>'+fmt(r[x])+'</td>').join('')+'</tr>'}));
+ const q=c.queue;body('tickets',['<tr>'+[fmt(q.alerts),fmt(q.cases),pc(1-q.cases/q.alerts,1),fmt(q.only_benign),fmt(q.only_labelled),fmt(q.mixed),fmt(q.peak_case_size)].map(t=>'<td>'+t+'</td>').join('')+'</tr>']);
+ el('policytext').textContent='Holding every two-window alert would withhold '+fmt(g.dual_hold.benign_held)+' benign receptions. The strict policy would withhold '+fmt(g.dual_strict.benign_held)+' benign receptions and pass '+fmt(g.dual_strict.labelled_passed)+' attacker-labelled receptions, including '+fmt(g.dual_strict.labelled_review)+' sent for review.';
+}
+function setNoise(defaultCase){
+ const options=db.cases.filter(c=>key(c)===el('scenario').value);
+ el('noise').replaceChildren(...options.map(c=>new Option(profile(c),db.cases.indexOf(c))));
+ el('noise').value=String(db.cases.indexOf(defaultCase||options.find(c=>kind(c)===el('overview').value)||options[0]));
+ detail();
+}
+const options=new Map([...primary,...db.cases.filter(c=>c.split==='Validation')].map(c=>[key(c),(c.split==='Validation'?'Validation · ':'')+title(c)]));
+options.forEach((name,k)=>el('scenario').add(new Option(name,k)));
+el('scenario').value=options.has('Transfer|rush_stop')?'Transfer|rush_stop':'Test|urban_stop';
+el('scenario').onchange=()=>setNoise();el('noise').onchange=detail;el('overview').onchange=()=>{overview();setNoise()};overview();setNoise();
+</script></body></html>

@@ -1,0 +1,21 @@
+scene,label,total,alerts,first_delay_ms
+full,Brake Tampering,663,645,177.652
+full,DoS,41080,41080,0.0
+full,Normal,1039,0,
+full,Steering Tampering,662,646,166.625
+without DoS,Brake Tampering,663,645,177.652
+without DoS,Normal,1039,0,
+without DoS,Steering Tampering,662,646,166.625
+without Brake Tampering,DoS,41080,41080,0.0
+without Brake Tampering,Normal,1039,0,
+without Brake Tampering,Steering Tampering,662,0,
+without Steering Tampering,Brake Tampering,663,0,
+without Steering Tampering,DoS,41080,41080,0.0
+without Steering Tampering,Normal,1039,0,
+normal after 30000,Normal,10000,0,
+normal after 40000,Normal,10000,0,
+normal after 50000,Normal,10000,0,
+normal after 60000,Normal,10000,0,
+normal after 70000,Normal,10000,11,27910.979
+normal after 80000,Normal,10000,0,
+normal after 90000,Normal,10000,0,

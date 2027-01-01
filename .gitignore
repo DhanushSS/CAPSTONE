@@ -17,3 +17,13 @@ data/private/
 
 # Editable Keynote presentation, not a cryptographic private key.
 !docs/presentation/review1-2026-10-12/VerdictTrace_Review1_Final.key
+
+# Generated local replay data from the documented benchmark commands.
+/public-inputs/
+/public-baseline/
+/new-inputs/
+/new-cache/
+/new-results/
+/new-run/
+/my-replay/
+/my-full-replay/

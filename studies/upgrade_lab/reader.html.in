@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace | Research and benchmark results</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8fafa;color:#132c43;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header>div,nav>div,footer{width:min(1100px,91vw);margin:auto}header{background:#102c43;color:white;border-bottom:5px solid #35c2b0}header>div{padding:43px 0 35px}.meta,.kicker,small,label{font-size:12px;letter-spacing:.075em;font-weight:700;text-transform:uppercase}.kicker{color:#77ece0}h1,h2,h3{line-height:1.16;letter-spacing:-.028em}h1{font-size:clamp(32px,4.6vw,55px);text-wrap:balance;max-width:950px;margin:20px 0 16px}header p{color:#d6e4ed;font-size:18px;margin:0;max-width:850px}nav{background:white;border-bottom:1px solid #cbd8df}nav>div{display:flex;flex-wrap:wrap;gap:8px 24px;padding:14px 0}a{color:#065c9f;text-underline-offset:3px;text-decoration-thickness:1px}nav a{font-size:14px;font-weight:650;text-decoration:none}main{padding:20px 0}section{border-bottom:1px solid #b6cbd3;padding:28px 0 34px;scroll-margin-top:25px}h2{font-size:clamp(25px,3vw,34px);margin:6px 0 15px}h3{font-size:21px;margin:26px 0 8px}p{max-width:875px;margin:10px 0 15px}.meta,label,small{color:#086961}.hero{font-size:19px;max-width:915px}.note,.warn{border-left:4px solid #08776e;padding:15px 19px;background:#e4f4f1;margin:18px 0;max-width:1000px}.warn{background:#fff1da;border-color:#c47706;color:#613b08}.plot{background:white;border:1px solid #c9d9e0;padding:19px 25px;margin:20px 0}.bar{display:grid;grid-template-columns:183px 1fr 76px 57px;align-items:center;gap:14px;margin:14px 0;font-variant-numeric:tabular-nums}.bar strong,.bar span{text-align:right}.bar span{color:#526879}.bar b{font-weight:560}.rail{background:#e7eff2;height:17px}.rail i{display:block;height:100%;background:#3c699c}.bar:first-of-type i{background:#849aab}.bar:last-of-type i{background:#008577}.scroll{max-width:100%;overflow:auto;margin:19px 0 13px;border:1px solid #cbd8df;background:#fff}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:14px;white-space:nowrap}td,th{padding:12px 13px;text-align:right;border-bottom:1px solid #e1e9ed}th{background:#1b405c;color:white;font-size:13px;position:sticky;top:0}th:first-child,td:first-child{text-align:left;font-weight:620}tr:nth-child(even){background:#f1f6f8}.sub{font-size:14px;color:#465f71}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 35px}.grid article{padding:17px 0;border-top:1px solid #cedce1}.grid article p{font-size:15px;margin:6px 0}.grid article a{font-size:17px;font-weight:650;display:block;line-height:1.35;margin-top:6px}li{margin:12px 0;max-width:940px}code{font:14px ui-monospace,SFMono-Regular,monospace}details{padding:14px 0}summary{font-weight:650;cursor:pointer;color:#055885}.tools{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}.tools label{display:flex;flex-direction:column;gap:6px}button,input,select{font:inherit;font-size:15px;color:inherit;padding:10px 12px;background:white;border:1px solid #9bafb9;border-radius:5px;max-width:80vw}button{cursor:pointer;background:#076e65;color:white}.tools select,.tools input{color:#12314b;letter-spacing:0;text-transform:none;font-weight:500;height:42px}#sheet{max-height:445px}#sheet td,#sheet th{padding:8px 10px;font-size:13px}footer{padding:14px 0 55px;font-size:14px;color:#496478}b,strong{font-weight:700}figure{margin:18px 0;max-width:880px}figcaption{font-size:15px}.milestones{padding-left:24px}
+@media(max-width:680px){.grid{display:block}.bar{grid-template-columns:1fr 68px 48px;gap:5px;font-size:14px}.rail{grid-column:1 / -1;grid-row:2;height:12px}.plot{padding:12px}header>div{padding:30px 0}td,th{padding:8px}body{font-size:15px}}
+@media print{nav,.tools,#explore{display:none}body,header{background:white;color:#102c43}header p,.kicker{color:#163952}body{font-size:11pt}main,header>div,footer{width:100%}table,th{font-size:8pt}td,th{padding:6px}.scroll,.plot,.grid article,figure,.note,.warn{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body>
+<header><div><div class="kicker">VerdictTrace &nbsp; / &nbsp; PES University &nbsp; / &nbsp; Team 51 &nbsp; / &nbsp; Research study</div>
+<h1>Can two matching speed reports both be wrong?</h1>
+<p>Yes. Both readings can refer to the wrong vehicle. A check against distance and changes in speed identified 422 additional faults in a 200-drive simulation.</p></div></header>
+<nav><div><a href="#motion">Speed checks</a><a href="#limits">Sensor limits</a><a href="#can">CAN</a><a href="#v2x">V2X</a><a href="#plan">Build priorities</a><a href="#sources">Research</a><a href="#explore">All results</a></div></nav>
+<main>
+<section id="motion"><div class="meta">01 &nbsp; / &nbsp; Recommended experiment</div>
+<h2>Check unresolved reports against the vehicle’s motion</h2>
+<p class="hero">Two speed reports can agree even if they describe another car. Estimate the range of speeds consistent with the intended car’s motion. Flag a conflict only when the two ranges do not overlap.</p>
+<p>The team’s existing baseline allows the auxiliary speed sensor’s bias to change each second within ±1 m/s. The new check narrows that range using one-second distance and ten simulated changes in speed per second. Only the extra speed changes require a new measurement stream in this experiment.</p>
+<div class="plot"><div class="meta">200-drive repeat &nbsp; / &nbsp; Recovery and count out of 3,000 open faults</div>@@CHART@@
+<p class="sub">Each row had zero additional false flags among 10,669 other unresolved checks in this condition. The entire chart uses the same two randomly timed changes in auxiliary bias.</p></div>
+<p><b>89.30% recovery</b> means 2,679 of 3,000 previously unresolved shared-source faults were flagged. The remaining 321 were still unresolved. This is a conditional detection rate. It tells us nothing directly about how many messages a receiver accepted or blocked.</p>
+<h3>What changed across the three groups?</h3>
+@@SPEED@@
+<p class="sub">Gain is measured in percentage points. Each paired 95% interval uses 5,000 resamples of entire drives within traffic groups. The 400 standard and stop-start drives and 100 similar-speed drives were exploratory. We fixed the repeat comparison before generating the final 200 drives. It used the same simulator family.</p>
+<h3>How an investigator could explain a single warning</h3>
+<figure><svg viewBox="0 0 780 136" width="100%" role="img" aria-label="The motion estimate ends at 26.503 metres per second, below the two reports beginning at 26.664.">
+<g fill="#193b56" font-size="16" font-weight="600"><text x="2" y="33">Motion estimate</text><text x="2" y="87">Matching reports</text></g>
+<rect x="174" y="14" width="355" height="26" fill="#008577"/><rect x="599" y="69" width="90" height="26" fill="#3e679f"/>
+<g stroke="#a05d00" stroke-dasharray="4 3"><path d="M529 8V104M599 8V104"/></g>
+<g fill="#213e54" font-size="15"><text x="174" y="60">25.683</text><text x="529" y="60" text-anchor="end">26.503</text><text x="599" y="118">26.664</text><text x="690" y="118">26.874</text><text x="564" y="27" fill="#985306" text-anchor="middle">0.161</text></g></svg>
+<figcaption>Drive 930000, second 20. The gap was 0.161 m/s. A reviewer can see the two bounds, the sensor error allowance and whether readings were available. A conflict leaves the cause open.</figcaption></figure>
+<p class="note"><b>Use the full drive for GhostTrace review.</b> The full calculation may use up to 119 seconds of future observations. The forward calculation used only available history and omitted reference packets. Its 86.17% result assumes timely inputs and inherits the original list of open cases. Measure end-to-end latency separately before considering it for message handling.</p>
+</section>
+<section id="limits"><div class="meta">02 &nbsp; / &nbsp; Measurement assumptions</div>
+<h2>Calibration matters more than another model</h2>
+<p>The motion simulator adds noise to the intended vehicle’s speed changes. It withholds 10% of the one-second blocks on average. Distance and auxiliary speed share a separate availability mask in these drives. Our full-drive method accounts for ±0.20 m of travel error and ±0.12 m of numerical integration error per second.</p>
+<div class="scroll"><table><thead><tr><th>200-drive repeat</th><th>Simulated error</th><th>Assumed limit</th><th>Recovery</th><th>False flags</th></tr></thead><tbody>
+<tr><td>Within limits</td><td>±0.02 m/s</td><td>±0.02 m/s</td><td>89.30%</td><td>0</td></tr>
+<tr><td>More noise, updated limit</td><td>±0.10 m/s</td><td>±0.10 m/s</td><td>82.73%</td><td>0</td></tr>
+<tr><td>More noise, stale limit</td><td>±0.10 m/s</td><td>±0.02 m/s</td><td>82.07%</td><td>199</td></tr>
+</tbody></table></div>
+<p class="sub">Errors are per 100 ms change in speed. Under the stale limit, 101 of 200 drives had a false flag. The model had no support for 18 drives. All 3,000 faults remain in the denominator.</p>
+<div class="warn"><b>A zero can hide a failure.</b> In the 400-drive common-bias test, the full-drive check withheld every decision. It recovered zero faults. The forward check issued 503 false flags before losing support. Treat sensor identity, timing and measured error bounds as prerequisites.</div>
+<h3>What can we improve with existing data?</h3>
+<p>A software-only rule lets the auxiliary sensor drift gradually, with up to two abrupt changes. On the repeat it recovered 2,299 faults compared with 2,257 for unrestricted bias. A third change produced <b>170 false flags</b>. Keep the unrestricted baseline when the number of changes is unknown.</p>
+<p>On 400 exploratory drives with two fixed changes, the one-change rule with unrestricted fallback recovered 78.23% with 687 false flags. The new two-change check recovered 76.30% with zero false flags. Combining a two-change model with motion reached 88.88%, close to 88.73% for unrestricted motion. With three random changes the combined model produced 150 false flags and unrestricted motion produced zero. Their processing order also differs.</p>
+<h3>Does the motion result transfer?</h3>
+<p>On 125 highway pairs, recovery increased from <b>87.04% to 93.20%</b>. On 373 urban pairs, it rose from <b>78.02% to 88.77%</b>. Both methods had zero false flags among 4,980 other checks. These tests pair interpolated, eligible VeReMi speed clips and add simulated sensors, constant auxiliary bias and shared-source faults. They use previously seen public motion. The V2X comparison in section 04 uses the publisher’s labels directly.</p>
+</section>
+<section id="can"><div class="meta">03 &nbsp; / &nbsp; GEM-CAN · recorded traffic</div>
+<h2>Look for two channels that stop changing together</h2>
+<p>Learn which CAN identifiers normally carry varied payloads at similar intervals. A warning requires two such channels to repeat unfamiliar values at least 16 times while both remain active. The original unknown-identifier check still handles the flood frames.</p>
+<div class="scroll"><table><thead><tr><th>Frame rule</th><th>Brake / 663</th><th>Steering / 662</th><th>False / 1,039 mixed normal</th><th>False / 15,000 clean</th></tr></thead><tbody>
+<tr><td>Identifier only</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Previous per-channel rule</td><td>0</td><td>653</td><td>425</td><td>73</td></tr>
+<tr><td>Single-channel timing, 16 frames</td><td>46</td><td>68</td><td>0</td><td>65</td></tr>
+<tr><td>Paired rule, 16 frames</td><td>645</td><td>646</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>We trained on 70,000 normal frames, calibrated on 15,000 and reserved the last 15,000 for a clean check. Sixteen was the shortest of five windows that met the 0.1% calibration limit, with 11 flags. The paired rule found <b>1,291 of 1,325</b> brake and steering frames. The mixed capture also contained 41,080 flood frames. Their dominance makes overall F1 a poor summary.</p>
+<div class="warn"><b>One capture, two concurrent symptoms.</b> When either affected stream was removed, the other produced zero hits. Removing flood frames left both counts unchanged. A replay with dropped streams is a diagnostic, not a new independent attack recording. Test benign standstill, independent single-channel changes and other vehicles before enabling alerts.</div>
+</section>
+<section id="v2x"><div class="meta">04 &nbsp; / &nbsp; VeReMi NextGen · simulated traffic</div>
+<h2>Train for imperfect measurements</h2>
+<p>The receiver keeps up to 15 seconds of recent reports per temporary alias. It tracks speed changes, how long a stop lasts and how far the reported positions spread. One model trains with position perturbations. The joint model includes noise in speed and acceleration too.</p>
+<p><b>Each cell shows F1 and false-positive receptions.</b> “Clean” means the supplied simulation without added noise. “Noisy” adds independent uniform perturbations of up to 0.10 m per position coordinate, 0.10 m/s in speed and 0.10 m/s² in acceleration. All receivers of one broadcast get the same perturbation.</p>
+@@RADIO@@
+<p class="sub">The original column is the existing five-second automatic rule. Each condition has 44,259 highway or 406,801 urban receptions. The same messages can reach multiple receivers and the variants share motion. Do not add the rows as independent observations. The explorer includes broadcast-weighted F1, precision, recall and all confusion counts.</p>
+<h3>Why the clean scores are misleading</h3>
+<p>On urban sudden stops the position-trained model reached 97.32% F1 on the supplied data, 34.43% with position jitter alone and 3.74% with all three errors. Joint training raised the last score to <b>56.60%</b> but produced 105 false positives instead of 33. Two additional noise draws gave 55.45% and 54.72%. With position jitter alone, joint training achieved only 28.89%.</p>
+<p>A speed-only variant was more stable under position noise, at 54.76% urban stop F1, but it falsely flagged 1,270 receptions. A recalibrated combination of both views reached 38.45% under position noise. These trade-offs favour analyst review until new traffic can be tested.</p>
+<details><summary>How thresholds, splits and repeated observations were handled</summary>
+<p>Training and cutoff selection used the highway training and validation partitions for both scenarios. We capped the candidate false-positive rate at 1% within each validation scenario and calibrated the augmented variants against their corresponding noise conditions. The saved automatic threshold differs from the team’s looser review threshold. Treating that queue as automatic alerts would yield 98.37% urban stop F1 and 448 false positives on clean data, but exceeded our 1% limit on highway stop validation.</p>
+<p>The stop labels come from the archive’s attacker flag. These are reception-level classifications, not proof of the cause of each stop. No sender ID, label or scenario is a predictor. Message keys check split separation, weight duplicates and synchronize perturbations. We adjusted the method after inspecting earlier results, so all public comparisons are exploratory. The 12.01% baseline is the full urban Test partition. The older 11.59% figure comes from the urban Validation partition.</p></details>
+</section>
+<section id="plan"><div class="meta">05 &nbsp; / &nbsp; Implementation order</div>
+<h2>What to build next</h2>
+<ol class="milestones">
+<li><b>Start with the motion check in GhostTrace.</b> Store the two intervals, the gap, model version, uncertainty limits, time window and source quality for each open case. This kit exports 13,669 unsigned examples. A verified receipt and a tamper-evident evidence record remain separate implementation work.</li>
+<li><b>Measure a genuinely independent source.</b> Start with replay. For a physical extension, compare synchronized motion estimates against an independent reference on an isolated bench. Test time offsets, bias, dropped samples and slip. An ESP32 that reads the same CAN speed twice cannot provide independent motion evidence. Confirm source identity before combining streams.</li>
+<li><b>Challenge the two detectors separately.</b> Freeze the paired CAN rule and test on other sessions including ROAD. Compare single-channel residuals and timing baselines. Freeze the V2X models and use a new traffic family with delayed, missing and correlated signals. Report per-incident recall, false alerts per hour and time to first alert.</li>
+<li><b>Separate fleet witnesses by origin.</b> Compare a count of signatures against a count of independently sourced observations. Include duplicate inputs, unavailable witnesses and disagreement. When quorum is absent, retain the local observation and mark corroboration unavailable. Keep AI summaries read-only and require a record ID for every factual claim.</li>
+<li><b>Measure message delivery in a separate lab trial.</b> Record receiver-confirmed delivery, quarantine and drop outcomes, false blocks on legitimate messages, missed harmful deliveries and deadline misses. Test local-only and fleet-assisted decisions at equal time budgets. No experiment in this report changed the gate.</li>
+</ol>
+<p class="note"><b>Research question for the paper</b><br>When two reports agree on the wrong vehicle, how much can an independent motion measurement improve detection, and when should the system leave the case unresolved?</p>
+<p>Keep DYNOTEARS as a comparison. In the team’s <a href="https://github.com/DhanushSS/CAPSTONE/blob/ec9cce16a21e7d75c558f37b3987175bd6473329/studies/bias/CONTEXT.md">earlier score experiment</a>, adding the graph score to the block rule recovered zero extra cases in the first comparison and one in a repeat. The present study does not establish a world-first method or a field-safety guarantee.</p>
+</section>
+<section id="sources"><div class="meta">06 &nbsp; / &nbsp; Reading list</div><h2>How the research informed the experiments</h2>
+<p>These papers motivate the comparisons and future tests. All scores above come from our local runs. The implementations are adaptations, not reproductions of the authors’ systems.</p><div class="grid">@@SOURCES@@</div>
+</section>
+<section id="explore"><div class="meta">07 &nbsp; / &nbsp; Offline data explorer</div><h2>Inspect all 629 summary rows</h2>
+<p>Choose a dataset, filter any column by text, then export the visible rows. Speed recovery is a percentage. F1, precision, recall and false-positive rate are fractions. The research kit includes the full per-drive results, the interval records and a method dictionary.</p>
+<div class="tools"><label>Results<select id="group"></select></label><label>Filter rows<input type="search" id="filter" placeholder="Try motion_wide"></label><button type="button" id="save">Export CSV</button></div>
+<p id="status" class="sub" aria-live="polite"></p><div id="sheet" class="scroll"></div>
+<noscript>Enable JavaScript to filter and export. All main findings are visible above without JavaScript.</noscript></section></main>
+<footer>Baseline <a href="https://github.com/DhanushSS/CAPSTONE/tree/ec9cce16a21e7d75c558f37b3987175bd6473329">DhanushSS/CAPSTONE · ec9cce16</a> &nbsp; / &nbsp; VerdictTrace 6.1.1 &nbsp; / &nbsp; Offline experimental results</footer>
+<script id="data" type="application/json">@@JSON@@</script>
+<script>
+const datasets=JSON.parse(document.getElementById('data').textContent)
+const byId=k=>document.getElementById(k)
+const names=['Speed · 200-drive repeat','Speed · initial 500 drives','Sensor sensitivity','Hybrid public motion','CAN · paired rule','CAN · original controls','CAN · single-channel timing','CAN · stream removal','V2X · original models','V2X · position history','V2X · two-view comparison','V2X · joint noise training']
+const columns=byId('group'), filter=byId('filter')
+let rows,keys
+Object.keys(datasets).forEach((v,i)=>columns.add(new Option(names[i],v)))
+function render(){
+ const all=datasets[columns.value]
+ keys=Object.keys(all[0])
+ rows=all.filter(r=>Object.values(r).join(' ').toLowerCase().includes(filter.value.toLowerCase().trim()))
+ const shell=document.createElement('table')
+ const header=shell.createTHead().insertRow()
+ for(const key of keys){let th=document.createElement('th');th.scope='col';th.textContent=key;header.appendChild(th)}
+ const body=shell.createTBody()
+ for(const r of rows){const tr=body.insertRow();for(const key of keys)tr.insertCell().textContent=r[key]}
+ byId('sheet').replaceChildren(shell)
+ byId('status').textContent=rows.length+' of '+all.length+' rows shown. Scroll horizontally for more columns.'
+ byId('save').disabled=rows.length===0
+}
+columns.onchange=()=>{filter.value='';render()}
+filter.oninput=render
+byId('save').onclick=()=>{
+ const q=x=>'"'+String(x).replaceAll('"','""')+'"'
+ const txt=[keys,...rows.map(r=>keys.map(k=>r[k]))].map(a=>a.map(q).join(',')).join('\r\n')
+ const url=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}))
+ const link=document.createElement('a')
+ link.href=url;link.download='VerdictTrace_'+columns.value+'.csv';link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+render()
+</script></body></html>

@@ -1,0 +1,338 @@
+[
+  {
+    "sendTime": 0,
+    "rcvTime": 5000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 0,
+    "rcvTime": 7000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        0.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 1000000000,
+    "rcvTime": 1005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 1000000000,
+    "rcvTime": 1007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        8.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 2000000000,
+    "rcvTime": 2005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        16.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 2000000000,
+    "rcvTime": 2007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        16.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 3000000000,
+    "rcvTime": 3005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 3000000000,
+    "rcvTime": 3007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        24.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 4000000000,
+    "rcvTime": 4005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 4000000000,
+    "rcvTime": 4007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 5000000000,
+    "rcvTime": 5005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 5000000000,
+    "rcvTime": 5007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        40.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 6000000000,
+    "rcvTime": 6005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 6000000000,
+    "rcvTime": 6007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        48.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 7000000000,
+    "rcvTime": 7005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 7000000000,
+    "rcvTime": 7007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        56.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 8000000000,
+    "rcvTime": 8005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 8000000000,
+    "rcvTime": 8007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        64.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 9000000000,
+    "rcvTime": 9005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 9000000000,
+    "rcvTime": 9007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        72.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 10000000000,
+    "rcvTime": 10005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 10000000000,
+    "rcvTime": 10007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        80.0,
+        3.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 11000000000,
+    "rcvTime": 11005000000,
+    "sender_alias": 1,
+    "sender": {
+      "spd": 0.0,
+      "acl": 0.0,
+      "pos": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "sendTime": 11000000000,
+    "rcvTime": 11007000000,
+    "sender_alias": 2,
+    "sender": {
+      "spd": 8.0,
+      "acl": 0.0,
+      "pos": [
+        88.0,
+        3.0,
+        0.0
+      ]
+    }
+  }
+]

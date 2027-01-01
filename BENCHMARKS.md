@@ -1,6 +1,31 @@
 # VerdictTrace benchmarks
 
-**31 December 2026 · Simulation only** · [Latest study](studies/bias/README.md) · [Explorer](studies/bias/VerdictTrace_Benchmark_Explorer.html) · [All results and assumptions](studies/bias/FINDINGS.md)
+## V2X receiver study · 1 January 2027
+
+[Interactive results](studies/upgrade_lab/receiver/VerdictTrace_Receiver_Lab.html) · [Study protocol](studies/upgrade_lab/receiver/PLAN.md) · [All scores](studies/upgrade_lab/receiver/results/scores.csv) · [Receiver deliveries](studies/upgrade_lab/receiver/results/delivery.csv) · [Review cases](studies/upgrade_lab/receiver/results/queue.csv)
+
+The table compares two rules on the same simulated [VeReMi NextGen](https://zenodo.org/records/19665762) receptions. The earlier rule used one high score in five seconds. The new rule remembers a continuous stop for 15 seconds and requires two prior high scores in five seconds during motion. We added uniform noise of up to 0.1 m per position coordinate, 0.1 m/s in speed and 0.1 m/s² in acceleration.
+
+| Traffic | Scenario | Previous F1 | Two-window F1 | Previous false alerts | Two-window false alerts |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 02:00 highway | Sudden stop | 73.66% | 76.06% | 51 | 70 |
+| 02:00 highway | Feigned braking | 93.72% | 93.53% | 135 | 81 |
+| 02:00 urban | Sudden stop | 72.24% | 78.72% | 170 | 173 |
+| 02:00 urban | Feigned braking | 94.50% | 93.43% | 1,237 | 686 |
+| 07:00 highway | Sudden stop | 64.90% | 73.29% | 1,838 | 2,415 |
+| 07:00 highway | Feigned braking | 88.06% | 88.74% | 1,028 | 795 |
+| 07:00 urban | Sudden stop | 62.39% | 68.48% | 2,806 | 3,538 |
+| 07:00 urban | Feigned braking | 82.72% | 80.31% | 1,582 | 1,795 |
+
+All counts are per reception. The 02:00 rows cover full Test splits. The 07:00 rows cover the first complete receiver files within a fixed 24 MiB sample of each Test archive, eight files per highway scenario and fourteen per urban scenario. Observers can receive the same broadcast. We fixed the rules before examining the 07:00 urban performance. The [coverage records](studies/upgrade_lab/receiver/results/coverage.json) document file counts, checksums and distinct broadcasts.
+
+The two-window rule improved F1 in five of eight scenarios with combined noise, six of eight with position noise alone and one of eight with no added noise. That variation is why the receiver demo uses review-only mode. In the noisy 07:00 urban sudden-stop sample, holding all alerts would withhold 3,538 benign receptions. The strict policy withheld 44 benign receptions but passed 9,352 attacker-labelled receptions.
+
+Across 34 conditions including validation, we checked 306 detector scores and 374 in-memory delivery replays. The [verifier](studies/upgrade_lab/receiver/verify.py) checks the saved tables and aggregate hash chain against a checkpoint. A separately trusted checkpoint is necessary to detect replacement of both the data and the local checkpoint. These tests cover simulated delivery only.
+
+## Earlier benchmarks
+
+**31 December 2026 · Simulation only** · [Bias study](studies/bias/README.md) · [Explorer](studies/bias/VerdictTrace_Benchmark_Explorer.html) · [All results and assumptions](studies/bias/FINDINGS.md)
 
 ## Shared speed faults under bias
 
