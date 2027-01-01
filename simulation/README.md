@@ -6,6 +6,8 @@ VerdictTrace checks whether a simulated warning reached its receiver, records wh
 
 [Open the lab](simulation_reference/lab.html) · [Final report](docs/VerdictTrace_Final_Report.pdf) · [Methods and file guide](docs/simulation-lab.md) · [Engineering checklist](docs/status.html) · [Verification record](docs/verification.md) · [Research index](docs/research/VerdictTrace_Evidence_Index.html)
 
+[Evidence lab follow-up](START_FOLLOWUP.md) · Fresh benchmark, sender-readout experiment, DYNOTEARS, two-signer rehearsal and bounded local case review.
+
 [Paired CAN and V2X lab](START_PAIRED_LAB.md) · Five-seed benchmark, simulated receiver, signed evidence and ranked case review.
 
 ## Start here

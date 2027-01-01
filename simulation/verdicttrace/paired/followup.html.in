@@ -1,0 +1,122 @@
+<main class="wrap">
+<div class="heading"><div><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><p id="description"></p></div>
+<div class="toggle" role="group" aria-label="Evaluation conditions"><button>Held out</button><button>Shifted</button><button>Radio loss</button></div></div>
+<div class="nav"><nav aria-label="Study views"><button>Detection</button><button>Receiver</button><button>Ranking</button><button>Investigator</button><button>Evidence</button></nav>
+<span class="small" id="caption"></span></div>
+<div id="view" aria-live="polite"></div>
+<footer>VerdictTrace &nbsp; / &nbsp; Offline research prototype &nbsp; · &nbsp; All telemetry is synthetic. Both signing processes ran on one computer. No live vehicle or control system was connected.</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const pct=n=>n==null?'—':(Math.round(n*10000)/100).toFixed(2)+'%'
+const pt=n=>(n>0?'+':'')+(n*100).toFixed(2)
+const fmt=n=>Number.isInteger(n)?n.toLocaleString('en-US'):n
+const sum=(rows,key)=>rows.reduce((a,b)=>a+b[key],0)
+const names={fixed:'Fixed rule',selective:'Selective rule',residual:'Sustained offset',tap:'Sender readout',common:'Shared error'}
+const palette={fixed:'#426eca',selective:'#647b96',residual:'#7955b6',tap:'#008477',common:'#c16b28'}
+const causes={nominal:'Normal driving',benign_update:'Benign cadence change',sensor_drift:'Sensor drift',sensor_fault:'Sensor fault',lookalike_shift:'Fault-like shift',unrelated_actor:'Another vehicle',radio_outage:'Radio outage',can_shift:'CAN shift',v2x_shift:'V2X shift',dual_shift:'Dual shift'}
+const rankings={raw:'Raw score',timing:'Timing bonus',dynotears:'DYNOTEARS'}
+const groups=['holdout','transfer','dropout']
+const descriptions=['Standard motion and noise on new synthetic drives.','New motion patterns with more loss, delay and noise.','The shifted drives replayed with a further 20% chance of losing a whole radio window.']
+const topics={A:'Receiver',B:'Layer observations',C:'Fleet reports'}
+const titles=['How much does a sender reading help?','What reached the receiver?','Does DYNOTEARS improve review order?','Which evidence should a human inspect?','Can the signed records be recovered?']
+const tabs=Array.from(document.querySelectorAll('nav button')),buttons=Array.from(document.querySelectorAll('.toggle button'))
+let split=0,tab=0,policy='tap',batch='confirm',filter='all'
+const note=s=>'<p class="small note">'+s+'</p>'
+const heading=(title,s)=>'<h2>'+title+'</h2><p>'+s+'</p>'
+const table=(heads,rows,selected=-1)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===selected?'focus':'')+'">'+r.map(x=>'<td>'+esc(fmt(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const selector=(id,label,values,selected)=>'<label for="'+id+'">'+label+'</label><select id="'+id+'">'+Object.entries(values).map(([k,v])=>'<option value="'+esc(k)+'" '+(k===selected?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
+const meters=(rows,key)=>rows.map(r=>'<div class="meter"><span>'+names[r.policy]+'</span><div class="rail"><i style="width:'+pct(r[key])+';background:'+palette[r.policy]+'"></i></div><b>'+pct(r[key])+'</b></div>').join('')
+const cards=arr=>'<div class="choice">'+arr.map(([n,s])=>'<div><strong>'+fmt(n)+'</strong><span>'+s+'</span></div>').join('')+'</div>'
+const subset=(arr)=>arr.filter(x=>x.split===groups[split])
+function detection(){
+ const rows=subset(data.overall),[f,s,r,t,c]=rows,x=data.changes[groups[split]]
+ const test=x.residual_vs_selective
+ const change=(k,label)=>[label,pt(k.difference),pt(k.lo),pt(k.hi)]
+ return '<div class="grid"><article><div class="line"><h2>Detector comparison</h2><div class="tools">'+selector('measure','Metric',{recall:'Recall',precision:'Precision',f1:'F1 score',coverage:'Coverage',review_rate:'Review load',false_flag_rate:'False flag rate'},'recall')+'</div></div><div id="meters">'+meters(rows,'recall')+'</div><div id="meaning">'+note('Recall counts every unresolved positive as a miss. Each row uses the same '+fmt(f.positives)+' suspicious and '+fmt(f.negatives)+' benign windows.')+'</div></article>'+
+ '<article class="dark"><div class="eyebrow">The critical assumption</div><h2>Where the fault starts matters</h2><p>With an extra reading before transmission, the detector flagged <strong>'+fmt(t.tp)+'</strong> suspicious windows. When that reading shared the same error, it flagged <strong>'+fmt(c.tp)+'</strong>.</p><hr><p class="small">The simulated sender adds evidence. A receiver cannot recover that information from CAN and V2X alone.</p></article></div>'+
+ '<section>'+heading('Results across five seeds','The first three policies use existing inputs. The last two simulate an extra source measurement.')+
+ table(['Policy','True alerts','False flags','Missed','Unknown','Precision','Recall','F1','Review load'],rows.map(a=>[names[a.policy],a.tp,a.fp,a.missed,a.unknown,pct(a.precision),pct(a.recall),pct(a.f1),pct(a.review_rate)]),3)+
+ note('The sustained offset check caught '+(r.tp-s.tp)+' more positives than the selective rule, with '+Math.abs(r.fp-s.fp)+(r.fp>s.fp?' more':' fewer')+' false flags. Review load includes flagged and unresolved windows.'+(split===2?' The extra dropout masked '+x.masked+' windows, including '+x.masked_positive+' positives.':''))+'</section>'+
+ '<section><h2>Which scenarios are hardest?</h2><div class="tools">'+selector('method','Detector',names,policy)+'</div><div id="causes"></div></section>'+
+ '<section><details><summary>How the policies and intervals work</summary><p>Each layer has its own detector. The fixed rule uses a 0.5 cutoff. The selective rule learns a separate abstention interval on calibration drives. The sustained offset rule compares acceleration with changes in speed over the final three seconds.</p><p>The sender readout uses a second, noisy acceleration measurement. Sensor faults affect both readings. Communication changes occur downstream of the extra measurement. The shared-error control copies the changed signal to the monitor. Both monitored rules fall back to the sustained offset rule for a layer when its extra reading is unavailable. Usable paired readings from both extra sources were available for '+fmt(x.both_taps)+' of 3,000 windows.</p><p>The table below gives percentage-point changes for sustained offset versus selective, with 95% bootstrap intervals over whole drives within each seed.</p>'+
+ table(['Metric','Change','Lower','Upper'],[change(test.recall,'Recall'),change(test.false_flag_rate,'False flag rate'),change(test.review_rate,'Review load')])+
+ note('The bootstrap conditions on these simulators and fitted models. No interval establishes fleet performance. An ambiguous observation can support either a fault or a suspicious shift.')+'</details></section>'
+}
+function renderCauses(){
+ let rows=subset(data.by_cause).filter(x=>x.policy===policy)
+ $('causes').innerHTML=table(['Scenario','Label','Windows','Flagged','Cleared','Unknown'],rows.map(x=>[causes[x.cause],x.positives?'Suspicious':'Benign',x.n,x.tp+x.fp,x.cleared_positive+x.tn,x.unknown]))+
+ note('The simulator assigns labels. A flag cannot establish intent. Missing or unrelated V2X observations leave the pair unresolved.')
+}
+function receiver(){
+ const rows=subset(data.overall),f=rows[0],t=rows[3]
+ return '<section>'+heading('Simulated holds','Each rule requests a hold only for a suspicious verdict. The endpoint independently records the result.')+
+ cards([[t.positive_blocked,'suspicious notifications stopped'],[t.benign_blocked,'benign notifications stopped'],[t.positive_received,'suspicious notifications received']])+
+ note('These three counts use the extra sender readout. Compared with the fixed rule, it stopped '+(f.benign_blocked-t.benign_blocked)+' fewer benign notifications and '+(f.positive_blocked-t.positive_blocked)+' fewer suspicious ones.')+'</section>'+
+ ['positive','benign'].map((k,i)=>'<section><h2>'+(i?'Benign':'Suspicious')+' notifications</h2>'+table(['Policy','Requested holds','Confirmed stops','Received','Lost','Unknown','Late'],rows.map(x=>[names[x.policy],i?x.fp:x.tp,x[k+'_blocked'],x[k+'_received'],x[k+'_lost'],x[k+'_unknown'],x[k+'_late']]),3)+note('All '+fmt(i?f.negatives:f.positives)+' notifications are accounted for across the five observed outcomes. The requested hold count is separate. Loss and unknown outcomes receive no stopping credit.')+'</section>').join('')
+}
+function rankTable(rows){
+ return table(['Ranking rule','Review slots','Positives found','Precision','Changed selections'],Object.entries(rankings).map(([k,n])=>{
+ const r=rows.filter(y=>y.ranking===k),a=sum(r,'positives'),b=sum(r,'slots')
+ return [n,b,a,pct(a/b),sum(r,'replaced_vs_raw')]}))
+}
+function ranking(){
+ return '<div class="grid"><article>'+heading('Ten review slots per seed','All three rankings filled every slot with a labelled positive. DYNOTEARS changed four selections and found the same number of positives.')+rankTable(data.ranking)+'</article>'+
+ '<article class="dark"><div class="eyebrow">Research decision</div><h2>Keep ranking by raw score</h2><p>At a larger review budget the structure model found just one extra positive across 2,085 slots. Its effect changed direction between conditions.</p><hr><p class="small">Ranking has no authority to change a verdict or a receiver action.</p></article></div>'+
+ '<section>'+heading('Exploratory check at half the review queue','After the ten-slot comparison reached its ceiling, we checked the top half of every review queue, rounded down separately for each seed and split.')+
+ ['holdout','transfer'].map((k,i)=>'<h3>'+(i?'Shifted drives':'Held-out drives')+'</h3>'+rankTable(data.ranking_half.filter(x=>x.split===k))).join('')+
+ note('Changed selections count entries replaced relative to the raw score. This test reuses the original drives. It does not measure analyst time savings.')+'</section>'+
+ '<section>'+heading('What the model uses','DYNOTEARS estimates relationships between acceleration and speed changes in successive 400 ms intervals. Only training observations enter the fit. On the ten-slot study, 189 of 276 review candidates had enough aligned observations for structural scoring. All other candidates retained their original score.')+note('The bonus is capped at 0.04. Shared inputs can create associations. The graph alone cannot establish what caused a vehicle event. Method adapted from Pamfil et al., AISTATS 2020.')+'</section>'
+}
+function investigator(){
+ const trial=data[batch],r=trial.review
+ return '<section><div class="line"><h2>Read-only case review</h2><div class="tools">'+selector('batch','Batch',{confirm:'Separate check · 61',demo:'Development · 56'},batch)+'</div></div>'+
+ '<p>A local Qwen model proposes an evidence source and selects a question from approved wording. Deterministic rules enforce required checks. Verified fields supply every factual statement.</p>'+
+ cards([[r.cases.length,'review cases'],[(r.required_checks-r.overrides)+' / '+r.required_checks,'required lookups selected correctly'],[r.overrides,'model choices corrected']])+
+ note((batch==='demo'?'The first prompt needed '+trial.initial_overrides+' corrections. This view uses the revised prompt. ':'The prompt was frozen before this separate batch. ')+r.cited_fields+' lookup fields checked against the signed records. A matching lookup measures agreement with the rule, not detection accuracy.')+'</section>'+
+ '<section><div class="tools">'+selector('filter','Show',{all:'All cases',corrected:'Corrected choices',conflict:'Conflicting reports',unresolved:'Unresolved verdicts'},filter)+'<span id="pick"></span></div><div id="caseBody"></div></section>'
+}
+function pick(){
+ const list=data[batch].review.cases.map((c,i)=>[i,c]).filter(([i,c])=>filter==='all'||(filter==='corrected'&&c.overridden)||(filter==='conflict'&&c.summary.includes('Conflicting'))||(filter==='unresolved'&&c.summary.includes('verdict unknown')))
+ if(!list.length){$('pick').innerHTML='';$('caseBody').textContent='No cases in this filter.';return}
+ $('pick').innerHTML=selector('cases','Case ',Object.fromEntries(list.map(([i,c])=>[i,(i+1)+' · '+c.event_id.slice(0,10)+' · '+c.lookup])),String(list[0][0]))
+ $('cases').onchange=caseBody;caseBody()
+}
+function caseBody(){
+ const c=data[batch].review.cases[Number($('cases').value)]
+ const citations=cs=>table(['Field','Value'],cs.map(x=>[x.pointer,x.value===null?'Unavailable':x.value]))
+ $('caseBody').innerHTML='<h3>'+esc(c.event_id)+'</h3><p class="small">Proposed lookup · '+topics[c.proposed]+' &nbsp; / &nbsp; Verified lookup · '+esc(c.lookup)+(c.overridden?' &nbsp; <strong class="delta">Corrected by rule</strong>':'')+'</p>'+
+ '<div class="case"><div class="eyebrow">Analyst question</div><p>'+esc(c.question)+'</p></div><h3>Verified summary</h3><p>'+esc(c.summary)+'</p><div class="ref">'+citations(c.evidence)+'</div>'+
+ '<details class="ref note"><summary>View all '+c.citations.length+' citations</summary>'+table(['Reference','Signed field','Value'],c.citations.map((x,i)=>['['+(i+1)+']',x.pointer,x.value===null?'Unavailable':x.value]))+note('Index zero refers to the first event after the signed manifest. No model-generated text can overwrite that evidence.')+'</details>'
+}
+function evidence(){
+ const t=data.timing
+ return '<div class="grid"><article>'+heading('GhostTrace recovery','The second signing process committed record two. The test discarded its acknowledgement and restarted the process. The writer retried from one confirmed receipt.')+
+ table(['Batch','Events','Signed records matched','Distinct keys'],['demo','confirm'].map(k=>[data[k].seed,data[k].session.matching_events,data[k].session.matching_records,'Yes']))+
+ note('Each batch includes one file manifest and 80 events. The tests used separate keys and processes on the same computer.')+'</article>'+
+ '<article class="dark"><div class="eyebrow">Next physical test</div><h2>Run the witness on a second Mac</h2><p>Keep the public key and checkpoint separately. Interrupt the relay, resume it and compare every receipt with the original batch.</p><hr><p class="small">Matching signatures establish record consistency. They do not verify the physical truth of a sensor reading.</p></article></div>'+
+ '<section>'+heading('Clock alignment on a synthetic fixture','The importer aligned '+t.can_samples+' artificial CAN readings and '+t.v2x_samples+' V2X observations against independent clock markers.')+
+ cards([[t.matched_pairs,'unique matches'],[t.p95_skew_ms+' ms','95th percentile clock difference'],[t.combined_guard_ms+' ms','combined timing margin']])+
+ note('No ESP32 recording was available. The fit and pairing checks are ready for an isolated lab export. The checker cannot authenticate its origin.')+'</section>'+
+ '<section><details><summary>Inspect witness chain tips</summary>'+['demo','confirm'].map(k=>'<h3>Batch '+data[k].seed+'</h3>Original<code>'+esc(data[k].session.source_tip)+'</code>Second signer<code>'+esc(data[k].session.second_tip)+'</code>').join('')+note('This dashboard is a static export. Use the included verifier and a separately retained checkpoint to recheck the package.')+'</details></section>'
+}
+function render(){
+ $('title').textContent=titles[tab]
+ $('eyebrow').textContent=tab<3?'Paired benchmark   /   Seeds 56–60':'GhostTrace   /   Local evaluation'
+ $('description').textContent=tab<2?descriptions[split]:['','', 'Compare the same review budget with three ranking methods.','Every case links to signed evidence and a proposed follow-up question.','Check delayed acknowledgements, record consistency and clock alignment.'][tab]
+ $('caption').textContent=tab<2?'300 drives · 3,000 windows':tab===2?'Five runs · Same review budget':tab===3?'Local inference · Human review':'Two batches · One machine'
+ tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===tab));buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===split))
+ buttons[0].parentElement.style.display=tab<2?'flex':'none'
+ $('view').innerHTML=[detection,receiver,ranking,investigator,evidence][tab]()
+ if(tab===0){
+  $('measure').onchange=()=>{const k=$('measure').value
+   $('meters').innerHTML=meters(subset(data.overall),k)
+   $('meaning').innerHTML=note(({recall:'Share of suspicious windows flagged. Unknown positives count as misses.',precision:'Share of alerts labelled suspicious in the simulator. Check coverage before comparing high precision.',f1:'Harmonic mean of precision and recall. Unknown positives count as misses.',review_rate:'Flagged and unresolved windows both enter the review queue.',coverage:'Share of all windows receiving a definite verdict.',false_flag_rate:'Share of benign windows incorrectly flagged. Lower is better.'})[k])}
+  $('method').onchange=()=>{policy=$('method').value;renderCauses()};renderCauses()}
+ if(tab===3){$('batch').onchange=()=>{batch=$('batch').value;render()};$('filter').onchange=()=>{filter=$('filter').value;pick()};pick()}
+}
+tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render()});buttons.forEach((b,i)=>b.onclick=()=>{split=i;render()});render()
+</script></body></html>

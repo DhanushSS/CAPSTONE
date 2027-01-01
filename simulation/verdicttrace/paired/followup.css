@@ -1,0 +1,23 @@
+.heading{padding:27px 0 18px}.heading h1{font-size:clamp(27px,3vw,39px)}
+.nav{margin-bottom:20px}.meta{font-weight:500}.caps{font-size:12px;letter-spacing:.4px;font-weight:700;text-transform:uppercase}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools select{margin:0 0 6px}
+.tools label{font-size:14px;font-weight:600}.tools select{max-width:100%}
+.choice {display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:22px 0 6px}
+.choice div{padding:16px 20px;border-radius:9px;background:#f0f5f9}
+.choice strong{display:block;font-size:32px;color:#10304c;letter-spacing:-.8px}
+.choice span{font-size:13px;color:#50647a}
+.choice div:first-child{background:#e0f5ee}.choice div:first-child strong{color:#02665b}
+.meter{display:grid;grid-template-columns:155px 1fr 62px;gap:8px;align-items:center;font-size:14px;font-weight:620;margin:16px 0}
+.meter .rail,.meter i{height:13px;border-radius:3px}.meter .rail{background:#edf1f5}
+.meter b{text-align:right}.meter:last-child{margin-bottom:2px}
+select{font-size:14px}h3{margin-top:12px}h2+.tools{margin-top:17px}
+.dark h2{font-size:24px;margin-top:9px}.dark p{font-size:15px}
+h2+.note{padding-top:5px}.case{border-left:4px solid #147c77;margin:19px 0;padding:10px 18px;background:#eef8f4}
+.case p{color:#0a4946;margin-top:6px;font-size:17px}.dot{font-weight:650}
+.small{line-height:1.52}.delta{color:#ac4e12}.orig{font-family:ui-monospace,monospace}
+code{display:block;margin:6px 0}details+details{margin-top:16px}
+@media(max-width:760px){nav{gap:17px}.choice{grid-template-columns:1fr 1fr;gap:10px}
+.meter{grid-template-columns:122px 1fr 55px;font-size:13px}
+nav button{font-size:13px}.tools{gap:6px}.toggle{margin-bottom:2px}
+.line{align-items:flex-start}.choice strong{font-size:27px}.heading{padding:20px 0 10px}}
+@media(max-width:540px){nav{overflow-x:auto;gap:14px}nav button{font-size:12px;flex-shrink:0}.meter{grid-template-columns:116px 1fr 50px;gap:5px}.toggle button{font-size:13px;padding:7px}.choice{grid-template-columns:1fr}.choice div{padding:10px 16px}.choice strong{display:inline-block;margin-right:10px}}

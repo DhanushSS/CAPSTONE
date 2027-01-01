@@ -36,7 +36,11 @@ class Event:
     v2x: tuple
 
 
-def generate_drive(seed, split, number):
+def generate_drive(seed, split, number, *, observe_source=None):
+    """An optional simulator hook samples the physical source before transmission.
+
+    It uses separate random streams and must never affect the original observations.
+    """
     if split not in SIZES or type(number) is not int or number < 0:
         raise ValueError("invalid drive")
     drive = key("paired-v1", seed, split, number)
@@ -91,6 +95,11 @@ def generate_drive(seed, split, number):
                         round((rate + offset + noise.gauss(0, 0.19 * gain)) * 100),
                     )
                 )
+                if observe_source is not None:
+                    # Faults occur at the sensor and propagate to both interfaces.
+                    # Transport deviations occur after the optional readout.
+                    upstream = rate + (offset if cause in ("sensor_fault", "sensor_drift") else 0)
+                    observe_source(event, side, samples[-1], upstream, gain)
             streams.append(tuple(sorted(samples, key=lambda a: a.seen_ms)))
         label = {
             "event_id": event,
