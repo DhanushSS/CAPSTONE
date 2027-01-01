@@ -6,6 +6,8 @@ VerdictTrace checks whether a simulated warning reached its receiver, records wh
 
 [Open the lab](simulation_reference/lab.html) · [Final report](docs/VerdictTrace_Final_Report.pdf) · [Methods and file guide](docs/simulation-lab.md) · [Engineering checklist](docs/status.html) · [Verification record](docs/verification.md) · [Research index](docs/research/VerdictTrace_Evidence_Index.html)
 
+[Paired CAN and V2X lab](START_PAIRED_LAB.md) · Five-seed benchmark, simulated receiver, signed evidence and ranked case review.
+
 ## Start here
 
 Extract the entire ZIP. Open **simulation_reference/lab.html** with a browser. It runs offline with no installation. The first case shows a hold request at 1,040 ms followed by delivery at 1,071 ms. Try **Reveal simulation labels**, **Experiments** and the ten-case **Review exercise**. Earlier demonstration files lower on this page are historical.

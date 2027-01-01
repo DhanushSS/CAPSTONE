@@ -1,0 +1,16 @@
+seed,order,slots,positives,precision,candidates
+51,arrival,10,7,0.7,53
+51,raw,10,9,0.9,53
+51,timing,10,9,0.9,53
+52,arrival,10,7,0.7,57
+52,raw,10,10,1.0,57
+52,timing,10,10,1.0,57
+53,arrival,10,6,0.6,56
+53,raw,10,10,1.0,56
+53,timing,10,10,1.0,56
+54,arrival,10,5,0.5,53
+54,raw,10,10,1.0,53
+54,timing,10,10,1.0,53
+55,arrival,10,5,0.5,56
+55,raw,10,9,0.9,56
+55,timing,10,9,0.9,56
