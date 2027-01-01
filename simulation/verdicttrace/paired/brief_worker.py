@@ -4,6 +4,38 @@ import json
 import sys
 
 
+def issue_prompt(facts):
+    d, v, s = facts["delivery"], facts["verdict"], facts["missing_signal"]
+    f, c = facts["fleet"], facts["conflict"]
+    p = []
+    if f != "corroborated" and v != "unknown":
+        p.append("Fleet sources missing")
+    if c:
+        p.append("Fleet disagreement")
+    if v == "unknown" or s:
+        p.append("Signals incomplete")
+    if d != "received":
+        p.append("Receiver delivery " + d)
+    return (
+        """Select one inspection desk. Prioritize Receiver issues, then Signals, then Fleet.
+Issue: Signals incomplete
+Desk: Signals
+Issue: Fleet disagreement
+Desk: Fleet
+Issue: Receiver delivery lost
+Desk: Receiver
+Issue: Signals incomplete, Receiver delivery unknown
+Desk: Receiver
+Issue: Fleet sources missing
+Desk: Fleet
+Issue: Signals incomplete
+Desk: Signals
+Issue: """
+        + (", ".join(p) or "no known issue")
+        + "\nDesk:"
+    )
+
+
 def main():
     import mlx.core as mx
     from mlx_lm import load
@@ -44,6 +76,11 @@ def main():
 
     for line in sys.stdin:
         q = json.loads(line)
+        if q["kind"] == "issues":
+            labels = {" Receiver": "A", " Signals": "B", " Fleet": "C"}
+            reply = choose(issue_prompt(q["facts"]), list(labels), table=True)
+            print(json.dumps(labels[reply]), flush=True)
+            continue
         if q["kind"] == "route":
             fields = q["facts"]
             d, v, s = fields["delivery"], fields["verdict"], fields["missing_signal"]

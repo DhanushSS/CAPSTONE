@@ -1,5 +1,24 @@
 # VerdictTrace benchmarks
 
+## One-laptop validation
+
+[Interactive replay](reports/VerdictTrace_Single_Lab.html) · [Walkthrough](simulation/START_SINGLE_LAB.md) · [Frozen protocol](simulation/verdicttrace/paired/SINGLE_PROTOCOL.md) · [Results by cause](simulation/verdicttrace/paired/results/single/by_cause.csv) · [All scores](simulation/verdicttrace/paired/results/single/overall.csv) · [Rare-event projections](simulation/verdicttrace/paired/results/single/prevalence.csv)
+
+Seeds 71–75 cover 6,000 underlying evaluation windows. Each of the eight conditions reuses 3,000 of them. The first two columns below are the existing policies evaluated on these same fresh drives. The last two columns show the cost of adding the copy check.
+
+| Condition | Receiver F1 | Sender F1 | With check F1 | Extra detections | Extra false flags |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Separate reading | 87.41% | 95.16% | 95.16% | 0 | 0 |
+| Copied reading | 87.41% | 24.05% | 86.06% | 906 | 211 |
+| Half copy | 87.41% | 85.65% | 85.94% | 117 | 148 |
+| Changed driving | 82.89% | 92.89% | 92.31% | 0 | 15 |
+| Copy and changed driving | 82.89% | 19.56% | 82.94% | 940 | 295 |
+| Extra radio loss | 73.98% | 81.78% | 81.20% | 0 | 15 |
+| Smooth onset | 83.14% | 93.03% | 92.40% | 0 | 16 |
+| Shared bias with independent noise | 87.41% | 23.95% | 25.22% | 10 | 0 |
+
+In the separate-reading test, 199 of 235 unresolved sensor faults gained an inspection lead. They remain unresolved. In the shared-bias test, 447 of 655 sensor leads involved suspicious changes. An upstream measurement only helps under assumptions about where errors arise. Keep ambiguous cases open for human review.
+
 ## Paired CAN and V2X study
 
 [Study design and limits](simulation/START_FOLLOWUP.md) · [Overall scores](simulation/verdicttrace/paired/results/followup/overall.csv) · [By cause](simulation/verdicttrace/paired/results/followup/by_cause.csv) · [By seed](simulation/verdicttrace/paired/results/followup/by_seed.csv) · [Replay kit](reports/VerdictTrace_Evidence_Lab.zip)

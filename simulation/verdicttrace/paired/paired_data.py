@@ -36,10 +36,11 @@ class Event:
     v2x: tuple
 
 
-def generate_drive(seed, split, number, *, observe_source=None):
+def generate_drive(seed, split, number, *, observe_source=None, smooth=False, shared_bias=False):
     """An optional simulator hook samples the physical source before transmission.
 
     It uses separate random streams and must never affect the original observations.
+    Smooth onset and pre-readout bias are opt-in simulator controls only.
     """
     if split not in SIZES or type(number) is not int or number < 0:
         raise ValueError("invalid drive")
@@ -76,6 +77,8 @@ def generate_drive(seed, split, number, *, observe_source=None):
                 # Motion is shared. Labels describe the observation process, never a feature.
                 rate = (speed[tick] - speed[tick - step]) * 10 / step
                 progress = min(1.0, max(0.0, (t - onset) / 19))
+                if smooth:
+                    progress = progress**2 * (3 - 2 * progress)
                 offset = 0.0
                 if cause in ("sensor_fault", "lookalike_shift") and not radio:
                     offset = 0.59 * magnitude * progress
@@ -98,7 +101,9 @@ def generate_drive(seed, split, number, *, observe_source=None):
                 if observe_source is not None:
                     # Faults occur at the sensor and propagate to both interfaces.
                     # Transport deviations occur after the optional readout.
-                    upstream = rate + (offset if cause in ("sensor_fault", "sensor_drift") else 0)
+                    upstream = rate + (
+                        offset if shared_bias or cause in ("sensor_fault", "sensor_drift") else 0
+                    )
                     observe_source(event, side, samples[-1], upstream, gain)
             streams.append(tuple(sorted(samples, key=lambda a: a.seen_ms)))
         label = {

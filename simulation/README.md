@@ -1,5 +1,11 @@
 # VerdictTrace · Simulation lab
 
+## One-laptop validation
+
+Open the [standalone dashboard](../reports/VerdictTrace_Single_Lab.html) locally or use the [replay kit](../reports/VerdictTrace_Single_Lab.zip) to verify the signed sample. The [walkthrough and results](START_SINGLE_LAB.md) explain the eight conditions, failure cases, AI routing limits and commands to rebuild the study. The default run needs no model or automotive hardware.
+
+## Earlier studies
+
 **29 December 2026 · Local software build after 6.1.1**
 
 VerdictTrace checks whether a simulated warning reached its receiver, records what happened and lets an investigator trace each answer to the evidence. It also tests when a model should leave the cause unresolved. The software never connects to a vehicle.

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>VerdictTrace · Evidence lab</title>
+<style>@@STYLE@@</style></head>
+<body>
+<header><div class="mast wrap">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 43 38" width="41" height="36"><path d="M3 4L19 33L38 4" stroke="#69ead4" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M1 18H12L18 9L24 24L30 15H42" stroke="white" stroke-width="2.8" fill="none" stroke-linejoin="round"/></svg>Verdict<span>Trace</span></div>
+<nav aria-label="Lab pages"><button data-page="study">Benchmarks</button><button data-page="case">Case explorer</button><button data-page="ai">AI review</button></nav>
+<div class="live"><i></i>Offline replay</div></div></header>
+<main class="wrap">
+<section id="study" aria-label="Benchmarks">
+<div class="overline">CAN + V2X &nbsp; / &nbsp; Single-laptop study</div>
+<div class="spread headline"><h1>Detection under shared errors</h1>
+<label>Test condition<select id="group"></select></label></div>
+<p id="conditionText" class="intro"></p>
+<div class="grid">
+<article class="panel">
+  <div class="spread"><h2>Policy comparison</h2><select id="metric" aria-label="Comparison metric">
+    <option value="f1">F1 score</option><option value="recall">Recall</option><option value="precision">Precision</option>
+    <option value="coverage">Coverage</option><option value="false_flag_rate">False flag rate</option><option value="review_rate">Review rate</option></select></div>
+  <div id="bars"></div><div id="metricNote" class="sub"></div>
+</article>
+<article class="feature panel" id="finding"></article>
+</div>
+<div class="panel section">
+<div class="spread"><div><h2>What reached the receiver?</h2><div class="sub">3,000 simulated windows per condition · 1,200 suspicious and 1,800 benign</div></div>
+<button id="export" class="lite">Download CSV ↓</button></div>
+<div class="scroll" id="table"></div>
+<p class="sub">A false flag is a benign window marked suspicious. False holds count benign notifications the simulated receiver confirmed were withheld under a hypothetical policy. Unknown and lost deliveries earn no credit.</p></div>
+<div class="grid section">
+<article class="panel"><div class="spread"><h2>What if events are rare?</h2><select id="rate" aria-label="Assumed suspicious rate"><option value="0.01">1% suspicious</option><option value="0.001">0.1% suspicious</option></select></div>
+<p class="sub">Projection per 10,000 windows, assuming the same within-class mix. Actual road prevalence is unknown.</p>
+<div class="scroll" id="rare"></div></article>
+<article class="panel"><h2>Sensor checks</h2><div id="leads"></div></article>
+</div>
+<details class="panel section"><summary>Study design and limitations</summary>
+<p>Five runs used seeds 71–75. Each trained on 80 drives, calibrated on 40, and evaluated on 60 ordinary and 60 shifted drives. Each drive contains ten six-second windows. The eight conditions reuse 6,000 underlying windows. Suspicious patterns do not establish intent.</p>
+<p>The fixed receiver uses the higher local layer score. The sender comparison uses an additional simulated measurement before a communication discrepancy. The guard checks whether rapid fluctuations in the two readings move together. If their second differences correlate at 0.60 or higher over at least eight triples and the layer score exceeds 0.5, it raises a review flag. Missing CAN or V2X data leaves the decision open.</p>
+<p>These scenarios use a synthetic codec. No physical message is sent or withheld. An independent measurement cannot be inferred from the absence of correlated noise. A common bias can mimic a sensor fault on both channels.</p>
+</details>
+</section>
+<section id="case" aria-label="Case explorer" hidden>
+<div class="overline">GhostTrace &nbsp; / &nbsp; Witnessed sample</div>
+<div class="spread headline"><h1>Case explorer</h1><div class="pager"><button id="back" aria-label="Previous case">←</button><span id="position"></span><button id="next" aria-label="Next case">→</button></div></div>
+<p class="intro">Inspect one six-second window from 500 signed cases. Reveal the simulator label after reviewing the evidence.</p>
+<div class="filters">
+<label>Condition<select id="scene"></select></label>
+<label>Show<select id="filter"><option value="any">All cases</option><option value="changed">Added alerts</option><option value="lead">Sensor checks</option><option value="unknown">Unresolved</option><option value="dispute">Fleet conflicts</option><option value="corrected">AI overrides</option></select></label>
+<label>Event<select id="event"></select></label>
+</div>
+<div id="caseBody"></div>
+</section>
+<section id="ai" aria-label="AI review" hidden>
+<div class="overline">Analyst assistance &nbsp; / &nbsp; Read-only</div>
+<h1>Which evidence should we check?</h1>
+<div id="aiBody"></div></section>
+<footer>VerdictTrace &nbsp; / &nbsp; PES University · Batch 51 <span>Simulated data · Static snapshot · No vehicle connection</span></footer>
+</main>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

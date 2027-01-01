@@ -2,11 +2,21 @@
 
 PES University · CSE · Batch 51 · Guide **Prof. Saravanaraj S**
 
-**Software simulation · 1 January 2027**
+**Software simulation · Single-laptop validation**
 
 When a vehicle reports sudden braking or a turn, should a receiver see that warning? VerdictTrace compares the warning with a local motion track, records the gate’s decision and checks what reached the simulated receiver. A separate group of observers can corroborate the event. GhostTrace preserves the evidence for later review.
 
 Everything runs on one computer. There is no hardware, live vehicle connection or road test. The [Phase 1 proposal](docs/proposal.md) describes the original research goals. This page describes the working prototype.
+
+## Start with the one-laptop study
+
+[Offline dashboard](reports/VerdictTrace_Single_Lab.html) · [Replay kit](reports/VerdictTrace_Single_Lab.zip) · [Walkthrough and results](simulation/START_SINGLE_LAB.md) · [All conditions](simulation/verdicttrace/paired/results/single/overall.csv) · [Public checkpoint](reports/VerdictTrace_Single_Checkpoint.json) · [Checksums](reports/VerdictTrace_Single_SHA256SUMS)
+
+Download the HTML and open it locally, or extract the kit and open `experiment/index.html`. One laptop runs the full demonstration, including simulated fleet reports, two local GhostTrace witnesses, a receiver and the review dashboard. The recorded AI suggestions work offline. The default rebuild runs without a language model. No ESP32, Raspberry Pi or physical CAN bus is required.
+
+**Can a second measurement be trusted?** We compared three policies on eight conditions with five fresh seeds. In the copied-reading test, a correlation check raised the sender rule's F1 from **24.05% to 86.06%**. False flags rose from 7 to 218. The receiver alone scored **87.41%**. When the two readings shared a bias with different noise, the check scored **25.22%**. Keep the receiver-only rule as the reference and treat the new check as experimental.
+
+The [AI routing comparison](simulation/START_SINGLE_LAB.md#evidence-and-ai-investigation) covers 344 reviewed cases. The revised prompt matched the required lookup on 278 of 292 checks. Both prompts matched eight of twelve distinct input patterns. The mandatory evidence rules stay in place.
 
 ## Paired CAN and V2X evidence lab
 

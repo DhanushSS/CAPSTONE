@@ -1,6 +1,12 @@
 # Feasibility and roadmap
 
-## Available resources
+## Current software scope
+
+One laptop runs the [validation study](../simulation/START_SINGLE_LAB.md), including the simulated vehicles, CAN and V2X inputs, the receiver, two local signing processes and the dashboard. The signed replay includes the recorded AI questions. A new run can use deterministic evidence checks without installing a model. Local inference was tested on Apple Silicon.
+
+The current study needs no hardware purchase. The two local witnesses allow restart and consistency tests on one host. Testing separate-machine custody, a physical CAN gateway or Raspberry Pi performance would require additional equipment. Those claims remain outside the software study. The Phase 1 plan below preserves the original proposal for comparison.
+
+## Phase 1 resource plan
 
 The team has four M4 MacBook Air machines. A Pi 4-class node and a controlled CAN bench are planned. Fleet clients and V2X traffic will initially be simulated. The dashboard and AI orchestration can run on a Mac separately from the Pi.
 
