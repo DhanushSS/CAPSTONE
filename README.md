@@ -8,6 +8,27 @@ When a vehicle reports sudden braking or a turn, should a receiver see that warn
 
 Everything runs on one computer. There is no hardware, live vehicle connection or road test. The [Phase 1 proposal](docs/proposal.md) describes the original research goals. This page describes the working prototype.
 
+## Paired CAN and V2X evidence lab
+
+[Download the evidence lab](https://github.com/DhanushSS/CAPSTONE/raw/refs/heads/main/reports/VerdictTrace_Evidence_Lab.zip) · [Offline dashboard](reports/VerdictTrace_Evidence_Lab.html) · [Methods and results](simulation/START_FOLLOWUP.md) · [Benchmark comparison](BENCHMARKS.md#paired-can-and-v2x-study) · [Source code](simulation/verdicttrace/paired)
+
+Can an extra measurement from the sending vehicle help distinguish a suspicious warning from a normal change? Across **3,000 held-out simulated windows**, the fixed receiver rule raised 267 false flags and detected 1,139 suspicious windows. With a separate sender measurement, false flags fell to **10**, while detections fell to **1,109**. F1 rose from **87.41% to 95.64%**. When both measurements shared the same error, F1 fell to **24.11%**. The next bench test will check whether the two measurements can be kept independent.
+
+To explore the results, extract the ZIP and open `index.html` locally. The dashboard includes the review queue, GhostTrace evidence and read-only AI suggestions. It works offline without model weights or an API key. The two witnesses ran on one computer. Physical capture and separate-machine custody remain untested.
+
+For a full replay, run these commands from the extracted evidence lab folder.
+
+```sh
+cd simulation
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-followup.txt
+.venv/bin/python -B next_lab.py verify .. --checkpoint ../release.checkpoint.json --replay
+```
+
+The verifier regenerates the simulated results and checks the recorded AI suggestions against the evidence. It does not rerun the language model. The [public checkpoint](reports/VerdictTrace_Evidence_Checkpoint.json) and [file checksums](reports/VerdictTrace_Lab_SHA256SUMS) let you check the published copies. For independent verification, retain a trusted checkpoint separately when the evidence is recorded.
+
+The [first paired study](simulation/START_PAIRED_LAB.md) and its [replay kit](reports/VerdictTrace_Paired_Lab.zip) cover seeds 51–55. The follow-up uses fresh seeds 56–60.
+
 ## V2X receiver lab
 
 [Download the receiver kit](reports/VerdictTrace_Receiver_Kit.zip) · [Interactive results](studies/upgrade_lab/receiver/VerdictTrace_Receiver_Lab.html) · [Source and setup](studies/upgrade_lab/receiver/README.md) · [Benchmark tables](BENCHMARKS.md) · [Evidence checkpoint](studies/upgrade_lab/receiver/results/checkpoint.json)

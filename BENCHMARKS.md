@@ -1,5 +1,31 @@
 # VerdictTrace benchmarks
 
+## Paired CAN and V2X study
+
+[Study design and limits](simulation/START_FOLLOWUP.md) · [Overall scores](simulation/verdicttrace/paired/results/followup/overall.csv) · [By cause](simulation/verdicttrace/paired/results/followup/by_cause.csv) · [By seed](simulation/verdicttrace/paired/results/followup/by_seed.csv) · [Replay kit](reports/VerdictTrace_Evidence_Lab.zip)
+
+We compared five rules or measurement conditions on the same synthetic drives across seeds 56–60. Each evaluation split contains 1,200 suspicious and 1,800 benign windows. The shifted split changes the driving conditions. The radio dropout test in the CSV reuses the shifted drives. False flags count benign windows marked suspicious. The [receiver analysis](simulation/START_FOLLOWUP.md#results-on-fresh-drives) separately measures which messages a simulated hold would stop.
+
+| Condition | Held-out F1 | Held-out false flags | Shifted F1 | Shifted false flags |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed receiver threshold | 87.41% | 267 | 82.14% | 417 |
+| Selective threshold | 77.15% | 34 | 75.02% | 106 |
+| Sustained offset | 78.28% | 44 | 77.02% | 95 |
+| Extra sender measurement | 95.64% | 10 | 92.01% | 77 |
+| Shared measurement error | 24.11% | 4 | 19.32% | 16 |
+
+**Measurement dependency.** The sender measurement observes the signal before a discrepancy occurs. When both channels shared the error, held-out recall fell to 13.75%. A receiver with no sender measurement should use the fixed rule as its baseline.
+
+**Case review.** At [ten review slots per seed](simulation/verdicttrace/paired/results/followup/ranking.csv), all three ranking methods selected 50 suspicious windows in 50 slots. At [half the queue](simulation/verdicttrace/paired/results/followup/ranking_half.csv), DYNOTEARS found one extra positive across 2,085 slots. This exploratory difference was inconsistent between splits.
+
+**GhostTrace.** Two local signers matched all 81 records in each of two batches after a simulated interruption. The read-only AI reviewer proposed the required lookup in 38 of 49 cases that needed a check in a separate run. The guard corrected 11 choices involving fleet evidence. Human review remains necessary.
+
+### First paired study
+
+[Methods](simulation/START_PAIRED_LAB.md) · [Detection scores](simulation/verdicttrace/paired/results/five_seeds.csv) · [Queue scores](simulation/verdicttrace/paired/results/five_seeds_queue.csv) · [Dashboard](reports/VerdictTrace_Paired_Lab.html) · [Public checkpoint](reports/VerdictTrace_Paired_Checkpoint.json) · [Replay kit](reports/VerdictTrace_Paired_Lab.zip)
+
+Across seeds 51–55, score ranking surfaced 48 suspicious windows in 50 review slots. File order surfaced 30. The timing adjustment added no further positives. The dashboard shows the signed seed 51 sample.
+
 ## V2X receiver study · 1 January 2027
 
 [Interactive results](studies/upgrade_lab/receiver/VerdictTrace_Receiver_Lab.html) · [Study protocol](studies/upgrade_lab/receiver/PLAN.md) · [All scores](studies/upgrade_lab/receiver/results/scores.csv) · [Receiver deliveries](studies/upgrade_lab/receiver/results/delivery.csv) · [Review cases](studies/upgrade_lab/receiver/results/queue.csv)
