@@ -1,5 +1,11 @@
 # VerdictTrace · Simulation lab
 
+## Five detection targets
+
+[Interactive scorecard](../reports/VerdictTrace_Targets.html) · [Reproduce the study](START_TARGETS.md) · [Target results](verdicttrace/paired/results/targets/targets.csv)
+
+A retained sample taken before processing let the paired detector pass all five simulation targets in two new runs. The same-input rule missed the copied-reading F1 target. The report includes higher loss and late capture controls.
+
 ## One-laptop validation
 
 Open the [standalone dashboard](../reports/VerdictTrace_Single_Lab.html) locally or use the [replay kit](../reports/VerdictTrace_Single_Lab.zip) to verify the signed sample. The [walkthrough and results](START_SINGLE_LAB.md) explain the eight conditions, failure cases, AI routing limits and commands to rebuild the study. The default run needs no model or automotive hardware.

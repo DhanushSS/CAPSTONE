@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerdictTrace · Five detection targets</title>
+<style>
+:root{--ink:#181b21;--sub:#515b69;--blue:#224beb;--bg:#f5f7fc;--line:#d9dfe8;--good:#096953;--bad:#a64019;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:0 34px 50px;margin:auto}
+header,footer,.head,.control,.row,.pair,.slide{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding:25px 0 18px;border-bottom:1px solid var(--ink)}
+.logo{font-size:21px;letter-spacing:-1px;font-weight:750;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+.meta,.label,thead th,.tiny{font:600 11.5px/1.45 ui-monospace,Menlo,monospace;color:var(--sub);letter-spacing:.05em;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(38px,5.3vw,64px)/1.07 var(--serif);letter-spacing:-.046em}
+h1{margin:35px 0 14px}
+h2{font-size:clamp(29px,3.4vw,40px);margin:0 0 13px}
+p{color:var(--sub);max-width:81ch;text-wrap:pretty}
+.intro{font-size:18px;line-height:1.55;max-width:83ch}
+strong{color:var(--ink)}
+.control{margin:28px 0 10px;justify-content:start;gap:25px;flex-wrap:wrap}
+select,button{font:inherit;color:var(--ink);cursor:pointer}
+select{padding:9px 28px 9px 12px;background:white;border:1px solid #adb9c8;border-radius:5px;max-width:100%}
+button{color:var(--blue);background:transparent;padding:5px 0;border:0;border-bottom:1px solid var(--blue);align-self:flex-end}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8db4ff;outline-offset:3px}
+.control label{display:grid;gap:5px;max-width:100%}
+#desc{font-size:15px;min-height:2.7em;margin-top:15px}
+section{padding-top:32px;margin-top:34px;border-top:1px solid var(--ink)}
+.score{font-family:var(--serif);letter-spacing:-.055em;font-size:45px;color:var(--blue);line-height:1;white-space:nowrap}
+.head{padding:0 0 12px}
+.head h2{margin:0}
+.pass{color:var(--good);font-weight:650}
+.miss{color:var(--bad);font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:14px 6px;vertical-align:middle}
+thead th{color:var(--sub);font-size:11px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tbody th{font-weight:550}
+.scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.note{font-size:14px;line-height:1.55;margin-top:12px;max-width:100%}
+.blue{color:var(--blue);font-weight:650}
+.chartcol{width:27%;min-width:120px}
+.track{height:8px;background:#e8ebf2;position:relative;border-radius:2px;margin:0 12px}
+.fill{height:100%;background:var(--blue);border-radius:2px;transform-origin:left;animation:grow .38s cubic-bezier(.2,.8,.4,1.04)}
+.pin{position:absolute;top:-4px;width:2px;bottom:-4px;background:var(--ink)}
+@keyframes grow{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+.legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:10px 0 12px;font-size:14px;color:var(--sub)}
+.legend b{display:inline-block;background:var(--blue);height:8px;width:22px;margin-right:6px}
+.legend i{display:inline-block;background:var(--ink);height:12px;width:2px;margin-right:8px}
+.pair{align-items:start;gap:5%;margin-top:22px}
+.pair>div{flex:1}
+.pair h3{font-size:17px;margin:0 0 6px;letter-spacing:-.02em}
+.pair p{font-size:15px}
+.box{background:var(--bg);padding:24px 26px;margin:20px 0}
+.slide{gap:25px}
+input{flex:1;width:100%;accent-color:var(--blue);cursor:pointer}
+output{font-size:26px;color:var(--blue);font-weight:570;min-width:72px;text-align:right}
+#projection{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:17px 0 6px}
+#projection span{font-size:14px;color:var(--sub);display:block}
+#projection b{font-size:25px;letter-spacing:-.035em}
+#projection em{font:600 11px/1.6 ui-monospace,monospace;margin-left:8px}
+footer{margin-top:40px;border-top:1px solid var(--ink);padding-top:20px;flex-wrap:wrap}
+@media(max-width:750px){
+main{padding:0 18px 35px}.intro{font-size:16px}.meta{font-size:10px;max-width:145px;text-align:right}
+.control{gap:14px}.control label{width:100%}.pair{display:grid;gap:18px}
+.head{align-items:baseline}.score{font-size:33px}.box{padding:15px}
+#projection{grid-template-columns:1fr 1fr}#projection b{font-size:21px}
+.slide{gap:10px;flex-wrap:wrap}.slide label{width:100%}
+section{margin-top:24px;padding-top:25px}th,td{padding:11px 8px}
+#scenarios,#scenarios tbody{display:block;width:100%}
+#scenarios thead{display:none}
+#scenarios tr{display:grid;grid-template-columns:auto auto auto auto auto;justify-content:space-between;gap:8px 5px;padding:14px 0;border-bottom:1px solid var(--line);text-align:left}
+#scenarios tr>*{padding:0;border:0;font-size:13px}
+#scenarios th{grid-column:1/5;font-size:15px}
+#scenarios td:nth-child(2){grid-row:2;grid-column:1/-1}
+#scenarios td:nth-child(3){grid-row:1;grid-column:5;text-align:right;font-size:15px}
+#scenarios td:nth-child(n+4)::before{display:block;font-size:11px;color:var(--sub)}
+#scenarios td:nth-child(4)::before{content:"Misses"}
+#scenarios td:nth-child(5)::before{content:"False flags"}
+#scenarios td:nth-child(6)::before{content:"Open"}
+#scenarios td:nth-child(7)::before{content:"Review"}
+#scenarios td:nth-child(8)::before{content:"False holds"}
+#scenarios .track{margin:5px 1px}
+#goals thead{display:none}
+#goals tbody{display:block}
+#goals tr{display:grid;grid-template-columns:1fr 1fr auto;gap:4px 6px;border-bottom:1px solid var(--line);padding:13px 0;text-align:left}
+#goals tr>*{padding:0;border:0}
+#goals th{grid-column:1/3;font-size:16px}
+#goals td:nth-child(2){grid-row:2;grid-column:1;font-size:13px;color:var(--sub)}
+#goals td:nth-child(2)::before{content:"Target "}
+#goals td:nth-child(3){grid-row:2;grid-column:2/4;font-size:13px;color:var(--sub);text-align:right}
+#goals td:nth-child(3)::before{content:"Prior "}
+#goals td:nth-child(4){grid-row:1;grid-column:3;text-align:right;font-size:17px}
+#goals td:nth-child(5){grid-column:1/3;font-size:13px}
+#goals td:nth-child(5)::before{content:"95% interval  "}
+#goals td:nth-child(6){grid-column:3;text-align:right;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{main{padding:0}header{padding:10px 0}body{font-size:12px}.intro{font-size:14px}h1{font-size:36px;margin-top:15px}h2{font-size:24px}.scroll{overflow:visible}table,thead th{font-size:10px}.note,.pair p{font-size:12px}button{display:none}.control{margin:15px 0}section{break-inside:avoid;margin-top:15px;padding-top:15px}th,td{padding:7px 4px}.fill,.pin,.track{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h7l7 15L23 4h7L16 31z" fill="#234bf2"/><path d="M12 4h8l-4 9z" fill="#ed542b"/></svg> VerdictTrace</div>
+<div class="meta">PES University &nbsp; / &nbsp; Batch 51 &nbsp; / &nbsp; Simulation</div>
+</header>
+<h1>Five detection targets</h1>
+<p class="intro">The paired detector met all five targets in both new runs when it could compare messages with an earlier record of the noisy sensor sample. <strong>The timing of that record matters.</strong> If the same error reaches it first, much of the gain disappears.</p>
+<div class="control">
+<label><span class="label">Evaluation group</span><select id="cohort">
+<option value="fresh">First run · 801–805</option><option value="replication">Repeat run · 811–815</option><option value="historical">Prior seeds · 71–75</option></select></label>
+<label><span class="label">Detection rule</span><select id="policy">
+<optgroup label="Original measurements"><option value="guard">Prior copy check</option>
+<option value="fixed">Receiver only</option><option value="sender">Sender comparison</option>
+<option value="motion">Motion check</option><option value="motion_local">Motion with local alerts</option></optgroup>
+<optgroup label="Additional record"><option value="journal" selected>Early record · paired</option>
+<option value="journal_local">Early record with local alerts</option>
+<option value="lossy">Early record with higher loss</option>
+<option value="mixed">Random early or late record</option><option value="late">Late record · control</option></optgroup>
+</select></label>
+</div>
+<p id="desc"></p>
+<noscript>Open targets.csv in the replay package to read all scores without JavaScript.</noscript>
+<section style="margin-top:10px">
+<div class="head"><h2>Target results</h2><div class="score" id="score" aria-live="polite"></div></div>
+<table id="goals"><thead><tr><th>Measure</th><th>Target</th><th>Prior rule</th><th>Selected</th><th>95% interval</th><th>Result</th></tr></thead><tbody></tbody></table>
+<p class="note" id="ci"></p>
+<p class="note">Each condition contains 1,200 suspicious and 1,800 benign windows. Every unresolved positive counts as a miss. The prior rule checks for copied readings on the same windows.</p>
+</section>
+<section>
+<h2>Where the errors occurred</h2>
+<p>All eight scenarios use the same decision rule. The bars show F1 on a scale from 0 to 100%.</p>
+<div class="legend"><span><b></b>Selected rule</span><span><i></i>Prior rule</span></div>
+<div class="scroll" tabindex="0" aria-label="Comparison of eight scenarios, scroll for all columns">
+<table id="scenarios"><thead><tr><th>Scenario</th><th class="chartcol">F1 comparison</th><th>F1</th><th>Misses</th><th>False flags</th><th>Unresolved</th><th>Review</th><th>False holds*</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="note">Review includes both alerts and unresolved cases. Open cases are unresolved. *False holds count benign notifications that the simulated receiver would have withheld under a hypothetical rule. The detector only flags events for review.</p>
+<div class="pair">
+<div><h3>Copied readings</h3><p id="ambiguity"></p></div>
+<div><h3>If suspicious events were rare</h3><p id="prevalence"></p></div>
+</div>
+</section>
+<section>
+<h2>When does the record help?</h2>
+<p>An early record preserves the original noisy measurement, including faults. A late record can repeat a change introduced during processing. Vary the assumed share captured early to see how F1 would change for the paired detector.</p>
+<div class="box">
+<div class="slide"><label for="early">Share recorded early</label><input id="early" type="range" min="0" max="100" step="1" value="100"><output id="value" for="early"></output></div>
+<div id="projection"></div>
+<p class="note" id="limit"></p>
+</div>
+<p class="note">This projection mixes true and false positive counts from the early and late runs, then recomputes F1. It assumes timing is independent of the event type. The random early or late option above shows a simulated run with a 50% chance of early capture per event.</p>
+</section>
+<section>
+<h2>How to read the study</h2>
+<div class="pair"><div><h3>6,000 distinct windows per group</h3><p>Each seed uses 80 training, 40 calibration and 120 evaluation drives. The same windows reappear under different conditions. Each interval uses 2,000 resamples of whole drives within seeds.</p></div>
+<div><h3>What the scores establish</h3><p>Scores measure detection of simulated changes. They do not establish intent, authenticate the stored source or demonstrate performance on the road. The original-input comparison is the motion check.</p></div></div>
+</section>
+<footer><div class="tiny">VerdictTrace &nbsp; / &nbsp; Paired CAN and V2X study</div><button id="download">Save all benchmark rows as CSV</button></footer>
+</main>
+<script type="application/json" id="results">__RESULTS__</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const data=JSON.parse($('#results').textContent);
+const names={ordinary:'Separate readings',copy:'Copied readings',bias:'Shared bias',dropout:'Extra radio loss',blend:'Half copy',shifted:'Changed driving',shifted_copy:'Copy + changed driving',smooth:'Gradual onset'};
+const explain={
+guard:'The prior detector compares the receiver and sender, then checks for suspiciously similar fluctuations. Both layers must qualify.',
+fixed:'The receiver checks motion consistency alone. Both layers must qualify.',
+sender:'The sender comparison looks for a sustained discrepancy, with a motion check when the sender is unavailable.',
+motion:'This rule uses only the original inputs. It compares reported acceleration with speed changes and weighs large discrepancies even when the sender agrees.',
+motion_local:'The motion rule may flag a discrepancy on one eligible layer. An incomplete pair can never receive a benign verdict.',
+journal:'Both CAN and V2X must qualify. The detector checks the earlier sample where available and uses motion evidence for each missing record.',
+journal_local:'A single eligible layer can raise a review alert when its partner is missing. This relaxes the paired requirement. An incomplete pair remains ineligible for clearance.',
+lossy:'The earlier record goes missing for 40% of events per layer. A further 25% of individual samples are unavailable. Both layers must qualify.',
+mixed:'The simulation selects an early or late capture with equal probability for each event. The detector cannot see which placement it received.',
+late:'The record comes from the message after processing. It may already share the discrepancy. Selection, delay and extra noise match the early record.'
+};
+const pct=x=>(100*Number(x)).toFixed(2)+'%';
+const count=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const stats=(k,p=$('#policy').value)=>data.overall.find(r=>r.cohort===$('#cohort').value && r.condition===k && r.policy===p);
+const cases=Object.keys(names).slice(0,4);
+function projection(){
+ const f=Number($('#early').value)/100;
+ $('#value').textContent=Math.round(100*f)+'%';
+ const cutoffs=[.95,.90,.80,.85];
+ let critical=0;
+ $('#projection').innerHTML=cases.map((key,i)=>{
+   const a=stats(key,'journal'), b=stats(key,'late'), th=cutoffs[i];
+   const tp=f*a.tp+(1-f)*b.tp, fp=f*a.fp+(1-f)*b.fp;
+   const result=2*tp/(1200+tp+fp);
+   const threshold=(th*(1200+Number(b.fp))-(2-th)*b.tp)/((2-th)*(a.tp-b.tp)-th*(a.fp-b.fp));
+   critical=Math.max(critical,threshold);
+   return `<div><span>${names[key]}</span><b>${pct(result)}</b><em class="${result>=th?'pass':'miss'}">${result>=th?'PASS':'MISS'}</em></div>`;
+ }).join('');
+ $('#limit').textContent=`In this projection, all five targets hold from about ${(critical*100).toFixed(1)}% early capture. The extra radio loss scenario sets the tightest limit. The number of false flags on copies is unchanged because benign records are the same at both points.`;
+}
+function render(){
+ const cohort=$('#cohort').value, rule=$('#policy').value;
+ const match=r=>r.cohort===cohort && r.policy===rule;
+ const goals=data.targets.filter(match).sort((a,b)=>
+   (a.metric==='fp'?5:cases.indexOf(a.condition))-(b.metric==='fp'?5:cases.indexOf(b.condition)));
+ $('#desc').textContent=explain[rule];
+ $('#score').textContent=goals.filter(r=>r.passed==='True').length+' / 5';
+ $('#goals tbody').innerHTML=goals.map(r=>{
+   const isF=r.metric==='f1', fmt=isF?pct:count, pass=r.passed==='True', before=stats(r.condition,'guard');
+   return `<tr><th scope="row">${isF?names[r.condition]+' F1':'False flags on copies'}</th>
+   <td>${isF?'≥ '+r.rule.slice(2):'&lt; 100'}</td><td>${fmt(before[r.metric])}</td>
+   <td class="blue">${fmt(r.measured)}</td><td>${fmt(r.low)} – ${fmt(r.high)}</td>
+   <td class="${pass?'pass':'miss'}">${pass?'Pass':'Miss'}</td></tr>`;
+ }).join('');
+ const robust=goals.filter(r=>r.interval_meets==='True').length;
+ $('#ci').textContent=`${robust} of 5 intervals lie entirely within their targets. Pass and miss use unrounded counts. Each interval describes one metric separately.`;
+ $('#scenarios tbody').innerHTML=Object.entries(names).map(([key,title])=>{
+   const r=stats(key), before=stats(key,'guard');
+   return `<tr><th scope="row">${title}</th><td title="Prior ${pct(before.f1)}, selected ${pct(r.f1)}">
+       <div class="track"><div class="fill" style="width:${pct(r.f1)}"></div><div class="pin" style="left:${pct(before.f1)}"></div></div></td>
+     <td class="blue">${pct(r.f1)}</td><td>${count(r.missed)}</td><td>${count(r.fp)}</td>
+     <td>${count(r.unknown)}</td><td>${pct(r.review_rate)}</td><td>${count(r.benign_blocked)}</td></tr>`;
+ }).join('');
+ const cause=k=>data.by_cause.find(r=>match(r)&&r.cause===k);
+ const prec=k=>pct(data.prevalence.find(r=>match(r)&&r.condition==='copy'&&Number(r.positive_fraction)===k).precision);
+ $('#ambiguity').textContent=`The selected rule flagged ${cause('sensor_fault').fp} of 300 benign sensor faults and detected ${cause('lookalike_shift').tp} of 300 suspicious changes that resemble them. The original readings alone can look identical.`;
+ $('#prevalence').textContent=`For copied readings, projected precision is ${prec(.01)} at 1% prevalence and ${prec(.001)} at 0.1%. This assumes the mix within each class stays the same. The simulated test set uses 40% positives.`;
+ projection();
+}
+$('#cohort').addEventListener('change',render);
+$('#policy').addEventListener('change',render);
+$('#early').addEventListener('input',projection);
+$('#download').addEventListener('click',()=>{
+ const fields=Object.keys(data.overall[0]);
+ const csv=[fields.join(','),...data.overall.map(r=>fields.map(k=>r[k]).join(','))].join('\n')+'\n';
+ const el=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+ el.href=url; el.download='VerdictTrace_Target_Benchmarks.csv';el.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+render();
+</script>
+</body>
+</html>

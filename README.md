@@ -6,6 +6,10 @@ PES University · CSE · Batch 51 · Guide **Prof. Saravanaraj S**
 
 The hosted site is private to the owner. Anyone can run the full site locally without an account or API key. Compare cases 5 and 13, replay CAN and V2X signals, check the eight benchmark conditions and verify GhostTrace receipts. The [single-file dashboard](reports/VerdictTrace_Single_Lab.html) also works offline after download.
 
+**[Five detection targets](simulation/START_TARGETS.md)** · [Offline scorecard](reports/VerdictTrace_Targets.html) · [Benchmark CSV](simulation/verdicttrace/paired/results/targets/overall.csv)
+
+The paired detector met all five targets in two new simulations with an extra record captured before the change. The original measurements alone left benign faults and suspicious changes ambiguous. The separate study includes a late capture control and reproducible results.
+
 **Software simulation · Single-laptop validation**
 
 When a vehicle reports sudden braking or a turn, should a receiver see that warning? VerdictTrace compares the warning with a local motion track, records the gate’s decision and checks what reached the simulated receiver. A separate group of observers can corroborate the event. GhostTrace preserves the evidence for later review.
