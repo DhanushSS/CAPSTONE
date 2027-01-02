@@ -36,11 +36,22 @@ class Event:
     v2x: tuple
 
 
-def generate_drive(seed, split, number, *, observe_source=None, smooth=False, shared_bias=False):
+def generate_drive(
+    seed,
+    split,
+    number,
+    *,
+    observe_source=None,
+    smooth=False,
+    shared_bias=False,
+    observe_capture=None,
+):
     """An optional simulator hook samples the physical source before transmission.
 
     It uses separate random streams and must never affect the original observations.
     Smooth onset and pre-readout bias are opt-in simulator controls only.
+    observe_capture receives the noisy, quantized sample at the sensor interface.
+    Its position before downstream changes is an additional experimental assumption.
     """
     if split not in SIZES or type(number) is not int or number < 0:
         raise ValueError("invalid drive")
@@ -79,31 +90,35 @@ def generate_drive(seed, split, number, *, observe_source=None, smooth=False, sh
                 progress = min(1.0, max(0.0, (t - onset) / 19))
                 if smooth:
                     progress = progress**2 * (3 - 2 * progress)
-                offset = 0.0
-                if cause in ("sensor_fault", "lookalike_shift") and not radio:
-                    offset = 0.59 * magnitude * progress
+                sensor_delta = transport_delta = 0.0
+                if cause == "sensor_fault" and not radio:
+                    sensor_delta = 0.59 * magnitude * progress
                 elif cause == "sensor_drift" and not radio:
-                    offset = 0.24 * magnitude * t / WIDTH
+                    sensor_delta = 0.24 * magnitude * t / WIDTH
+                elif cause == "lookalike_shift" and not radio:
+                    transport_delta = 0.59 * magnitude * progress
                 elif cause in ("can_shift", "v2x_shift", "dual_shift") and side in CAUSES[cause]:
-                    offset = magnitude * progress
+                    transport_delta = magnitude * progress
                 tx = tick * STEP_MS
+                # Preserve the original draw order and measurements. A retained
+                # sample contains the sensor error, including its original noise.
+                seen = tx + noise.randint(*delay)
+                location = round((distance[tick] + noise.gauss(0, 0.055 * gain)) * 100)
+                velocity = round(max(0.0, speed[tick] + noise.gauss(0, 0.06 * gain)) * 100)
+                error = noise.gauss(0, 0.19 * gain)
+                sensor = rate + sensor_delta
+                delivered = sensor + transport_delta
+                if observe_capture is not None:
+                    observe_capture(event, side, source, lane, tx, round((sensor + error) * 100))
                 samples.append(
                     io.Observation(
-                        tx,
-                        tx + noise.randint(*delay),
-                        source,
-                        lane,
-                        round((distance[tick] + noise.gauss(0, 0.055 * gain)) * 100),
-                        round(max(0.0, speed[tick] + noise.gauss(0, 0.06 * gain)) * 100),
-                        round((rate + offset + noise.gauss(0, 0.19 * gain)) * 100),
+                        tx, seen, source, lane, location, velocity, round((delivered + error) * 100)
                     )
                 )
                 if observe_source is not None:
                     # Faults occur at the sensor and propagate to both interfaces.
                     # Transport deviations occur after the optional readout.
-                    upstream = rate + (
-                        offset if shared_bias or cause in ("sensor_fault", "sensor_drift") else 0
-                    )
+                    upstream = delivered if shared_bias else sensor
                     observe_source(event, side, samples[-1], upstream, gain)
             streams.append(tuple(sorted(samples, key=lambda a: a.seen_ms)))
         label = {
