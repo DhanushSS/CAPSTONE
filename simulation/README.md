@@ -1,5 +1,11 @@
 # VerdictTrace · Simulation lab
 
+## Record reliability and analyst review
+
+[Open the offline comparison](../reports/VerdictTrace_Reliability.html) · [Findings and reproduction steps](START_RELIABILITY.md) · [Full results](verdicttrace/paired/results/reliability/overall.csv)
+
+Compare four rules under seven record conditions. Inspect individual events and see how the queue keeps alerts separate while grouping repeated requests for missing evidence.
+
 ## Five detection targets
 
 [Interactive scorecard](../reports/VerdictTrace_Targets.html) · [Reproduce the study](START_TARGETS.md) · [Target results](verdicttrace/paired/results/targets/targets.csv)

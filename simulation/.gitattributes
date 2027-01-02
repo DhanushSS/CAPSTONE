@@ -15,3 +15,5 @@ results/urban_holdout.json -text
 results/urban_pairs.json -text
 verdicttrace/paired/results/targets/** -text
 verdicttrace/paired/target_report.html.in text eol=lf
+verdicttrace/paired/results/reliability/** -text
+verdicttrace/paired/reliability_report.html.in text eol=lf

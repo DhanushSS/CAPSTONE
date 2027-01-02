@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerdictTrace · Record reliability and analyst review</title>
+<style>
+:root{--ink:#15181f;--muted:#505967;--rule:#dce1e9;--blue:#214ced;--soft:#f3f6fc;--ok:#11694c;--warning:#9f411b}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:0 34px 48px}
+p,h1,h2,h3{margin:0}p{color:var(--muted);max-width:87ch;text-wrap:pretty}strong{color:var(--ink)}
+header,footer,.title,.line,.split,.legend{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:23px 0 18px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:750;letter-spacing:-1px}
+.brand svg{width:27px;height:27px}
+label,.meta,th,.small{font:600 11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+h1,h2,.stat{font:normal clamp(38px,5.1vw,64px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.047em}
+h1{margin:38px 0 15px}
+h2{font-size:clamp(27px,3.45vw,39px);margin-bottom:13px}
+.intro{font-size:18px}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0 12px}
+label{display:grid;gap:6px}
+select{cursor:pointer;background:#fff;color:var(--ink);padding:10px 24px 10px 10px;border:1px solid #aab5c5;border-radius:5px;font:normal 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-transform:none;letter-spacing:0;max-width:100%;min-width:0;width:100%}
+select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #8facff;outline-offset:2px}
+#description{font-size:15px;min-height:3.2em}
+section,footer{margin-top:35px;padding-top:29px;border-top:1px solid var(--ink)}
+section.first{margin-top:15px}
+.title h2{margin:0}
+.stat,.selected{color:var(--blue)}
+.stat{font-size:clamp(29px,3.8vw,44px);white-space:nowrap}
+#problem{font-size:15px;margin:9px 0 24px}
+#bars{display:grid;gap:16px;margin:13px 0 26px}
+.bar{display:grid;grid-template-columns:175px 1fr 80px;gap:15px;align-items:center;font-size:15px}
+.bar b{text-align:right}.rail{background:#ebeff5;height:13px}.rail i{display:block;height:100%;background:#8995a7;animation:grow .42s cubic-bezier(.18,.82,.38,1.05);transform-origin:left}
+.bar.active{color:var(--blue);font-weight:650}.active i{background:var(--blue)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:12px 6px}
+th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}
+tr.selected td{font-weight:650}
+.note{font-size:14px;max-width:100%;margin-top:12px}
+.split{align-items:stretch;gap:22px;margin-top:20px}
+.split>div{flex:1;background:var(--soft);padding:21px}
+.split p{font-size:15px}
+h3{font-size:18px;letter-spacing:-.025em;margin-bottom:6px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:20px 0}
+.flow>div{padding:18px 15px 18px 0}
+.flow b{font-size:34px;letter-spacing:-.03em}.flow span{display:block}
+.good{color:var(--ok)}.warn{color:var(--warning)}
+#queue{font-size:15px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--blue)}
+details{margin-top:10px}
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:20px}
+.gates>div{border-top:1px solid var(--rule);padding:16px 0 12px}
+.gates b{font-size:24px;letter-spacing:-.025em}
+.gates p{font-size:14px;line-height:1.4}
+.gates small{display:block;margin-top:5px}
+footer{flex-wrap:wrap}button{cursor:pointer;background:transparent;border:0;border-bottom:1px solid var(--blue);color:var(--blue);font:inherit;padding:0 0 3px}
+@media(max-width:930px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.gates{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){
+main{padding:0 20px 40px}.meta{font-size:10px;text-align:right;max-width:144px}.intro{font-size:16px}.split{display:grid}.bar{grid-template-columns:117px 1fr 62px;gap:8px;font-size:14px}.rail{height:11px}
+table,tbody{display:block;white-space:normal}thead{display:none}tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--rule);text-align:left}td{padding:0;border:0}td:first-child{grid-column:1/-1;font-weight:650}td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;font-weight:400}
+#queue tr{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.flow>div{display:flex;justify-content:space-between;align-items:center;padding:7px 0}.flow b{font-size:24px}.flow span{max-width:70%}
+}
+@media(max-width:550px){.controls{grid-template-columns:1fr;gap:12px}.gates{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.brand{font-size:18px;gap:6px}.brand svg{width:20px}.title{align-items:baseline;gap:10px}h1{margin-top:26px}section{margin-top:25px;padding-top:22px}.split>div{padding:16px}#problem{margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{main{padding:0}section{break-inside:avoid}button{display:none}.rail,.rail i{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h7l7 15L23 4h7L16 31z" fill="#234bf2"/><path d="M12 4h8l-4 9z" fill="#ed542b"/></svg>VerdictTrace</div><div class="meta">PES University &nbsp; / &nbsp; Batch 51 &nbsp; / &nbsp; Simulation</div></header>
+<h1>When the record is unreliable</h1>
+<p class="intro">A record captured too late can repeat the error that the detector is trying to find. Compare how the rules handle that problem and how many cases an analyst would open.</p>
+<div class="controls">
+<label>Evaluation group<select id="group"><option value="confirm">Confirmation · 921–925</option><option value="validation">Repeat · 931–935</option><option value="new">Initial · 901–905</option><option value="repeat">Initial repeat · 911–915</option><option value="previous">Historical · 801–805</option></select></label>
+<label>Record quality<select id="profile"><option value="early">Early</option><option value="late" selected>Late</option><option value="mixed">Random timing</option><option value="lossy">Higher loss</option><option value="absent">No record</option><option value="spike">Isolated error</option><option value="combined">Random timing + error</option></select></label>
+<label>Traffic scenario<select id="scenario"><option value="ordinary">Separate readings</option><option value="copy">Copied readings</option><option value="bias">Shared bias</option><option value="dropout">Extra radio loss</option><option value="blend">Half copy</option><option value="shifted">Changed driving</option><option value="shifted_copy">Copy + changed driving</option><option value="smooth">Gradual onset</option></select></label>
+<label>Selected rule<select id="rule"><option value="prior">Previous rule</option><option value="checked">Sender cross-check</option><option value="resilient">Sensitive motion</option><option value="quality" selected>Quality check</option></select></label>
+</div>
+<p id="description"></p>
+<noscript>The full results are in overall.csv in the accompanying replay package.</noscript>
+<section class="first">
+<div class="title"><h2>Detection F1</h2><span class="stat" id="headline" aria-live="polite"></span></div>
+<p id="problem"></p><div id="bars"></div>
+<table id="compare"><thead><tr><th>Rule</th><th>Detected</th><th>Missed</th><th>False flags</th><th>False holds*</th><th>Recovered</th><th>Lost</th></tr></thead><tbody></tbody></table>
+<p class="note">Every scenario contains 1,200 suspicious and 1,800 benign windows. Unresolved positives count as misses. Recovered and lost count positive windows that changed alert status relative to the previous rule. *False holds are hypothetical receiver outcomes. The study makes no control changes.</p>
+</section>
+<section>
+<div class="title"><h2>Analyst workload</h2><span class="stat" id="saving"></span></div>
+<p class="note">Every alert opens a case immediately. Repeated unresolved requests for the same vehicle and issue can update an open case for up to 30 seconds. Each case holds at most three events.</p>
+<div id="flow" class="flow"></div>
+<div class="split"><div><h3>What grouping saves</h3><p id="cases"></p></div><div><h3>What stays in the queue</h3><p id="open"></p></div></div>
+<details><summary>Inspect ten events from the first drive</summary>
+<p class="note">Times are seconds into the simulated drive. Each case points to its opening event. The same ten windows appear regardless of the selected rule.</p>
+<table id="queue"><thead><tr><th>Time</th><th>Event</th><th>Verdict</th><th>Reason</th><th>Case</th></tr></thead><tbody></tbody></table>
+</details>
+</section>
+<section>
+<div class="title"><h2>Five benchmark targets</h2><span class="stat" id="score"></span></div>
+<p class="note">These checks span four traffic scenarios at the selected record quality. The rule stays fixed across all five tests.</p>
+<div class="gates" id="goals"></div>
+</section>
+<section>
+<h2>Study design</h2>
+<p>The quality check was developed after the two initial runs. Only the confirmation and repeat groups were unseen during that change. Each group has 6,000 distinct simulated evaluation windows. The same drives recur under different conditions. Intervals use 2,000 resamples of complete drives within each seed.</p>
+<p class="note">The detector cannot see the timing label, event identity or answer key. Sensor faults and suspicious changes can still look identical. Scores measure detection of simulated patterns. The queue measures case openings, leaving the time required for human investigation unmeasured.</p>
+</section>
+<footer><div class="small">VerdictTrace &nbsp; / &nbsp; CAN and V2X</div><button id="save">Save all benchmark rows as CSV</button></footer>
+</main>
+<script id="data" type="application/json">__STUDY__</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const data=JSON.parse($('#data').textContent);
+const pct=v=>(Number(v)*100).toFixed(2)+'%';
+const num=v=>Number(v).toLocaleString('en-US');
+const delta=v=>(v>0?'+':'')+num(v);
+const names={prior:'Previous rule',checked:'Sender cross-check',resilient:'Sensitive motion',quality:'Quality check'};
+const profiles={early:'The journal retains a sample before processing.',late:'The record already contains the processing error.',mixed:'The journal is equally likely to precede or follow the change.',lossy:'Each layer loses 40% of records and 25% of remaining samples.',absent:'The record is unavailable. The previous rule uses motion and sender evidence.',spike:'A single sample can be disturbed in the early record.',combined:'The record can be late and can contain an isolated error.'};
+const rules={prior:'The earlier detector checks for a sustained gap and uses motion when the record is unavailable.',checked:'The rule checks for an isolated recording error and looks for agreement between sender discrepancies and motion.',resilient:'A strong motion discrepancy can also raise a flag when other measurements agree.',quality:'This rule limits extra motion alerts when the signal fluctuates rapidly. It preserves an alert if motion still supports concern after removing an isolated error.'};
+const scenario={ordinary:'Separate readings',copy:'Copies',bias:'Shared bias',dropout:'Radio loss'};
+const reasons={paired_alert:'Paired alert',paired_uncertainty:'Paired uncertainty',partial_signal:'Partial signal',missing_input:'Missing input',isolated_sample:'Isolated error',prior_clear:'Prior clearance',sender_and_motion:'Sender and motion',strong_motion:'Strong motion',stable_motion:'Stable motion',weak_support:'Weak support',retained_alert:'Retained alert'};
+function cells(values,labels){return values.map((v,i)=>`<td data-label="${labels[i]}">${v}</td>`).join('')}
+function render(){
+ const c=$('#group').value,p=$('#profile').value,s=$('#scenario').value,a=$('#rule').value;
+ const match=v=>v.cohort===c&&v.profile===p;
+ const rows=data.rows.filter(r=>match(r)&&r.condition===s);
+ const base=rows.find(x=>x.rule==='prior'),current=rows.find(x=>x.rule===a);
+ $('#description').textContent=profiles[p]+' '+rules[a];
+ $('#headline').textContent=pct(current.f1);
+ const pp=x=>(x>0?'+':'')+(100*x).toFixed(2);
+ $('#problem').textContent=`95% interval from ${pct(current.f1_low)} to ${pct(current.f1_high)}. ${a==='prior'?'Bars run from 0 to 100%.':'Change from the prior rule of '+pp(current.f1-base.f1)+' percentage points, with a paired interval from '+pp(current.delta_f1_low)+' to '+pp(current.delta_f1_high)+' points.'}`;
+ $('#bars').innerHTML=rows.map(r=>`<div class="bar ${r.rule===a?'active':''}"><span>${names[r.rule]}</span><div class="rail"><i style="width:${pct(r.f1)}"></i></div><b>${pct(r.f1)}</b></div>`).join('');
+ $('#compare tbody').innerHTML=rows.map(r=>`<tr class="${r.rule===a?'selected':''}">${cells([names[r.rule],...[r.tp,r.missed,r.fp,r.benign_blocked,r.recovered,r.lost].map(num)],['Rule','Detected','Missed','False flags','False holds','Recovered','Lost'])}</tr>`).join('');
+ const diff=Number(base.review_events)-Number(current.cases);
+ $('#saving').textContent=pct(Math.abs(current.case_reduction))+(diff>=0?' fewer':' more');
+ $('#flow').innerHTML=[['Prior ungrouped cases',base.review_events],['Selected review events',current.review_events],['New cases after grouping',current.cases]].map(([label,val])=>`<div><span class="small">${label}</span><b>${num(val)}</b></div>`).join('');
+ $('#cases').textContent=`The selected rule attaches ${num(current.fewer_cases)} events to existing cases. With a shorter 12-second window it opens ${num(current.cases_12s)} cases. With the same 30-second grouping the previous rule opens ${num(base.cases)} cases.`;
+ $('#open').textContent=`Review events changed by ${delta(current.delta_reviews)} compared with the prior rule. Of the new cases, ${num(current.benign_only_cases)} contain only benign events. ${num(current.positive_in_updates)} suspicious windows appear as unresolved updates. No alert was grouped.`;
+ $('#queue tbody').innerHTML=data.sample[c][s].map(r=>{
+  const [v,reason,id]=r.v[p][a];
+  return `<tr>${cells([(r.t/1000).toFixed(2)+' s',r.id,v,reasons[reason],!id?'None':id===r.id?'New':('Update '+id)],['Time','Event','Verdict','Reason','Case'])}</tr>`;
+ }).join('');
+ const gates=data.checks.filter(r=>match(r)&&r.rule===a).sort((x,y)=>(x.metric==='fp'?5:Object.keys(scenario).indexOf(x.condition))-(y.metric==='fp'?5:Object.keys(scenario).indexOf(y.condition)));
+ $('#score').textContent=gates.filter(t=>t.passed==='True').length+' / 5';
+ $('#goals').innerHTML=gates.map(g=>{
+   const f=g.metric==='f1',pass=g.passed==='True';
+   return `<div><p>${f?scenario[g.condition]+' F1':'False copy flags'}</p><b>${f?pct(g.value):num(g.value)}</b><small class="${pass?'good':'warn'}">${pass?'Pass':'Miss'} · ${f?'≥ '+g.target.slice(2):'&lt; 100'}</small></div>`;
+ }).join('');
+}
+for(const e of document.querySelectorAll('select'))e.addEventListener('change',render);
+$('#save').addEventListener('click',()=>{
+ const keys=Object.keys(data.rows[0]);
+ const csv=[keys.join(','),...data.rows.map(r=>keys.map(k=>r[k]).join(','))].join('\n')+'\n';
+ const link=document.createElement('a');
+ const uri=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+ link.href=uri;link.download='VerdictTrace_Reliability.csv';link.click();setTimeout(()=>URL.revokeObjectURL(uri),2000);
+});
+render();
+</script></body></html>
