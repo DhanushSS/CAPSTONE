@@ -75,9 +75,13 @@ def predict(event, row, refs, features, model, limits, boxes):
     layers = target_policy.measurements(row, baseline["evidence"])
     guard = baseline["verdicts"]["guard"]
     eid = event.event_id
+    scale = {
+        s: reliability.roughness(event, s) if row[s] is not None else None for s in decide.LAYERS
+    }
     routes = {}
     for profile in PROFILES:
         reviews = reliability.compare(layers, guard, features[profile])
+        reviews["quality"] = reliability.quality_check(layers, scale, reviews)
         packed = {}
         for name, review in reviews.items():
             tickets = [

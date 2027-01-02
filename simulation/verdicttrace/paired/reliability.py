@@ -1,10 +1,10 @@
 """Review-only cross-checks and bounded analyst cases for the paired detector."""
 
 from dataclasses import dataclass
-from math import isfinite
+from math import isfinite, pi, sqrt
 from statistics import median
 
-from . import decide, dependence
+from . import decide, dependence, residual
 from . import target_policy as prior
 
 
@@ -110,6 +110,52 @@ def compare(layers, earlier_verdict, records):
     if checked.verdict != "suspicious" and severe:
         resilient = Review("suspicious", "strong_motion")
     return {"prior": original_review, "checked": checked, "resilient": resilient}
+
+
+def roughness(event, side):
+    """Approximate noise scale from matched, equally spaced second differences.
+
+    Rapid real motion also raises this statistic. A high value therefore limits
+    reliance on the motion-only rescue, regardless of why the sequence is rough.
+    """
+    samples = residual.visible(event, side)
+    times = sorted(samples)
+    diffs = [
+        abs(samples[c].accel_cmps2 - 2 * samples[b].accel_cmps2 + samples[a].accel_cmps2) / 100
+        for a, b, c in zip(times, times[1:], times[2:])
+        if 0 < b - a == c - b <= 400
+    ]
+    if len(diffs) < 10:
+        return None
+    # Under independent Gaussian errors, E|x[i+1]-2x[i]+x[i-1]| = sigma*sqrt(12/pi).
+    return sum(diffs) / len(diffs) * sqrt(pi / 12)
+
+
+def quality_check(layers, scale, decisions):
+    """Guard the added alert paths without inspecting placement or future data."""
+    checked = decisions["checked"]
+    if any(layers[side] is None for side in decide.LAYERS):
+        return checked
+    if checked.reason == "sender_and_motion":
+        supported = any(
+            contradiction(s, x) and x.sender > 0.75 * (scale[s] if scale[s] is not None else 0.50)
+            for s, x in layers.items()
+        )
+        if not supported:
+            checked = Review("unknown", "weak_support")
+    if checked.verdict == "suspicious":
+        return checked
+    if decisions["prior"].verdict == "suspicious" and (
+        layers["can"].motion > 0.25 or layers["v2x"].motion > 0.27
+    ):
+        # A spike in the archive cannot by itself cancel a prior alert that
+        # also has a substantive speed/acceleration mismatch.
+        return Review("suspicious", "retained_alert")
+    for s, x in layers.items():
+        limit = 0.24 if s == "can" else 0.28
+        if scale[s] is not None and scale[s] <= limit and strong_motion(s, x):
+            return Review("suspicious", "stable_motion")
+    return checked
 
 
 @dataclass(frozen=True)

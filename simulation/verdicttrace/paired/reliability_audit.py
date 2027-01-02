@@ -16,12 +16,14 @@ from . import paired_data
 
 ROOT = Path(__file__).parent
 COHORTS = {
+    "confirm": tuple(range(921, 926)),
+    "validation": tuple(range(931, 936)),
     "new": tuple(range(901, 906)),
     "repeat": tuple(range(911, 916)),
     "previous": tuple(range(801, 806)),
 }
 PROFILES = ("early", "mixed", "late", "lossy", "absent", "spike", "combined")
-RULES = ("prior", "checked", "resilient")
+RULES = ("prior", "checked", "resilient", "quality")
 CONDITIONS = ("ordinary", "copy", "blend", "shifted", "shifted_copy", "dropout", "smooth", "bias")
 FIELDS = (
     "tp",

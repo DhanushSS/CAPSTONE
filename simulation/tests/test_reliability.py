@@ -160,3 +160,46 @@ class QueueTest(unittest.TestCase):
         cases[-1][0]["reviews"]["early"]["checked"][2] = None
         with self.assertRaises(ValueError):
             audit.count_drive(cases, "early", "checked", defaultdict(lambda: defaultdict(int)))
+
+
+class QualityTests(unittest.TestCase):
+    def setUp(self):
+        self.row = {"can": old.Layer(0.89, 0.02, False), "v2x": old.Layer(0, 0, False)}
+        self.choices = dict.fromkeys(
+            ("prior", "checked"), r.Review("unknown", "paired_uncertainty")
+        )
+
+    def test_limit_motion_only_to_reliable_samples(self):
+        for scale in (None, 0.38):
+            q = r.quality_check(self.row, {"can": scale, "v2x": 0.12}, self.choices)
+            self.assertEqual(q.verdict, "unknown")
+        q = r.quality_check(self.row, {"can": 0.18, "v2x": None}, self.choices)
+        self.assertEqual(q.reason, "stable_motion")
+
+    def test_roughness_uses_eligible_samples_only(self):
+        event = next(paired_data.generate_drive(301, "holdout", 1))[0]
+        old_scale = r.roughness(event, "can")
+        self.assertGreater(old_scale, 0)
+        future = replace(event.can[-1], seen_ms=event.tick_ms + 1, accel_cmps2=6000)
+        self.assertEqual(old_scale, r.roughness(replace(event, can=(*event.can, future)), "can"))
+        self.assertIsNone(r.roughness(replace(event, can=event.can[:10]), "can"))
+
+    def test_lone_bad_record_cannot_cancel_agreeing_motion(self):
+        choices = {
+            "prior": r.Review("suspicious", "paired_alert"),
+            "checked": r.Review("unknown", "isolated_sample"),
+        }
+        self.assertEqual(
+            r.quality_check(self.row, {"can": 0.6, "v2x": 0.5}, choices).reason, "retained_alert"
+        )
+        self.assertEqual(r.quality_check(dict(self.row, v2x=None), {}, choices).verdict, "unknown")
+
+    def test_weak_support_never_becomes_clearance(self):
+        row = dict(self.row, can=old.Layer(0.28, 0.2, False))
+        choices = dict(self.choices, checked=r.Review("suspicious", "sender_and_motion"))
+        self.assertEqual(
+            r.quality_check(row, {"can": 0.4, "v2x": 0.12}, choices).reason, "weak_support"
+        )
+        self.assertEqual(
+            r.quality_check(row, {"can": 0.11, "v2x": 0.12}, choices).verdict, "suspicious"
+        )
