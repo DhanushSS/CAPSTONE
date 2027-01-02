@@ -57,4 +57,4 @@ The verification step checks all six tables and 45 model, prediction and label f
 
 The [results directory](verdicttrace/paired/results/targets/) contains the target decisions and overall metrics, [per-seed results](verdicttrace/paired/results/targets/by_seed.csv), [per-cause errors](verdicttrace/paired/results/targets/by_cause.csv), [record availability](verdicttrace/paired/results/targets/evidence.csv), [prevalence projections](verdicttrace/paired/results/targets/prevalence.csv) and a [replay manifest](verdicttrace/paired/results/targets/manifest.json).
 
-This study concerns detection of simulated patterns. It makes no claims about attacker identity or road performance. The existing signed review and website use the previous study. The new comparison keeps their scores intact.
+This study concerns detection of simulated patterns. It makes no claims about attacker identity or road performance. The [website](https://verdicttrace-lab.dhanush-0427.chatgpt.site/#study) lists the [replay kit](../reports/VerdictTrace_Targets_Replay.zip) separately from the original signed review. The simulation defaults remain unchanged.

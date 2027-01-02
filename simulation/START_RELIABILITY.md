@@ -12,7 +12,7 @@ The previous detector compared a delivered reading with a journal of the origina
 2. **Sensitive motion check.** Strong motion inconsistencies can raise a flag even when the two measurements agree. This costs false positives on noisy signals.
 3. **Quality check.** Rapid fluctuations limit how much confidence to put in a motion-only alert. A substantial motion discrepancy can preserve an alert that would otherwise be withdrawn after excluding an isolated sample. A partial CAN/V2X pair still yields an unresolved verdict. No previously reviewed event can become a new automatic clearance.
 
-The detector receives one record at a time and never sees a profile label. The queue runs downstream. The existing project defaults and website remain unchanged.
+The detector receives one record at a time and never sees a profile label. The queue runs downstream. The [website](https://verdicttrace-lab.dhanush-0427.chatgpt.site/#study) lists the [replay kit](../reports/VerdictTrace_Reliability_Replay.zip) separately from the original signed review. The simulation defaults remain unchanged.
 
 ## Late records
 

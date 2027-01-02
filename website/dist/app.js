@@ -105,7 +105,7 @@ function paint(){
     table(['Condition','Receiver only','Sender check','With copy check','Recall change','False flag rate change'],Object.entries(cond).map(([code,n])=>[`<button data-select="${code}">${n}</button>`,...rowsFor(code).map(r=>pct(r.f1)),delta(VT.intervals[code].recall),delta(VT.intervals[code].false_flag_rate)]),'All benchmark conditions and paired differences')+`<a href="research/VerdictTrace_Single_Benchmarks.csv" download>Download all 24 results</a>`;
   $$('[data-select]').forEach(b=>{
     if(b.dataset.select===c)b.closest('tr').classList.add('active-row');
-    b.onclick=()=>{condition.value=b.dataset.select;paint();jump('#benchmarks')};
+    b.onclick=()=>{condition.value=b.dataset.select;paint();jump('#baseline')};
   });
   projection();
 }

@@ -2,17 +2,19 @@
 
 PES University · CSE · Batch 51 · Guide **Prof. Saravanaraj S**
 
-**[Open the VerdictTrace website](https://verdicttrace-lab.dhanush-0427.chatgpt.site)** · [Run locally](website/README.md#run-locally) · [Website source](website/)
+**[Open the VerdictTrace website](https://verdicttrace-lab.dhanush-0427.chatgpt.site/)** · [Compare the latest results](https://verdicttrace-lab.dhanush-0427.chatgpt.site/#benchmarks) · [Reports and replay kits](https://verdicttrace-lab.dhanush-0427.chatgpt.site/#study) · [Run locally](website/README.md#run-locally)
 
-The hosted site is private to the owner. Anyone can run the full site locally without an account or API key. Compare cases 5 and 13, replay CAN and V2X signals, check the eight benchmark conditions and verify GhostTrace receipts. The [single-file dashboard](reports/VerdictTrace_Single_Lab.html) also works offline after download.
+The hosted site is private to the owner. The complete [website source](website/) and replay files are public here. Download a report and open it locally for an interactive view without a server.
 
-**[Record reliability and review workload](simulation/START_RELIABILITY.md)** · [Interactive report](reports/VerdictTrace_Reliability.html) · [All scenarios](simulation/verdicttrace/paired/results/reliability/overall.csv)
+## Latest simulation results
 
-The advisory quality check met all five targets with early records and two with late records in both confirmation runs. The report separates false alerts, review events and new case openings.
+**[Record reliability and analyst review](simulation/START_RELIABILITY.md)** · [Interactive report](reports/VerdictTrace_Reliability.html) · [All results](simulation/verdicttrace/paired/results/reliability/overall.csv) · [Replay kit](reports/VerdictTrace_Reliability_Replay.zip)
 
-**[Five detection targets](simulation/START_TARGETS.md)** · [Offline scorecard](reports/VerdictTrace_Targets.html) · [Benchmark CSV](simulation/verdicttrace/paired/results/targets/overall.csv)
+The quality check met **5 of 5 targets with early records** and **2 of 5 with late records** in both confirmation runs. In the first late-record run with a separate sender reading, F1 rose from 75.91% to 95.14%. False flags rose from 13 to 29. The [benchmark comparison](BENCHMARKS.md#record-reliability-and-analyst-review) shows the trade-off in missed events and analyst workload.
 
-The paired detector met all five targets in two new simulations with an extra record captured before the change. The original measurements alone left benign faults and suspicious changes ambiguous. The separate study includes a late capture control and reproducible results.
+**[Five detection targets](simulation/START_TARGETS.md)** · [Offline scorecard](reports/VerdictTrace_Targets.html) · [Benchmark CSV](simulation/verdicttrace/paired/results/targets/overall.csv) · [Replay kit](reports/VerdictTrace_Targets_Replay.zip)
+
+In this earlier study the paired detector met all five targets in two simulations with an extra record captured before the change. The reliability study tests that assumption under seven recording conditions.
 
 **Software simulation · Single-laptop validation**
 

@@ -1,5 +1,38 @@
 # VerdictTrace benchmarks
 
+## Record reliability and analyst review
+
+[Compare recording conditions on the site](https://verdicttrace-lab.dhanush-0427.chatgpt.site/#benchmarks) · [Run the site locally](website/README.md#run-locally) · [Study guide](simulation/START_RELIABILITY.md) · [Full report](reports/VerdictTrace_Reliability.html) · [Replay kit](reports/VerdictTrace_Reliability_Replay.zip) · [All checks](simulation/verdicttrace/paired/results/reliability/gates.csv)
+
+The quality check met **five of five** targets with an early sensor record and **two of five** with a late record in both confirmation runs. A record captured after processing can repeat the message error. Each row below uses one rule, recording condition and seed group.
+
+| Capture | Seeds | Separate F1 | Copied F1 | Shared bias F1 | Radio loss F1 | Copied false flags | Targets met |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Early | 921–925 | 98.51% | 96.81% | 96.98% | 85.64% | 31 | 5/5 |
+| Late | 921–925 | 95.14% | 76.72% | 75.86% | 81.22% | 31 | 2/5 |
+| Early | 931–935 | 98.80% | 97.08% | 97.58% | 86.95% | 32 | 5/5 |
+| Late | 931–935 | 95.84% | 77.11% | 76.78% | 82.84% | 32 | 2/5 |
+| Target | | ≥95% | ≥90% | ≥80% | ≥85% | <100 | 5/5 |
+
+Each simulated condition reuses 1,200 suspicious and 1,800 benign windows within its seed group. The targets apply to point estimates. An unresolved suspicious event counts as a miss. The [protocol](simulation/verdicttrace/paired/RELIABILITY_PROTOCOL.md) distinguishes the two confirmation runs from development and historical controls. The [complete scores](simulation/verdicttrace/paired/results/reliability/overall.csv) include uncertainty intervals.
+
+**Detection and workload.** In the first late-record run with a separate sender reading, F1 rose from 75.91% to 95.14%. The quality check detected 373 additional suspicious events and raised 29 false flags, up from 13. These counts refer to the separate reading. The table’s false flags refer to the copied reading.
+
+| First run with a late record and separate reading | Review events | Cases after grouping |
+| --- | ---: | ---: |
+| Original rule | 2,049 | 1,521 |
+| Quality check | 2,065 | 1,770 |
+
+Grouping attached 295 repeated requests to existing quality-check cases. The quality check still opened 249 more cases than the original rule under the same grouping policy. Each alert opens its own case. The study did not measure analyst time.
+
+## Five detection targets
+
+[Study guide](simulation/START_TARGETS.md) · [Scorecard](reports/VerdictTrace_Targets.html) · [Replay kit](reports/VerdictTrace_Targets_Replay.zip) · [Target decisions](simulation/verdicttrace/paired/results/targets/targets.csv)
+
+In this earlier experiment, the paired rule had an extra sensor record captured before the change. It met all five targets on seeds 801–805 and 811–815. Copied-reading F1 reached 98.23% and 97.67%, with 9 and 8 false flags respectively. The later study above tests what happens when that record is unreliable.
+
+Both studies use simulated signals and advisory decisions. Neither establishes real-world accuracy or identifies an attacker.
+
 ## One-laptop validation
 
 [Interactive replay](reports/VerdictTrace_Single_Lab.html) · [Walkthrough](simulation/START_SINGLE_LAB.md) · [Frozen protocol](simulation/verdicttrace/paired/SINGLE_PROTOCOL.md) · [Results by cause](simulation/verdicttrace/paired/results/single/by_cause.csv) · [All scores](simulation/verdicttrace/paired/results/single/overall.csv) · [Rare-event projections](simulation/verdicttrace/paired/results/single/prevalence.csv)

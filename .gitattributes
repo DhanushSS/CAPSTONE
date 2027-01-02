@@ -3,3 +3,13 @@
 *.pptx binary
 *.png binary
 *.jpg binary
+
+# Keep both copies of the replay downloads identical to the archived studies.
+*.zip binary
+reports/VerdictTrace_Reliability.html text eol=lf
+reports/VerdictTrace_Targets.html text eol=lf
+website/dist/research/VerdictTrace_Reliability*.csv -text
+website/dist/research/VerdictTrace_Target*.csv -text
+website/dist/research/VerdictTrace_Reliability.html text eol=lf
+website/dist/research/VerdictTrace_Targets.html text eol=lf
+website/dist/validation-data.js text eol=lf
